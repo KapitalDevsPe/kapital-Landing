@@ -348,7 +348,8 @@
     const measure = () => {
       svcTrack.style.transform = '';
       track.style.transform = '';
-      A = (svcTabs.length - 1) * svcTrack.parentElement.clientWidth; // pestañas de Servicios
+      const ps = svcTrack.children;                                  // pestañas de Servicios (con su separación)
+      A = (svcTabs.length - 1) * (ps.length > 1 ? ps[1].offsetLeft - ps[0].offsetLeft : svcTrack.parentElement.clientWidth);
       B = pin.clientWidth;                                           // de Servicios a Un día
       C = window.innerHeight * 1.6;                                  // las horas del día
       total = A + B + C;
