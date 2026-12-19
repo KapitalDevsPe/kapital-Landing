@@ -31,7 +31,7 @@
   <link rel="preload" href="assets/lima-miraflores.jpg" as="image">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Michroma&text=APITL&display=swap">
-  <link rel="stylesheet" href="styles.css?v=20261218q">
+  <link rel="stylesheet" href="styles.css?v=20261219j">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -305,111 +305,49 @@
       <p class="tagline-text heading-2" data-words>Cada trayecto está programado, ruteado y monitoreado, para que tu gente llegue segura y tú sepas siempre dónde está.</p>
     </section>
 
-    <section class="platform platform-live reveal" id="plataforma">
-      <div class="platform-text">
-        <h2 class="heading-2">Siempre sabes dónde está tu gente</h2>
-        <ol class="how">
-          <li><h3 class="title-1">Cuéntanos tu operación</h3><p>Horarios, sedes y cantidad de colaboradores que necesitas movilizar.</p></li>
-          <li><h3 class="title-1">Programamos rutas y unidades</h3><p>Desde nuestra intranet asignamos la unidad adecuada, de 4 a 60 pasajeros.</p></li>
-          <li><h3 class="title-1">Sigues cada servicio</h3><p>Monitoreo y rastreo en tiempo real, con control por centro de costos.</p></li>
-        </ol>
-        <a class="btn btn-ghost" href="https://kapital-routing-app-seven.vercel.app/" rel="noopener">Ingresar a la intranet</a>
-      </div>
-      <figure class="live live-home">
-        <div class="live-app" role="img" aria-label="Simulación del monitoreo de un turno sobre un mapa de Lima: entre las 05:05 y las 06:00, cuatro unidades salen del Callao, San Juan de Lurigancho, Ate y Chorrillos, recogen colaboradores por avenidas reales y llegan a la sede en San Isidro antes del ingreso, con su hora de llegada y un registro de actividad">
-          <div class="live-bar" aria-hidden="true">
-            <img class="live-logo" src="assets/logo.png" alt="" width="252" height="256">
-            <span class="live-title">Monitoreo del turno</span>
-            <span class="live-clock"><b data-clock>05:05</b><span>Ingreso 06:00</span></span>
-            <span class="live-on"><i></i>En vivo</span>
-          </div>
-          <div class="live-kpis" aria-hidden="true">
-            <div><span>Unidades en ruta</span><strong data-kpi="ruta">4</strong></div>
-            <div><span>Colaboradores recogidos</span><strong data-kpi="bordo">0</strong></div>
-            <div><span>Llegadas a tiempo</span><strong data-kpi="llegadas">0 de 4</strong></div>
-            <div><span>Supervisor</span><strong class="live-sup"><i></i>En línea</strong></div>
-          </div>
-          <div class="live-body" aria-hidden="true">
-            <div class="live-mapwrap">
-            <img class="live-base" src="assets/lima-mapa.svg" alt="" width="720" height="500" loading="lazy" decoding="async">
-            <svg class="live-map" viewBox="0 0 720 500">
-              <g class="live-routes"></g>
-              <g class="live-sede" transform="translate(353 296.2)">
-                <circle class="live-ring" r="16"/>
-                <circle class="live-ring live-ring-2" r="16"/>
-                <rect x="-11" y="-11" width="22" height="22"/>
-                <text x="16" y="30">Tu sede · San Isidro</text>
-              </g>
-              <g class="live-vehs"></g>
-            </svg>
-            <ul class="live-legend">
-              <li><i class="lg-got"></i>Recogido</li>
-              <li><i class="lg-wait"></i>Por recoger</li>
-              <li><i class="lg-veh"></i>Unidad</li>
-              <li><i class="lg-sede"></i>Tu sede</li>
-            </ul>
-            </div>
-            <div class="live-side">
-              <ul class="live-list"></ul>
-              <div class="live-feed">
-                <p class="live-feed-h">Actividad del turno</p>
-                <ol></ol>
-              </div>
-            </div>
-          </div>
-        </div>
-        <figcaption><span>Simulación ilustrativa del monitoreo de un turno, sobre calles reales de Lima. Mapa: © colaboradores de <a href="https://www.openstreetmap.org/copyright" rel="noopener">OpenStreetMap</a></span><button class="live-pause" type="button" aria-pressed="false">Pausar</button></figcaption>
-      </figure>
-      <ul class="reasons">
-        <li><h3 class="title-2">Seguridad y garantía</h3><p>Conductores con documentación vigente, como SOAT y antecedentes policiales, penales y judiciales.</p></li>
-        <li><h3 class="title-2">Personal profesional</h3><p>Superan un riguroso proceso de selección y son capacitados para ofrecer un servicio integral.</p></li>
-        <li><h3 class="title-2">Protocolos de bioseguridad</h3><p>La salud de clientes y conductores es prioridad en cada servicio.</p></li>
-      </ul>
-    </section>
-
     <div class="hs-fleet" data-hs-fleet>
     <section class="section reveal fleet-pin" id="unidades">
       <div class="fleet-view">
         <div class="fleet-side">
           <h2 class="heading-2">Una unidad para cada ruta</h2>
           <div class="fleet-tabs" role="tablist" aria-label="Tipos de unidad" aria-orientation="vertical">
-            <button type="button" role="tab" id="t-bus" aria-controls="p-bus" aria-selected="true" tabindex="0">Bus corporativo</button>
-            <button type="button" role="tab" id="t-sprinter" aria-controls="p-sprinter" aria-selected="false" tabindex="-1">Sprinter</button>
-            <button type="button" role="tab" id="t-van" aria-controls="p-van" aria-selected="false" tabindex="-1">Vans y minivans</button>
-            <button type="button" role="tab" id="t-suv" aria-controls="p-suv" aria-selected="false" tabindex="-1">Autos y SUV</button>
-            <button type="button" role="tab" id="t-auto" aria-controls="p-auto" aria-selected="false" tabindex="-1">Autos de alta gama</button>
-            <button type="button" role="tab" id="t-moto" aria-controls="p-moto" aria-selected="false" tabindex="-1">Motos lineales</button>
+            <button type="button" role="tab" id="t-bus" aria-controls="p-bus" aria-selected="true" tabindex="0"><span>Bus corporativo</span><i>40+</i></button>
+            <button type="button" role="tab" id="t-sprinter" aria-controls="p-sprinter" aria-selected="false" tabindex="-1"><span>Sprinter</span><i>20</i></button>
+            <button type="button" role="tab" id="t-van" aria-controls="p-van" aria-selected="false" tabindex="-1"><span>Vans y minivans</span><i>7–15</i></button>
+            <button type="button" role="tab" id="t-suv" aria-controls="p-suv" aria-selected="false" tabindex="-1"><span>Autos y SUV</span><i>Individual</i></button>
+            <button type="button" role="tab" id="t-auto" aria-controls="p-auto" aria-selected="false" tabindex="-1"><span>Autos de alta gama</span><i>Ejecutivo</i></button>
+            <button type="button" role="tab" id="t-moto" aria-controls="p-moto" aria-selected="false" tabindex="-1"><span>Motos lineales</span><i>Envíos</i></button>
           </div>
         </div>
         <div class="fleet-stage">
           <div class="fleet-track">
           <div class="fleet-panel active" role="tabpanel" id="p-bus" aria-labelledby="t-bus">
-            <div class="fleet-img k-cut"><img src="assets/unidad-bus.jpg" alt="Bus corporativo blanco" width="1200" height="800"></div>
+            <div class="fleet-img"><img src="assets/unidad-bus.webp" alt="Bus corporativo blanco" width="1000" height="516"></div>
             <p class="big">40 o más<span>colaboradores por unidad</span></p>
             <p>Movilidad exclusiva para transportar de 40 a más colaboradores.</p>
           </div>
           <div class="fleet-panel" role="tabpanel" id="p-sprinter" aria-labelledby="t-sprinter">
-            <div class="fleet-img k-cut"><img src="assets/unidad-sprinter.jpg" alt="Sprinter blanca para pasajeros" width="1200" height="800" loading="lazy"></div>
+            <div class="fleet-img"><img src="assets/unidad-sprinter.webp" alt="Sprinter blanca para pasajeros" width="1000" height="564" loading="lazy"></div>
             <p class="big">20<span>personas</span></p>
             <p>Ideal para equipos de trabajo, con capacidad para 20 personas.</p>
           </div>
           <div class="fleet-panel" role="tabpanel" id="p-van" aria-labelledby="t-van">
-            <div class="fleet-img k-cut"><img src="assets/unidad-van.jpg" alt="Van blanca para pasajeros" width="1200" height="800" loading="lazy"></div>
+            <div class="fleet-img"><img src="assets/unidad-van.webp" alt="Van blanca para pasajeros" width="1000" height="553" loading="lazy"></div>
             <p class="big">7 a 15<span>asientos</span></p>
             <p>Confort para tus pasajeros, con capacidad de 7 a 15 asientos.</p>
           </div>
           <div class="fleet-panel" role="tabpanel" id="p-suv" aria-labelledby="t-suv">
-            <div class="fleet-img k-cut"><img src="assets/unidad-suv.jpg" alt="SUV blanca" width="1200" height="800" loading="lazy"></div>
+            <div class="fleet-img"><img src="assets/unidad-suv.webp" alt="SUV blanca" width="1000" height="522" loading="lazy"></div>
             <p class="big">Individual<span>traslado personalizado</span></p>
             <p>Traslados individuales y personalizados para tu staff.</p>
           </div>
           <div class="fleet-panel" role="tabpanel" id="p-auto" aria-labelledby="t-auto">
-            <div class="fleet-img k-cut"><img src="assets/unidad-sedan.jpg" alt="Sedán ejecutivo blanco" width="1200" height="800" loading="lazy"></div>
+            <div class="fleet-img"><img src="assets/unidad-sedan.webp" alt="Sedán ejecutivo blanco" width="1000" height="428" loading="lazy"></div>
             <p class="big">Ejecutivo<span>viaje elegante y cómodo</span></p>
             <p>Para ejecutivos que buscan un viaje elegante, seguro y cómodo.</p>
           </div>
           <div class="fleet-panel" role="tabpanel" id="p-moto" aria-labelledby="t-moto">
-            <div class="fleet-img k-cut"><img src="assets/unidad-moto.jpg" alt="Moto scooter blanca con caja de reparto" width="1200" height="800" loading="lazy"></div>
+            <div class="fleet-img"><img src="assets/unidad-moto.webp" alt="Moto scooter blanca con caja de reparto" width="831" height="728" loading="lazy"></div>
             <p class="big">Entregas<span>rápidas y seguras</span></p>
             <p>Entregas y recojos rápidos y seguros para empresas y eCommerce.</p>
           </div>
@@ -772,6 +710,6 @@
     </div>
   </footer>
 
-  <script src="main.js?v=20261218q" defer></script>
+  <script src="main.js?v=20261219j" defer></script>
 </body>
 </html>

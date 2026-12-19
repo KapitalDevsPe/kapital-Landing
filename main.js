@@ -175,6 +175,7 @@
     const tabs = [...services.querySelectorAll('.svc-tab')];
     const panels = tabs.map((t) => document.getElementById(t.getAttribute('aria-controls')));
     let current = 0;
+    const stacked = window.matchMedia('(max-width: 980px)');
     const select = (i, focus) => {
       current = (i + tabs.length) % tabs.length;
       tabs.forEach((t, k) => {
@@ -183,7 +184,7 @@
         t.setAttribute('aria-selected', String(on));
         t.tabIndex = on ? 0 : -1;
         panels[k].classList.toggle('active', on);
-        panels[k].inert = !on;
+        panels[k].inert = !on && !stacked.matches;
       });
       // En móvil las pestañas son una fila desplazable: trae la activa a la vista sin mover la página
       const row = tabs[current].parentElement;
@@ -191,6 +192,7 @@
       if (focus) tabs[current].focus();
     };
     const stopAuto = () => services.classList.remove('auto');
+    stacked.addEventListener('change', () => select(current));
     services.kSelect = (i) => { stopAuto(); if (i !== current) select(i); };
     tabs.forEach((t, k) => {
       t.addEventListener('click', () => { stopAuto(); select(k); });
@@ -213,7 +215,7 @@
       });
     });
     const fromHash = panels.findIndex((p) => '#' + p.id === location.hash);
-    if (fromHash >= 0) select(fromHash);
+    select(fromHash >= 0 ? fromHash : 0); // también ajusta qué paneles quedan inertes según el ancho
     if (!reduceMotion && hasIO && fromHash < 0) {
       services.classList.add('auto');
       new IntersectionObserver(([e]) => services.classList.toggle('playing', e.isIntersecting), { threshold: 0.4 }).observe(services);
@@ -269,7 +271,20 @@
 
   // Flota: pestañas con teclado
   const tabs = [...document.querySelectorAll('.fleet-tabs [role="tab"]')];
+  const fleetTrack = document.querySelector('.fleet-track');
+  let fleetIdx = 0;
   const selectTab = (tab, focus) => {
+    const next = tabs.indexOf(tab);
+    if (fleetTrack && next !== fleetIdx) {
+      // dirección del cambio: el que llega entra por un lado y el que se va sale por el otro
+      fleetTrack.style.setProperty('--dir', next > fleetIdx ? '1' : '-1');
+      const prev = document.getElementById(tabs[fleetIdx].getAttribute('aria-controls'));
+      prev.classList.add('out');
+      setTimeout(() => prev.classList.remove('out'), 900);
+      fleetIdx = next;
+      const row = tab.parentElement;
+      if (row.scrollWidth > row.clientWidth) row.scrollTo({ left: tab.offsetLeft - row.offsetLeft - 16, behavior: 'smooth' });
+    }
     tabs.forEach((t) => {
       const on = t === tab;
       t.setAttribute('aria-selected', String(on));
@@ -311,7 +326,6 @@
     const show = (idx) => {
       fIdx = idx;
       selectTab(tabs[idx], false);
-      fTrack.style.transform = `translate3d(${-idx * step}px,0,0)`;
       ind.style.transform = `translateY(${tabs[idx].offsetTop}px)`;
       ind.style.height = tabs[idx].offsetHeight + 'px';
       count.querySelector('b').textContent = pad(idx + 1);
@@ -373,7 +387,7 @@
       pin.classList.remove('at-day');
       const ps = svcTrack.children;
       STEP = ps.length > 1 ? ps[1].offsetLeft - ps[0].offsetLeft : svcTrack.parentElement.clientWidth;
-      A = svcTabs.length * ZONE;                                     // cada pestaña de Servicios dura ~2 pasos de ruedita
+      A = ZONE;                                                      // Servicios se queda un paso; sus pestañas cambian con clic
       B = ZONE;                                                      // salto de Servicios a Un día
       C = window.innerHeight * 1.6;                                  // las horas del día
       total = A + B + C;
@@ -388,9 +402,6 @@
       last = s;
       const c = Math.min(Math.max(s - A - B, 0), C) / C;
       pin.style.setProperty('--hp', (s / total).toFixed(4));
-      // Saltos completos: cada tramo muestra una pestaña entera y el cambio es una sola transición
-      const si = Math.min(svcTabs.length - 1, Math.floor((s + 4) / ZONE));
-      if (si !== svcIdx) { svcIdx = si; services.kSelect(si); svcTrack.style.transform = `translate3d(${-si * STEP}px,0,0)`; }
       const toDay = s + 4 >= A;
       if (toDay !== pin.classList.contains('at-day')) { pin.classList.toggle('at-day', toDay); track.style.transform = toDay ? `translate3d(${-pin.clientWidth}px,0,0)` : ''; }
       dayBar.style.setProperty('--p', c.toFixed(4));
@@ -408,18 +419,13 @@
     window.addEventListener('scroll', () => { if (on && !ticking) { ticking = true; requestAnimationFrame(render); } }, { passive: true });
     window.addEventListener('resize', () => { if (on) { measure(); render(); } });
     hsMq.addEventListener('change', setOn);
-    // Elegir una pestaña de Servicios baja hasta su posición
-    svcTabs.forEach((t, i) => {
-      const go = () => { if (on && svcIdx !== i) { svcIdx = i; window.scrollTo({ top: topFor(i * ZONE + 1), behavior: 'instant' }); } };
-      t.addEventListener('click', go);
-      t.addEventListener('focus', go);
-    });
     // Enlaces internos (#servicios, #un-dia, #svc-…): se baja hasta donde esa parte queda a la vista
     const offsetOf = (el) => {
       if (!el || !hsEl.contains(el)) return null;
       if (day.contains(el)) return A + B;
       const k = svcTabs.findIndex((t) => t.getAttribute('aria-controls') === el.id);
-      return k > 0 ? k * ZONE + 1 : 0;
+      if (k >= 0) services.kSelect(k);
+      return 0;
     };
     document.addEventListener('click', (e) => {
       if (!on) return;
