@@ -1103,3 +1103,19 @@ html.hs-on .fleet-count u{display:block;height:100%;background:var(--brand-teal)
 @keyframes px-hero-facts{to{translate:0 -50px}}
 /* overflow:clip recorta igual que hidden pero no crea un contenedor de scroll, así el parallax sigue al scroll de la página */
 .b-photo{overflow:clip}
+
+/* ══ Malla de color de toda la página ══
+   Una sola capa fija detrás de todo: las secciones son transparentes, así el fondo es el mismo en toda la web.
+   Al bajar, la malla gira despacio (ligado al scroll, en la tarjeta gráfica), y las manchas se mueven solas. */
+.mesh-page{position:fixed;inset:-10vmax;z-index:-1}
+.mesh-page .m1{left:-8vmax;top:-6vmax}
+.mesh-page .m2{right:-6vmax;top:30vh}
+.mesh-page .m3{left:30vw;bottom:-20vmax}
+.entry,.facts-band,.section,.band,.site-footer{background:transparent}
+.section.alt,.biz-clients{background:color-mix(in srgb,var(--bg-2) 45%,transparent);--wipe-bg:var(--bg)}
+@supports (animation-timeline:scroll()){
+  @media (prefers-reduced-motion:no-preference){
+    .mesh-page{animation:mesh-turn linear both;animation-timeline:scroll(root)}
+  }
+}
+@keyframes mesh-turn{to{rotate:160deg}}
