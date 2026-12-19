@@ -288,20 +288,6 @@
     });
   });
 
-  // Ruta en vivo de Empresas: el punto recorre la ruta una sola vez, al llegar a la sección
-  const route = document.querySelector('.biz-route');
-  if (route && route.getCurrentTime) {
-    const play = () => {
-      const t = route.getCurrentTime();
-      route.classList.add('go');
-      route.querySelectorAll('animate, animateMotion').forEach((an) => an.beginElement());
-      if (reduceMotion) route.setCurrentTime(t + 10);
-    };
-    if (hasIO && !reduceMotion) {
-      const rio = new IntersectionObserver(([en]) => { if (en.isIntersecting) { rio.disconnect(); play(); } }, { threshold: 0.5 });
-      rio.observe(route);
-    } else play();
-  }
   // Malla de color: solo se mueve mientras está en pantalla
   if (hasIO) {
     const meshIo = new IntersectionObserver((entries) => entries.forEach((en) => en.target.classList.toggle('on', en.isIntersecting)), { rootMargin: '100px' });
@@ -680,6 +666,16 @@
 
   // Monitoreo en vivo (portada y vista para empresas): un reloj de turno (05:05 a 06:00) mueve unidades,
   // paradas, lista, indicadores y actividad. Cada monitor lleva su propio reloj y lo apaga cuando no se ve.
+  // Mientras se hace scroll: el mapa no reacciona al cursor ni se redibuja, así el scroll no se traba al pasar por encima
+  const liveEls = [...document.querySelectorAll('.live')];
+  let liveScrolling = false;
+  let liveScrollTimer = 0;
+  window.addEventListener('scroll', () => {
+    if (!liveScrolling) { liveScrolling = true; liveEls.forEach((l) => l.classList.add('is-scrolling')); }
+    clearTimeout(liveScrollTimer);
+    liveScrollTimer = setTimeout(() => { liveScrolling = false; liveEls.forEach((l) => l.classList.remove('is-scrolling')); }, 160);
+  }, { passive: true });
+
   const initLive = (live) => {
     const NS = 'http://www.w3.org/2000/svg';
     const svg = live.querySelector('.live-map');
@@ -901,7 +897,7 @@
       const dt = prev === null ? 0 : Math.min(now - prev, 100);
       prev = now;
       clock += dt;
-      if (now - lastDraw < FRAME_MS) return;
+      if (liveScrolling || now - lastDraw < FRAME_MS) return;
       lastDraw = now;
       const t = timeAt(clock);
       if (t < lastT) { shown = -1; ROUTES.forEach((r) => { r.last.pax = -1; }); } // nuevo turno
