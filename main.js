@@ -288,6 +288,15 @@
     });
   });
 
+  // Ruta en vivo de Empresas: solo corre en pantalla; con "reducir movimiento" queda quieta al final
+  const route = document.querySelector('.biz-route');
+  if (route && route.pauseAnimations) {
+    if (reduceMotion) { route.pauseAnimations(); route.setCurrentTime(4); }
+    else if (hasIO) {
+      route.pauseAnimations();
+      new IntersectionObserver(([en]) => (en.isIntersecting ? route.unpauseAnimations() : route.pauseAnimations())).observe(route);
+    }
+  }
   // Malla de color: solo se mueve mientras está en pantalla
   if (hasIO) {
     const meshIo = new IntersectionObserver((entries) => entries.forEach((en) => en.target.classList.toggle('on', en.isIntersecting)), { rootMargin: '100px' });

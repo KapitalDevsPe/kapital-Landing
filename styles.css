@@ -1069,3 +1069,20 @@ html.hs-on .fleet-count u{display:block;height:100%;background:var(--brand-teal)
 .biz-route .biz-ring{fill:none;stroke-width:2;transform-box:fill-box;transform-origin:center;animation:ring 2s var(--ease) infinite}
 .biz-live .svc-live{position:absolute;left:0;top:0;opacity:1;transform:none}
 .biz-grid li:nth-child(2){grid-template-rows:1fr auto auto auto}
+
+/* Ruta en vivo: el punto recorre la ruta de izquierda a derecha y deja el trazo encendido */
+html.js .biz-grid svg.biz-route *{stroke-dasharray:none;stroke-dashoffset:0;animation:none}
+.biz-route .biz-base{stroke:color-mix(in srgb,var(--brand-teal) 28%,transparent)}
+html.js .biz-grid svg.biz-route .biz-trail{stroke-dasharray:600;stroke-dashoffset:600}
+html.js .biz-grid svg.biz-route .biz-ring{animation:ring 2s var(--ease) infinite}
+.biz-route .biz-end{stroke-dasharray:none}
+/* Íconos: se dibujan después de que entra su tarjeta y se vuelven a dibujar al pasar el mouse */
+@media (prefers-reduced-motion:no-preference){
+  html.js .biz-grid.in svg:not(.biz-route) *{animation:draw 1.4s var(--ease) forwards;animation-delay:calc(var(--i,0) * 90ms + .7s)}
+  html.js .biz-grid li svg:not(.biz-route){transition:transform .5s var(--ease)}
+}
+@media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+  html.js .biz-grid.in li:hover svg:not(.biz-route) *{animation:redraw 1s var(--ease) both}
+  html.js .biz-grid li:hover svg:not(.biz-route){transform:translateY(-3px) scale(1.08)}
+}
+@keyframes redraw{from{stroke-dashoffset:100}to{stroke-dashoffset:0}}
