@@ -903,10 +903,10 @@ html.lg-refract .svc-chip{backdrop-filter:var(--lg,) blur(5px) saturate(1.8)}
 .svc-track{display:grid}
 html.hs-on .hs{position:relative}
 html.hs-on .hs-pin{position:sticky;top:0;height:100vh;overflow:clip}
-html.hs-on .hs-track{display:flex;height:100%;will-change:transform}
+html.hs-on .hs-track{display:flex;height:100%;will-change:transform;transition:transform .8s var(--ease)}
 html.hs-on .hs-track>*{flex:0 0 100%;min-width:0;height:100%;display:grid;align-content:center;padding-top:calc(var(--s-700) + var(--s-200));padding-bottom:var(--s-500);overflow:clip}
 html.hs-on .svc-stage{overflow:clip}
-html.hs-on .svc-track{display:flex;gap:var(--s-900);will-change:transform}
+html.hs-on .svc-track{display:flex;gap:var(--s-900);will-change:transform;transition:transform .7s var(--ease)}
 html.hs-on .svc-panel{flex:0 0 100%;min-width:0;opacity:1;visibility:visible;transition:none}
 html.hs-on .svc-panel .svc-copy>*,html.hs-on .svc-panel .svc-chip,html.hs-on .svc-panel .svc-live,html.hs-on .svc-panel .frame img{opacity:1;transform:none;transition:none}
 /* Barra de progreso del tramo */

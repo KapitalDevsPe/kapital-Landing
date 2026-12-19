@@ -344,13 +344,18 @@
     const svcTabs = [...services.querySelectorAll('.svc-tab')];
     const dayBar = day.querySelector('.day-bar');
     const dayStops = [...day.querySelectorAll('.day-line li')];
+    const ZONE = 200;
+    let STEP = 0;
     let on = false, ticking = false, A = 0, B = 0, C = 0, total = 0, last = -1, svcIdx = -1, dayIdx = -2;
     const measure = () => {
       svcTrack.style.transform = '';
       track.style.transform = '';
-      const ps = svcTrack.children;                                  // pestañas de Servicios (con su separación)
-      A = (svcTabs.length - 1) * (ps.length > 1 ? ps[1].offsetLeft - ps[0].offsetLeft : svcTrack.parentElement.clientWidth);
-      B = pin.clientWidth;                                           // de Servicios a Un día
+      svcIdx = -1;
+      pin.classList.remove('at-day');
+      const ps = svcTrack.children;
+      STEP = ps.length > 1 ? ps[1].offsetLeft - ps[0].offsetLeft : svcTrack.parentElement.clientWidth;
+      A = svcTabs.length * ZONE;                                     // cada pestaña de Servicios dura ~2 pasos de ruedita
+      B = ZONE;                                                      // salto de Servicios a Un día
       C = window.innerHeight * 1.6;                                  // las horas del día
       total = A + B + C;
       hsEl.style.height = (pin.offsetHeight + total) + 'px';
@@ -362,14 +367,13 @@
       const s = Math.min(Math.max(-hsEl.getBoundingClientRect().top, 0), total);
       if (Math.abs(s - last) < 0.5) return;
       last = s;
-      const a = Math.min(s, A);
-      const b = Math.min(Math.max(s - A, 0), B);
       const c = Math.min(Math.max(s - A - B, 0), C) / C;
-      svcTrack.style.transform = `translate3d(${-a}px,0,0)`;
-      track.style.transform = `translate3d(${-b}px,0,0)`;
       pin.style.setProperty('--hp', (s / total).toFixed(4));
-      const si = Math.round(a / (A / (svcTabs.length - 1) || 1));
-      if (si !== svcIdx) { svcIdx = si; services.kSelect(si); }
+      // Saltos completos: cada tramo muestra una pestaña entera y el cambio es una sola transición
+      const si = Math.min(svcTabs.length - 1, Math.floor(s / ZONE));
+      if (si !== svcIdx) { svcIdx = si; services.kSelect(si); svcTrack.style.transform = `translate3d(${-si * STEP}px,0,0)`; }
+      const toDay = s >= A;
+      if (toDay !== pin.classList.contains('at-day')) { pin.classList.toggle('at-day', toDay); track.style.transform = toDay ? `translate3d(${-pin.clientWidth}px,0,0)` : ''; }
       dayBar.style.setProperty('--p', c.toFixed(4));
       day.classList.toggle('running', c > 0);
       const di = c > 0 ? Math.min(dayStops.length - 1, Math.floor(c * dayStops.length)) : -1;
@@ -379,7 +383,7 @@
     const setOn = () => {
       on = hsMq.matches;
       document.documentElement.classList.toggle('hs-on', on);
-      if (on) { services.classList.remove('auto'); svcIdx = -1; dayIdx = -2; measure(); render(); }
+      if (on) { services.classList.remove('auto'); svcIdx = -1; dayIdx = -2; pin.classList.remove('at-day'); measure(); render(); }
       else { hsEl.style.height = ''; svcTrack.style.transform = ''; track.style.transform = ''; }
     };
     window.addEventListener('scroll', () => { if (on && !ticking) { ticking = true; requestAnimationFrame(render); } }, { passive: true });
@@ -387,7 +391,7 @@
     hsMq.addEventListener('change', setOn);
     // Elegir una pestaña de Servicios baja hasta su posición
     svcTabs.forEach((t, i) => {
-      const go = () => { if (on && svcIdx !== i) { svcIdx = i; window.scrollTo({ top: topFor(i * (A / (svcTabs.length - 1))), behavior: 'smooth' }); } };
+      const go = () => { if (on && svcIdx !== i) { svcIdx = i; window.scrollTo({ top: topFor(i * ZONE + 1), behavior: 'instant' }); } };
       t.addEventListener('click', go);
       t.addEventListener('focus', go);
     });
@@ -396,7 +400,7 @@
       if (!el || !hsEl.contains(el)) return null;
       if (day.contains(el)) return A + B;
       const k = svcTabs.findIndex((t) => t.getAttribute('aria-controls') === el.id);
-      return k > 0 ? k * (A / (svcTabs.length - 1)) : 0;
+      return k > 0 ? k * ZONE + 1 : 0;
     };
     document.addEventListener('click', (e) => {
       if (!on) return;
