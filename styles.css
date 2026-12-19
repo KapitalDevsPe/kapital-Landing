@@ -1111,11 +1111,12 @@ html.hs-on .fleet-count u{display:block;height:100%;background:var(--brand-teal)
 .mesh-page .m1{left:-8vmax;top:-6vmax}
 .mesh-page .m2{right:-6vmax;top:30vh}
 .mesh-page .m3{left:30vw;bottom:-20vmax}
-.entry,.facts-band,.section,.band,.site-footer{background:transparent}
-.section.alt,.biz-clients{background:color-mix(in srgb,var(--bg-2) 45%,transparent);--wipe-bg:var(--bg)}
+.entry,.facts-band,.section,.section.alt,.band,.site-footer,.platform,.biz-clients{background:transparent}
+.section.alt{--wipe-bg:var(--bg)}
 @supports (animation-timeline:scroll()){
   @media (prefers-reduced-motion:no-preference){
     .mesh-page{animation:mesh-turn linear both;animation-timeline:scroll(root)}
   }
 }
 @keyframes mesh-turn{to{rotate:160deg}}
+[data-theme="light"] .platform{background:#020617}
