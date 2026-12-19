@@ -115,7 +115,7 @@
 
   // Listas que entran una a una y fotos que se descubren con el corte diagonal de la K
   if (!reduceMotion) {
-    const groups = [...document.querySelectorAll('.about-head, .about-stats, .pillars, .svc-tabs, .how, .reasons, .quotes, .faq-list, .contact-list, .steps, .biz-grid, .biz-flow')];
+    const groups = [...document.querySelectorAll('.bento, .svc-tabs, .how, .reasons, .quotes, .faq-list, .contact-list, .steps, .biz-grid, .biz-flow')];
     groups.forEach((g) => {
       g.classList.add('stg');
       [...g.children].forEach((child, i) => child.style.setProperty('--i', String(Math.min(i, 8))));
@@ -287,6 +287,28 @@
       else if (keys[e.key]) { e.preventDefault(); selectTab(tabs[(i + keys[e.key] + tabs.length) % tabs.length], true); }
     });
   });
+
+  // Malla de color: solo se mueve mientras está en pantalla
+  if (hasIO) {
+    const meshIo = new IntersectionObserver((entries) => entries.forEach((en) => en.target.classList.toggle('on', en.isIntersecting)), { rootMargin: '100px' });
+    document.querySelectorAll('.mesh').forEach((m) => meshIo.observe(m));
+  }
+  // Tarjetas bento: el borde se ilumina donde está el cursor (solo mientras el mouse está encima)
+  if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+    document.querySelectorAll('.b-card').forEach((card) => {
+      let raf = 0, ex = 0, ey = 0;
+      card.addEventListener('pointermove', (e) => {
+        ex = e.clientX; ey = e.clientY;
+        if (raf) return;
+        raf = requestAnimationFrame(() => {
+          raf = 0;
+          const r = card.getBoundingClientRect();
+          card.style.setProperty('--mx', (ex - r.left) + 'px');
+          card.style.setProperty('--my', (ey - r.top) + 'px');
+        });
+      });
+    });
+  }
 
   // Unidades (escritorio): la sección se fija y cada ~2 pasos de ruedita salta completa al siguiente vehículo
   const fleetEl = document.querySelector('[data-hs-fleet]');
