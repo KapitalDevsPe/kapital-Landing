@@ -288,43 +288,62 @@
     });
   });
 
-  // Unidades (escritorio): la sección se fija y los vehículos pasan uno por uno hacia la derecha
+  // Unidades (escritorio): la sección se fija y cada ~2 pasos de ruedita salta completa al siguiente vehículo
   const fleetEl = document.querySelector('[data-hs-fleet]');
   const fleetMq = window.matchMedia('(min-width: 981px) and (min-height: 620px) and (prefers-reduced-motion: no-preference)');
   if (fleetEl && tabs.length) {
     const fPin = fleetEl.querySelector('.fleet-pin');
     const fTrack = fleetEl.querySelector('.fleet-track');
-    let fOn = false, fTick = false, step = 0, dist = 0, fLast = -1, fIdx = -1;
+    const fTabs = fleetEl.querySelector('.fleet-tabs');
+    const F_ZONE = 200;
+    // Indicador que se desliza por la lista y contador «01 / 06»
+    const ind = document.createElement('span');
+    ind.className = 'fleet-ind';
+    ind.setAttribute('aria-hidden', 'true');
+    fTabs.prepend(ind);
+    const count = document.createElement('p');
+    count.className = 'fleet-count';
+    count.setAttribute('aria-hidden', 'true');
+    const pad = (n) => String(n).padStart(2, '0');
+    count.innerHTML = `<b>01</b><span>/ ${pad(tabs.length)}</span><i><u></u></i>`;
+    fTabs.after(count);
+    let fOn = false, fTick = false, step = 0, dist = 0, fIdx = -1;
+    const show = (idx) => {
+      fIdx = idx;
+      selectTab(tabs[idx], false);
+      fTrack.style.transform = `translate3d(${-idx * step}px,0,0)`;
+      ind.style.transform = `translateY(${tabs[idx].offsetTop}px)`;
+      ind.style.height = tabs[idx].offsetHeight + 'px';
+      count.querySelector('b').textContent = pad(idx + 1);
+      count.style.setProperty('--f', ((idx + 1) / tabs.length).toFixed(4));
+    };
     const fMeasure = () => {
-      fTrack.style.transform = '';
-      step = fTrack.parentElement.clientWidth;
-      dist = step * (tabs.length - 1);
+      const ps = fTrack.children;
+      step = ps.length > 1 ? ps[1].offsetLeft - ps[0].offsetLeft : fTrack.parentElement.clientWidth;
+      dist = tabs.length * F_ZONE;
       fleetEl.style.height = (fPin.offsetHeight + dist) + 'px';
-      fLast = -1;
+      fIdx = -1;
     };
     const fRender = () => {
       fTick = false;
       if (!fOn) return;
       const x = Math.min(Math.max(-fleetEl.getBoundingClientRect().top, 0), dist);
-      if (Math.abs(x - fLast) < 0.5) return;
-      fLast = x;
-      fTrack.style.transform = `translate3d(${-x}px,0,0)`;
-      const idx = Math.min(tabs.length - 1, Math.round(x / (step || 1)));
-      if (idx !== fIdx) { fIdx = idx; selectTab(tabs[idx], false); }
+      const idx = Math.min(tabs.length - 1, Math.floor((x + 4) / F_ZONE));
+      if (idx !== fIdx) show(idx);
     };
     const fTop = () => window.scrollY + fleetEl.getBoundingClientRect().top;
     const fSet = () => {
       fOn = fleetMq.matches;
       document.documentElement.classList.toggle('hs-on', fOn);
-      if (fOn) { fIdx = -1; fMeasure(); fRender(); }
+      if (fOn) { fMeasure(); fRender(); }
       else { fleetEl.style.height = ''; fTrack.style.transform = ''; }
     };
     window.addEventListener('scroll', () => { if (fOn && !fTick) { fTick = true; requestAnimationFrame(fRender); } }, { passive: true });
     window.addEventListener('resize', () => { if (fOn) { fMeasure(); fRender(); } });
     fleetMq.addEventListener('change', fSet);
-    // Elegir una unidad en la lista baja hasta su posición en el tramo
+    // Elegir una unidad en la lista lleva hasta su tramo
     tabs.forEach((t, i) => {
-      const go = () => { if (fOn && fIdx !== i) { fIdx = i; window.scrollTo({ top: fTop() + i * step, behavior: 'smooth' }); } };
+      const go = () => { if (fOn && fIdx !== i) { window.scrollTo({ top: fTop() + i * F_ZONE + 1, behavior: 'instant' }); show(i); } };
       t.addEventListener('click', go);
       t.addEventListener('focus', go);
     });
@@ -344,12 +363,18 @@
     const svcTabs = [...services.querySelectorAll('.svc-tab')];
     const dayBar = day.querySelector('.day-bar');
     const dayStops = [...day.querySelectorAll('.day-line li')];
+    const ZONE = 200;
+    let STEP = 0;
     let on = false, ticking = false, A = 0, B = 0, C = 0, total = 0, last = -1, svcIdx = -1, dayIdx = -2;
     const measure = () => {
       svcTrack.style.transform = '';
       track.style.transform = '';
-      A = (svcTabs.length - 1) * svcTrack.parentElement.clientWidth; // pestañas de Servicios
-      B = pin.clientWidth;                                           // de Servicios a Un día
+      svcIdx = -1;
+      pin.classList.remove('at-day');
+      const ps = svcTrack.children;
+      STEP = ps.length > 1 ? ps[1].offsetLeft - ps[0].offsetLeft : svcTrack.parentElement.clientWidth;
+      A = svcTabs.length * ZONE;                                     // cada pestaña de Servicios dura ~2 pasos de ruedita
+      B = ZONE;                                                      // salto de Servicios a Un día
       C = window.innerHeight * 1.6;                                  // las horas del día
       total = A + B + C;
       hsEl.style.height = (pin.offsetHeight + total) + 'px';
@@ -361,14 +386,13 @@
       const s = Math.min(Math.max(-hsEl.getBoundingClientRect().top, 0), total);
       if (Math.abs(s - last) < 0.5) return;
       last = s;
-      const a = Math.min(s, A);
-      const b = Math.min(Math.max(s - A, 0), B);
       const c = Math.min(Math.max(s - A - B, 0), C) / C;
-      svcTrack.style.transform = `translate3d(${-a}px,0,0)`;
-      track.style.transform = `translate3d(${-b}px,0,0)`;
       pin.style.setProperty('--hp', (s / total).toFixed(4));
-      const si = Math.round(a / (A / (svcTabs.length - 1) || 1));
-      if (si !== svcIdx) { svcIdx = si; services.kSelect(si); }
+      // Saltos completos: cada tramo muestra una pestaña entera y el cambio es una sola transición
+      const si = Math.min(svcTabs.length - 1, Math.floor((s + 4) / ZONE));
+      if (si !== svcIdx) { svcIdx = si; services.kSelect(si); svcTrack.style.transform = `translate3d(${-si * STEP}px,0,0)`; }
+      const toDay = s + 4 >= A;
+      if (toDay !== pin.classList.contains('at-day')) { pin.classList.toggle('at-day', toDay); track.style.transform = toDay ? `translate3d(${-pin.clientWidth}px,0,0)` : ''; }
       dayBar.style.setProperty('--p', c.toFixed(4));
       day.classList.toggle('running', c > 0);
       const di = c > 0 ? Math.min(dayStops.length - 1, Math.floor(c * dayStops.length)) : -1;
@@ -378,7 +402,7 @@
     const setOn = () => {
       on = hsMq.matches;
       document.documentElement.classList.toggle('hs-on', on);
-      if (on) { services.classList.remove('auto'); svcIdx = -1; dayIdx = -2; measure(); render(); }
+      if (on) { services.classList.remove('auto'); svcIdx = -1; dayIdx = -2; pin.classList.remove('at-day'); measure(); render(); }
       else { hsEl.style.height = ''; svcTrack.style.transform = ''; track.style.transform = ''; }
     };
     window.addEventListener('scroll', () => { if (on && !ticking) { ticking = true; requestAnimationFrame(render); } }, { passive: true });
@@ -386,7 +410,7 @@
     hsMq.addEventListener('change', setOn);
     // Elegir una pestaña de Servicios baja hasta su posición
     svcTabs.forEach((t, i) => {
-      const go = () => { if (on && svcIdx !== i) { svcIdx = i; window.scrollTo({ top: topFor(i * (A / (svcTabs.length - 1))), behavior: 'smooth' }); } };
+      const go = () => { if (on && svcIdx !== i) { svcIdx = i; window.scrollTo({ top: topFor(i * ZONE + 1), behavior: 'instant' }); } };
       t.addEventListener('click', go);
       t.addEventListener('focus', go);
     });
@@ -395,7 +419,7 @@
       if (!el || !hsEl.contains(el)) return null;
       if (day.contains(el)) return A + B;
       const k = svcTabs.findIndex((t) => t.getAttribute('aria-controls') === el.id);
-      return k > 0 ? k * (A / (svcTabs.length - 1)) : 0;
+      return k > 0 ? k * ZONE + 1 : 0;
     };
     document.addEventListener('click', (e) => {
       if (!on) return;
