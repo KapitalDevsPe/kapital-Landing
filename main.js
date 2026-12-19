@@ -889,7 +889,7 @@
     let lastT = T_START;
     let lastDraw = -Infinity;
     let raf = 0;
-    const FRAME_MS = 32; // ~30 cuadros por segundo: el movimiento sigue fluido y cuesta la mitad
+    const FRAME_MS = 0; // un cuadro por cada refresco de pantalla: a 30 cuadros se veía a tirones en monitores rápidos
     const loop = (now) => {
       raf = 0;
       if (!visible || paused) { prev = null; return; } // fuera de pantalla el reloj se apaga del todo
@@ -897,7 +897,7 @@
       const dt = prev === null ? 0 : Math.min(now - prev, 100);
       prev = now;
       clock += dt;
-      if (liveScrolling || now - lastDraw < FRAME_MS) return;
+      if (now - lastDraw < FRAME_MS) return;
       lastDraw = now;
       const t = timeAt(clock);
       if (t < lastT) { shown = -1; ROUTES.forEach((r) => { r.last.pax = -1; }); } // nuevo turno

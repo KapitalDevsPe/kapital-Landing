@@ -986,7 +986,7 @@ html.hs-on .fleet-count u{display:block;height:100%;background:var(--brand-teal)
 @media (hover:hover) and (pointer:fine){.b-card:hover::before,.b-card:hover::after{opacity:1}}
 /* Entrada escalonada de las tarjetas */
 @media (prefers-reduced-motion:no-preference){
-  html.js .bento.stg>*{opacity:0;transform:translateY(var(--s-400));transition:opacity .8s var(--ease),transform 1s var(--ease);transition-delay:calc(var(--i,0) * 90ms)}
+  html.js .bento.stg>*{opacity:0;transform:translateY(var(--s-300));transition:opacity .5s var(--ease),transform .6s var(--ease);transition-delay:calc(var(--i,0) * 55ms)}
   html.js .bento.stg.in>*{opacity:1;transform:none}
   html.js .bento.in .values>li{opacity:1;transform:none}
 }
@@ -1001,7 +1001,7 @@ html.hs-on .fleet-count u{display:block;height:100%;background:var(--brand-teal)
 }
 
 /* Franja de contacto con malla */
-.band-k{isolation:isolate;overflow:hidden}
+.band-k{isolation:isolate;overflow:clip}
 .band-k>:not(.mesh){position:relative;z-index:1}
 .band-k>.px-band{position:absolute}
 .mesh-band .m1{background:radial-gradient(closest-side,rgb(40 182 163/.75),rgb(40 182 163/0))}
@@ -1049,7 +1049,7 @@ html.hs-on .fleet-count u{display:block;height:100%;background:var(--brand-teal)
 .biz-grid li:nth-child(4){align-content:center}
 .biz-grid li:nth-child(4) p{max-width:44ch}
 @media (prefers-reduced-motion:no-preference){
-  html.js .biz-grid.stg>li{opacity:0;transform:translateY(var(--s-400));transition:opacity .8s var(--ease),transform 1s var(--ease);transition-delay:calc(var(--i,0) * 80ms)}
+  html.js .biz-grid.stg>li{opacity:0;transform:translateY(var(--s-300));transition:opacity .5s var(--ease),transform .6s var(--ease);transition-delay:calc(var(--i,0) * 50ms)}
   html.js .biz-grid.stg.in>li{opacity:1;transform:none}
 }
 @media (max-width:980px){
@@ -1065,7 +1065,7 @@ html.hs-on .fleet-count u{display:block;height:100%;background:var(--brand-teal)
 
 /* Íconos: se dibujan una vez, después de que entra su tarjeta */
 @media (prefers-reduced-motion:no-preference){
-  html.js .biz-grid.in svg *{animation:draw 1.4s var(--ease) forwards;animation-delay:calc(var(--i,0) * 90ms + .7s)}
+  html.js .biz-grid.in svg *{animation:draw .8s var(--ease) forwards;animation-delay:calc(var(--i,0) * 50ms + .35s)}
 }
 /* Intranet de la empresa: tabla de servicios que se actualiza, con botón para ver la ubicación al momento */
 .biz-live{position:relative;align-self:stretch;display:grid;align-content:center;margin-bottom:var(--s-200);padding-top:var(--s-500)}
@@ -1081,7 +1081,7 @@ html.hs-on .fleet-count u{display:block;height:100%;background:var(--brand-teal)
 .ks-plan{background:color-mix(in srgb,var(--text) 12%,transparent)}
 .ks-row u{grid-column:4;width:12px;height:12px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);border:2px solid var(--accent-text)}
 @media (prefers-reduced-motion:no-preference){
-  html.js .biz-grid .ks-row{opacity:0;transition:opacity .6s var(--ease);transition-delay:calc(var(--r) * 120ms + .6s)}
+  html.js .biz-grid .ks-row{opacity:0;transition:opacity .4s var(--ease);transition-delay:calc(var(--r) * 70ms + .3s)}
   html.js .biz-grid.in .ks-row{opacity:1}
 }
 \n
@@ -1089,4 +1089,17 @@ html.hs-on .fleet-count u{display:block;height:100%;background:var(--brand-teal)
 .live-app{contain:layout paint}
 .live-map{will-change:transform}
 .live.is-scrolling .live-app{pointer-events:none}
-.live.is-scrolling .live-ring{animation-play-state:paused}
+/* Portada de empresas: parallax por capas al bajar (foto lenta, cifras a media velocidad, texto más rápido) */
+@supports (animation-timeline:view()){
+  @media (prefers-reduced-motion:no-preference) and (min-width:981px){
+    .biz-hero{view-timeline:--bizhero}
+    .biz-hero-pic img{animation:photo-in 1.6s var(--ease) forwards,photo-breathe 24s ease-in-out 1.6s infinite alternate,px-hero-pic linear both;animation-timeline:auto,auto,--bizhero;animation-range:normal,normal,exit-crossing 0% exit-crossing 100%}
+    .biz-hero-body{animation:px-hero-body linear both;animation-timeline:--bizhero;animation-range:exit-crossing 0% exit-crossing 100%}
+    .biz-facts{animation:px-hero-facts linear both;animation-timeline:--bizhero;animation-range:exit-crossing 0% exit-crossing 100%}
+  }
+}
+@keyframes px-hero-pic{to{translate:0 30%}}
+@keyframes px-hero-body{to{translate:0 -120px;opacity:.15}}
+@keyframes px-hero-facts{to{translate:0 -50px}}
+/* overflow:clip recorta igual que hidden pero no crea un contenedor de scroll, así el parallax sigue al scroll de la página */
+.b-photo{overflow:clip}
