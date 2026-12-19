@@ -894,7 +894,7 @@ html.hs-on .fleet-view{align-items:center}
 /* Lista: un indicador se desliza hasta la unidad activa */
 .fleet-ind,.fleet-count{display:none}
 html.hs-on .fleet-tabs{position:relative}
-html.hs-on .fleet-ind{display:block;position:absolute;left:0;right:0;top:0;z-index:0;border:1px solid var(--border);border-radius:8px;background:var(--bg-2);box-shadow:inset 3px 0 0 var(--brand-teal);transition:transform .6s cubic-bezier(.22,1,.36,1),height .6s cubic-bezier(.22,1,.36,1);pointer-events:none}
+html.hs-on .fleet-ind{display:block;position:absolute;left:0;right:0;top:0;z-index:0;border:1px solid color-mix(in srgb,var(--brand-teal) 70%,transparent);border-radius:8px;background:var(--sel-bg);box-shadow:inset 3px 0 0 var(--brand-teal);transition:transform .6s cubic-bezier(.22,1,.36,1),height .6s cubic-bezier(.22,1,.36,1);pointer-events:none}
 html.hs-on .fleet-tabs button{position:relative;z-index:1}
 html.hs-on .fleet-tabs button[aria-selected="true"]{background:transparent;border-color:transparent}
 html.hs-on .fleet-count{display:flex;align-items:center;gap:var(--s-100);color:var(--text-2);font-size:.875rem;font-variant-numeric:tabular-nums}
@@ -904,12 +904,12 @@ html.hs-on .fleet-count u{display:block;height:100%;background:var(--brand-teal)
 
 /* ── Unidades: lista con la cifra de cada unidad y un marco fijo, plano y sin brillos.
    La unidad cambia con un fundido corto en el mismo lugar. Funciona igual en claro y en oscuro. */
-:root,[data-theme="dark"]{--stage-bg:#0b1224;--stage-floor:#1e293b}
-[data-theme="light"]{--stage-bg:#eaeef4;--stage-floor:#d5dde8}
+:root,[data-theme="dark"]{--stage-bg:#111a2e;--stage-edge:#22304a;--stage-floor:#2c3a56;--sel-bg:#111a2e}
+[data-theme="light"]{--stage-bg:#eaeef4;--stage-edge:#e3e8ef;--stage-floor:#d5dde8;--sel-bg:#ffffff}
 .fleet-tabs button{display:flex;justify-content:space-between;align-items:center;gap:var(--s-200)}
 .fleet-tabs button i{font-style:normal;font-size:.8125rem;line-height:1.25rem;font-weight:600;color:var(--text-2);opacity:.7;transition:color .3s var(--ease),opacity .3s var(--ease)}
 .fleet-tabs button[aria-selected="true"] i{color:var(--accent-text);opacity:1}
-.fleet-stage{position:relative;padding:var(--s-500) var(--s-500) var(--s-400);border:1px solid var(--border-soft);border-radius:16px;background:var(--stage-bg)}
+.fleet-stage{position:relative;padding:var(--s-500) var(--s-500) var(--s-400);border:1px solid var(--stage-edge);border-radius:16px;background:var(--stage-bg)}
 .fleet-track{position:relative;display:grid}
 .fleet-panel{grid-template-columns:minmax(0,1fr) minmax(200px,15rem);grid-template-areas:"img big" "img desc";column-gap:var(--s-500);row-gap:var(--s-200);align-items:end}
 .fleet-img{grid-area:img;position:relative;aspect-ratio:2/1;border-bottom:1px solid var(--stage-floor)}
