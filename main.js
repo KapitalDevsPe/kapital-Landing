@@ -288,43 +288,62 @@
     });
   });
 
-  // Unidades (escritorio): la sección se fija y los vehículos pasan uno por uno hacia la derecha
+  // Unidades (escritorio): la sección se fija y cada ~2 pasos de ruedita salta completa al siguiente vehículo
   const fleetEl = document.querySelector('[data-hs-fleet]');
   const fleetMq = window.matchMedia('(min-width: 981px) and (min-height: 620px) and (prefers-reduced-motion: no-preference)');
   if (fleetEl && tabs.length) {
     const fPin = fleetEl.querySelector('.fleet-pin');
     const fTrack = fleetEl.querySelector('.fleet-track');
-    let fOn = false, fTick = false, step = 0, dist = 0, fLast = -1, fIdx = -1;
+    const fTabs = fleetEl.querySelector('.fleet-tabs');
+    const F_ZONE = 200;
+    // Indicador que se desliza por la lista y contador «01 / 06»
+    const ind = document.createElement('span');
+    ind.className = 'fleet-ind';
+    ind.setAttribute('aria-hidden', 'true');
+    fTabs.prepend(ind);
+    const count = document.createElement('p');
+    count.className = 'fleet-count';
+    count.setAttribute('aria-hidden', 'true');
+    const pad = (n) => String(n).padStart(2, '0');
+    count.innerHTML = `<b>01</b><span>/ ${pad(tabs.length)}</span><i><u></u></i>`;
+    fTabs.after(count);
+    let fOn = false, fTick = false, step = 0, dist = 0, fIdx = -1;
+    const show = (idx) => {
+      fIdx = idx;
+      selectTab(tabs[idx], false);
+      fTrack.style.transform = `translate3d(${-idx * step}px,0,0)`;
+      ind.style.transform = `translateY(${tabs[idx].offsetTop}px)`;
+      ind.style.height = tabs[idx].offsetHeight + 'px';
+      count.querySelector('b').textContent = pad(idx + 1);
+      count.style.setProperty('--f', ((idx + 1) / tabs.length).toFixed(4));
+    };
     const fMeasure = () => {
-      fTrack.style.transform = '';
-      step = fTrack.parentElement.clientWidth;
-      dist = step * (tabs.length - 1);
+      const ps = fTrack.children;
+      step = ps.length > 1 ? ps[1].offsetLeft - ps[0].offsetLeft : fTrack.parentElement.clientWidth;
+      dist = tabs.length * F_ZONE;
       fleetEl.style.height = (fPin.offsetHeight + dist) + 'px';
-      fLast = -1;
+      fIdx = -1;
     };
     const fRender = () => {
       fTick = false;
       if (!fOn) return;
       const x = Math.min(Math.max(-fleetEl.getBoundingClientRect().top, 0), dist);
-      if (Math.abs(x - fLast) < 0.5) return;
-      fLast = x;
-      fTrack.style.transform = `translate3d(${-x}px,0,0)`;
-      const idx = Math.min(tabs.length - 1, Math.round(x / (step || 1)));
-      if (idx !== fIdx) { fIdx = idx; selectTab(tabs[idx], false); }
+      const idx = Math.min(tabs.length - 1, Math.floor((x + 4) / F_ZONE));
+      if (idx !== fIdx) show(idx);
     };
     const fTop = () => window.scrollY + fleetEl.getBoundingClientRect().top;
     const fSet = () => {
       fOn = fleetMq.matches;
       document.documentElement.classList.toggle('hs-on', fOn);
-      if (fOn) { fIdx = -1; fMeasure(); fRender(); }
+      if (fOn) { fMeasure(); fRender(); }
       else { fleetEl.style.height = ''; fTrack.style.transform = ''; }
     };
     window.addEventListener('scroll', () => { if (fOn && !fTick) { fTick = true; requestAnimationFrame(fRender); } }, { passive: true });
     window.addEventListener('resize', () => { if (fOn) { fMeasure(); fRender(); } });
     fleetMq.addEventListener('change', fSet);
-    // Elegir una unidad en la lista baja hasta su posición en el tramo
+    // Elegir una unidad en la lista lleva hasta su tramo
     tabs.forEach((t, i) => {
-      const go = () => { if (fOn && fIdx !== i) { fIdx = i; window.scrollTo({ top: fTop() + i * step, behavior: 'smooth' }); } };
+      const go = () => { if (fOn && fIdx !== i) { window.scrollTo({ top: fTop() + i * F_ZONE + 1, behavior: 'instant' }); show(i); } };
       t.addEventListener('click', go);
       t.addEventListener('focus', go);
     });
@@ -370,9 +389,9 @@
       const c = Math.min(Math.max(s - A - B, 0), C) / C;
       pin.style.setProperty('--hp', (s / total).toFixed(4));
       // Saltos completos: cada tramo muestra una pestaña entera y el cambio es una sola transición
-      const si = Math.min(svcTabs.length - 1, Math.floor(s / ZONE));
+      const si = Math.min(svcTabs.length - 1, Math.floor((s + 4) / ZONE));
       if (si !== svcIdx) { svcIdx = si; services.kSelect(si); svcTrack.style.transform = `translate3d(${-si * STEP}px,0,0)`; }
-      const toDay = s >= A;
+      const toDay = s + 4 >= A;
       if (toDay !== pin.classList.contains('at-day')) { pin.classList.toggle('at-day', toDay); track.style.transform = toDay ? `translate3d(${-pin.clientWidth}px,0,0)` : ''; }
       dayBar.style.setProperty('--p', c.toFixed(4));
       day.classList.toggle('running', c > 0);
