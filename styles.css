@@ -1032,3 +1032,40 @@ html.hs-on .fleet-count u{display:block;height:100%;background:var(--brand-teal)
 [data-theme="light"] .theme-btn:active{box-shadow:inset 3px 3px 8px rgb(148 163 184/.5),inset -3px -3px 8px #fff}
 [data-theme="light"] .faq summary::after{box-shadow:4px 4px 10px rgb(148 163 184/.45),-4px -4px 10px #fff}
 [data-theme="light"] .faq details[open] summary::after{box-shadow:inset 3px 3px 8px rgb(148 163 184/.5),inset -3px -3px 8px #fff}
+
+/* Empresas: "Lo que cuidamos en cada turno" como bento */
+.biz-benefits{position:relative;isolation:isolate;overflow:clip}
+.biz-benefits>:not(.mesh){position:relative;z-index:1}
+.biz-grid{grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:minmax(180px,auto);gap:var(--s-200);border-top:0}
+.biz-grid li.b-card{padding:var(--s-400);border-bottom:1px solid color-mix(in srgb,var(--text) 10%,transparent)}
+.biz-grid li:nth-child(2){grid-column:1/3;grid-row:1/3;align-content:end}
+.biz-grid li:nth-child(1){grid-column:3;grid-row:1}
+.biz-grid li:nth-child(3){grid-column:4;grid-row:1}
+.biz-grid li:nth-child(4){grid-column:3/5;grid-row:2}
+.biz-grid li:nth-child(2) svg{width:56px;height:56px;stroke-width:1.4;margin-bottom:var(--s-200)}
+.biz-grid li:nth-child(2) h3{font-size:2rem;line-height:2.25rem;letter-spacing:-.02em}
+.biz-grid li:nth-child(2) p{font-size:1rem;line-height:1.5rem;max-width:36ch}
+.biz-grid li:nth-child(2)::after{opacity:1;background:radial-gradient(520px circle at 30% 20%,rgb(40 182 163/.14),transparent 65%)}
+.biz-grid li:nth-child(4){align-content:center}
+.biz-grid li:nth-child(4) p{max-width:44ch}
+@media (prefers-reduced-motion:no-preference){
+  html.js .biz-grid.stg>li{opacity:0;transform:translateY(var(--s-400));transition:opacity .8s var(--ease),transform 1s var(--ease);transition-delay:calc(var(--i,0) * 80ms)}
+  html.js .biz-grid.stg.in>li{opacity:1;transform:none}
+}
+@media (max-width:980px){
+  .biz-grid{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:auto}
+  .biz-grid li:nth-child(n){grid-column:auto;grid-row:auto}
+  .biz-grid li:nth-child(2),.biz-grid li:nth-child(4){grid-column:1/-1}
+  .biz-grid li.b-card{padding:var(--s-300)}
+  .biz-grid li:nth-child(2) h3{font-size:1.5rem;line-height:2rem}
+}
+@media (max-width:560px){.biz-grid{grid-template-columns:minmax(0,1fr)}}
+
+.biz-live{position:relative;align-self:stretch;min-height:180px;margin-bottom:var(--s-200)}
+.biz-live::before{content:'';position:absolute;inset:0;border-radius:14px;background-image:radial-gradient(color-mix(in srgb,var(--text) 14%,transparent) 1px,transparent 1.5px);background-size:18px 18px;-webkit-mask:radial-gradient(120% 100% at 50% 50%,#000 50%,transparent);mask:radial-gradient(120% 100% at 50% 50%,#000 50%,transparent)}
+.biz-grid li:nth-child(2) svg.biz-route{position:absolute;inset:0;width:100%;height:100%;margin:0;stroke:var(--brand-teal);stroke-width:3}
+.biz-route .biz-stop{fill:var(--bg-2);stroke-width:2.5}
+.biz-route .biz-pin{fill:var(--brand-teal);stroke:none}
+.biz-route .biz-ring{fill:none;stroke-width:2;transform-box:fill-box;transform-origin:center;animation:ring 2s var(--ease) infinite}
+.biz-live .svc-live{position:absolute;left:0;top:0;opacity:1;transform:none}
+.biz-grid li:nth-child(2){grid-template-rows:1fr auto auto auto}
