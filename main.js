@@ -288,14 +288,19 @@
     });
   });
 
-  // Ruta en vivo de Empresas: solo corre en pantalla; con "reducir movimiento" queda quieta al final
+  // Ruta en vivo de Empresas: el punto recorre la ruta una sola vez, al llegar a la sección
   const route = document.querySelector('.biz-route');
-  if (route && route.pauseAnimations) {
-    if (reduceMotion) { route.pauseAnimations(); route.setCurrentTime(4); }
-    else if (hasIO) {
-      route.pauseAnimations();
-      new IntersectionObserver(([en]) => (en.isIntersecting ? route.unpauseAnimations() : route.pauseAnimations())).observe(route);
-    }
+  if (route && route.getCurrentTime) {
+    const play = () => {
+      const t = route.getCurrentTime();
+      route.classList.add('go');
+      route.querySelectorAll('animate, animateMotion').forEach((an) => an.beginElement());
+      if (reduceMotion) route.setCurrentTime(t + 10);
+    };
+    if (hasIO && !reduceMotion) {
+      const rio = new IntersectionObserver(([en]) => { if (en.isIntersecting) { rio.disconnect(); play(); } }, { threshold: 0.5 });
+      rio.observe(route);
+    } else play();
   }
   // Malla de color: solo se mueve mientras está en pantalla
   if (hasIO) {
