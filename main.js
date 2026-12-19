@@ -269,7 +269,20 @@
 
   // Flota: pestañas con teclado
   const tabs = [...document.querySelectorAll('.fleet-tabs [role="tab"]')];
+  const fleetTrack = document.querySelector('.fleet-track');
+  let fleetIdx = 0;
   const selectTab = (tab, focus) => {
+    const next = tabs.indexOf(tab);
+    if (fleetTrack && next !== fleetIdx) {
+      // dirección del cambio: el que llega entra por un lado y el que se va sale por el otro
+      fleetTrack.style.setProperty('--dir', next > fleetIdx ? '1' : '-1');
+      const prev = document.getElementById(tabs[fleetIdx].getAttribute('aria-controls'));
+      prev.classList.add('out');
+      setTimeout(() => prev.classList.remove('out'), 900);
+      fleetIdx = next;
+      const row = tab.parentElement;
+      if (row.scrollWidth > row.clientWidth) row.scrollTo({ left: tab.offsetLeft - row.offsetLeft - 16, behavior: 'smooth' });
+    }
     tabs.forEach((t) => {
       const on = t === tab;
       t.setAttribute('aria-selected', String(on));
@@ -311,7 +324,6 @@
     const show = (idx) => {
       fIdx = idx;
       selectTab(tabs[idx], false);
-      fTrack.style.transform = `translate3d(${-idx * step}px,0,0)`;
       ind.style.transform = `translateY(${tabs[idx].offsetTop}px)`;
       ind.style.height = tabs[idx].offsetHeight + 'px';
       count.querySelector('b').textContent = pad(idx + 1);
