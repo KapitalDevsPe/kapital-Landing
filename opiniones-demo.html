@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="es" data-surface="soft" data-theme="light">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Kapital · Reseñas y preguntas</title>
+<link rel="stylesheet" href="styles.css?v=20261220e">
+<style>
+nav{display:flex;align-items:center;position:sticky;top:0;z-index:20;background:var(--bg-2);border-bottom:1px solid var(--border);padding:10px var(--gutter);gap:6px}
+nav strong{margin-right:auto}
+button{font:600 14px/20px Manrope,sans-serif;padding:11px 14px;background:none;color:inherit;border:1px solid var(--border);border-radius:8px;cursor:pointer}
+button:hover{border-color:var(--accent)}
+button[aria-pressed=true]{background:var(--text);color:var(--bg-2)}
+main{padding-bottom:64px}
+.new main{max-width:1360px;padding:clamp(32px,5vw,76px) var(--gutter);margin:auto;display:grid;gap:54px}
+.new .section{padding:0;min-width:0}
+.new h2{font-size:clamp(30px,3vw,44px);line-height:1.12;letter-spacing:-.045em;font-weight:700;position:static;max-width:none}
+.new .quotes,.new .faq{display:grid;grid-template-columns:1fr;gap:24px;align-content:start}
+.new .quote{margin:0;gap:18px;align-content:space-between}
+.new blockquote{font-size:clamp(16px,1.3vw,19px);line-height:1.58;letter-spacing:-.012em}
+.new figcaption{position:relative;padding-left:54px;min-height:42px;align-content:center}
+.new figcaption:before{content:attr(data-initials);position:absolute;top:0;left:0;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:color-mix(in srgb,var(--brand-teal) 13%,var(--bg-2));color:var(--accent-text);font-weight:700}
+.new .quote:last-of-type figcaption:before{background:color-mix(in srgb,var(--brand-blue) 13%,var(--bg-2));color:var(--text)}
+.new .faq-list{gap:0;align-items:start}
+.new details{border:0;border-bottom:1px solid var(--border);border-radius:0;background:none}
+.new summary{padding:17px 0;font:600 17px/1.45 Manrope,sans-serif;letter-spacing:-.015em;min-height:54px}
+.new .faq details summary:after{width:26px;height:26px;box-shadow:none;background:none;color:var(--accent-text)}
+.new details[open] summary{color:var(--accent-text)}
+.new details p{padding:0 32px 20px 0;font-size:15px;overflow-wrap:anywhere}
+.new summary:hover{color:var(--accent-text)}
+.new .quote blockquote:before{content:"“";font:64px/.78 Georgia,serif;color:var(--accent);display:block;height:32px}
+.A main{grid-template-columns: .92fr 1.08fr;gap:6%}
+.A .quotes{gap:18px}
+.A .quotes h2{font-size:clamp(28px,2.5vw,36px)}
+.A .quote{padding:24px 28px;background:var(--bg-2);border:1px solid var(--border-soft);border-radius:16px}
+.A .quote blockquote{font-size:16px}
+.A .faq-list{border-top:1px solid var(--border)}
+.B .quotes{grid-template-columns: .9fr 1.1fr;gap:20px 5%;align-items:center}
+.B .portrait{grid-area:1/1/4/2;align-self:stretch;position:relative;min-height:330px}
+.portrait img{position:absolute;width:100%;height:100%;object-fit:cover;border-radius:18px}
+.B .quotes h2{grid-column:2;font-size:clamp(24px,2vw,30px)}
+.B .quote{grid-area:2/2;visibility:hidden}
+.B .quote.chosen{visibility:visible}
+.B .quote blockquote{font-size:clamp(18px,1.65vw,24px);line-height:1.45}
+.B .quote blockquote:before{display:none}
+.switch,.filters{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.switch{grid-area:3/2}
+.switch button{border-radius:50%;width:44px;padding:10px;font-size:20px}
+.switch span{margin-right:10px;font-size:14px;color:var(--text-2)}
+.B .faq{grid-template-columns: .9fr 1.1fr;gap:5%;border-top:1px solid var(--border);padding-top:36px!important}
+.filters{margin-top:22px}
+.filters button{padding:10px 12px}
+.B .faq-list{gap:8px}
+.B details{background:var(--bg-2);border:1px solid var(--border-soft);border-radius:12px;padding:0 18px}
+.C .quotes{grid-template-columns:1fr 1fr;gap:32px 6%;align-items:stretch}
+.C h2{grid-column:1/-1;text-align:center}
+.C .quote{border-left:2px solid var(--brand-teal);padding-left:24px}
+.C .quote:last-child{border-color:var(--brand-blue)}
+.C .quote blockquote:before{display:none}
+.C .faq{padding-top:40px!important;border-top:1px solid var(--border)}
+.C .faq-list{grid-template-columns:1fr 1fr;column-gap:6%}
+.C .faq summary{justify-content:start}
+.C summary:before{content:attr(data-index);font-size:13px;color:var(--accent-text);font-variant-numeric:tabular-nums}
+.C .faq summary:after{margin-left:auto}
+[hidden]{display:none!important}
+@media(max-width:960px){
+ nav strong{display:none}nav{justify-content:center;padding:8px}
+ .A main,.B .faq,.C .faq-list{grid-template-columns:1fr;gap:0}
+ .A main{gap:40px}.B .faq{gap:16px}
+ .A .quotes{grid-template-columns:1fr 1fr;align-items:stretch}
+ .A h2{grid-column:1/-1}
+}
+@media(max-width:720px){
+ nav{gap:3px;padding:6px 4px}nav span{display:none}nav button{min-width:42px;padding:10px 6px;font-size:12px}
+ .new main{padding:30px 18px 52px;gap:36px}
+ .new .quotes{grid-template-columns:minmax(0,1fr);gap:18px}
+ .new h2,.A .quotes h2{font-size:28px}
+ .new summary{font-size:16px;padding:15px 0;gap:10px}
+ .new details p{padding-right:0}
+ .A .quote{padding:20px}
+ .B .portrait{grid-area:1/1;min-height:175px}
+ .B .quotes h2{grid-area:2/1}
+ .B .quote{grid-area:3/1}
+ .switch{grid-area:4/1}
+ .filters{gap:5px;margin-top:14px}
+ .filters button{font-size:13px;padding:10px 7px}
+ .C .quote{padding-left:16px}
+ .C h2{text-align:left}
+}
+</style>
+<body>
+<nav aria-label="Comparar diseños">
+  <strong>Kapital · Reseñas y preguntas</strong>
+  <button data-key="A">A<span> · En paralelo</span></button>
+  <button data-key="B">B<span> · Por tema</span></button>
+  <button data-key="C">C<span> · Editorial</span></button>
+  <button data-key="actual">Actual</button>
+  <button id="mode">Modo oscuro</button>
+</nav>
+<main></main>
+<script>
+const $=s=>document.querySelector(s);
+const keys=document.querySelectorAll('[data-key]');
+let source;
+function render(){
+  if(!source)return;
+  const key=/^#(A|B|C|actual)$/.test(location.hash)?location.hash.slice(1):'A';
+  document.body.className=key==='actual'?key:'new '+key;
+  keys.forEach(b=>b.setAttribute('aria-pressed',b.dataset.key===key));
+  $('main').replaceChildren(...['#clientes','#preguntas'].map(s=>source.querySelector(s).cloneNode(true)));
+  scrollTo({top:0,behavior:'instant'});
+  document.querySelectorAll('.quote .review-photo').forEach(img=>img.remove());
+  if(key==='actual')return;
+  $('.quotes h2').textContent='Lo que cuentan nuestros clientes';
+  const quotes=[...document.querySelectorAll('.quote')];
+  quotes.forEach(q=>{
+    const author=q.querySelector('strong').textContent.split(' ');
+    q.querySelector('figcaption').dataset.initials=author[0][0]+author.at(-1)[0];
+  });
+  const items=[...document.querySelectorAll('details')];
+  items.forEach((item,i)=>{
+    item.name='dudas';
+    item.querySelector('summary').dataset.index=String(i+1).padStart(2,'0');
+  });
+  if(key==='A')items[1].open=true;
+  if(key!=='B')return;
+  $('.quotes').insertAdjacentHTML('afterbegin','<div class="portrait"><img src="assets/lima-miraflores.jpg" alt="Miraflores, Lima"></div>');
+  $('.quotes').insertAdjacentHTML('beforeend','<div class="switch"><span aria-live="polite"></span><button aria-label="Reseña anterior">←</button><button aria-label="Reseña siguiente">→</button></div>');
+  let active=0;
+  function select(i){
+    active=(i+quotes.length)%quotes.length;
+    quotes.forEach((q,k)=>q.classList.toggle('chosen',k===active));
+    $('.switch span').textContent=(active+1)+' / '+quotes.length;
+  }
+  select(0);
+  document.querySelectorAll('.switch button').forEach((b,i)=>b.onclick=()=>select(active+(i?1:-1)));
+  const head=document.createElement('div');
+  head.append($('.faq h2'));
+  $('.faq').prepend(head);
+  head.insertAdjacentHTML('beforeend','<div class="filters" role="group" aria-label="Filtrar preguntas"></div>');
+  const topics=['Atención','Flota','Control','Flota','Envíos','Control','Atención'];
+  for(const label of ['Todas',...new Set(topics)]){
+    const button=document.createElement('button');
+    button.textContent=label;
+    button.onclick=()=>{
+      for(const b of $('.filters').children)b.setAttribute('aria-pressed',b===button);
+      items.forEach((item,i)=>{item.hidden=label!=='Todas'&&topics[i]!==label;item.open=false});
+    };
+    $('.filters').append(button);
+  }
+  $('.filters button').click();
+}
+keys.forEach(b=>b.onclick=()=>{history.replaceState(null,'','#'+b.dataset.key);render()});
+window.onhashchange=render;
+$('#mode').onclick=()=>{
+  const dark=document.documentElement.dataset.theme==='light';
+  document.documentElement.dataset.theme=dark?'dark':'light';
+  $('#mode').textContent=dark?'Modo claro':'Modo oscuro';
+};
+fetch('./index.html').then(r=>r.text()).then(html=>{
+  source=new DOMParser().parseFromString(html,'text/html');
+  document.body.prepend(source.querySelector('.mesh-page'));
+  render();
+}).catch(()=>{$('main').textContent='No se pudo cargar la landing local.'});
+</script>
+</body>
+</html>

@@ -1,0 +1,38 @@
+/* Reseñas y preguntas comparten el ritmo de lectura del cierre. */
+#clientes{padding-bottom:clamp(40px,5vw,72px)}
+.quotes,#preguntas{margin-inline:auto;grid-template-columns:minmax(0,1fr);gap:clamp(20px,2vw,30px)}
+.quotes{max-width:1134px;align-items:stretch}
+.quotes h2,#preguntas h2{position:static;max-width:none;grid-column:1/-1;text-align:center;font-size:clamp(1.8rem,3vw,2.75rem);line-height:1.13;letter-spacing:-.04em;font-weight:700}
+.quote{padding:clamp(22px,2.4vw,34px);background:var(--bg-2);border:1px solid var(--border-soft);border-radius:18px;box-shadow:0 8px 28px rgb(4 27 56/.035);grid-template-rows:1fr auto;gap:20px}
+.quote blockquote{font-size:clamp(1rem,1.35vw,1.1875rem);line-height:1.55;letter-spacing:-.01em}
+.quote blockquote::before{content:"“" / "";display:block;height:34px;font:64px/.8 Georgia,serif;color:var(--accent)}
+.quote figcaption{position:relative;align-content:center;padding-left:66px;min-height:52px}
+.review-photo{overflow:hidden;position:absolute;left:0;top:0;width:52px;height:52px;border-radius:50%;box-shadow:0 0 0 2px var(--bg-2),0 0 0 3px var(--border)}
+.review-photo img{width:100%;height:100%;object-fit:cover;object-position:center top;transform-origin:top left;transform:translateX(-4%) scale(1.75)}
+.quote:last-child .review-photo img{transform:translateX(-60%) scale(2.15)}
+.quote figcaption strong{font-weight:700}
+@media(min-width:741px){.quotes{grid-template-columns:repeat(2,minmax(0,1fr))}}
+#preguntas{max-width:calc(920px + 2 * var(--gutter));padding-top:0}
+.faq-list{gap:0;border-top:1px solid var(--border)}
+#preguntas details{border:0;border-bottom:1px solid var(--border);border-radius:0;background:transparent}
+#preguntas summary{justify-content:start;padding:18px 0;gap:15px;font:600 1.0625rem/1.45 Manrope,sans-serif;letter-spacing:-.015em;min-height:56px}
+#preguntas summary::before{content:"";flex:none;width:22px;height:22px;background:var(--accent-text);mask:var(--icon) center/contain no-repeat}
+#preguntas details summary::after{content:"";margin-left:auto;width:24px;height:24px;box-shadow:none;border-radius:0;background:linear-gradient(currentColor,currentColor) center/14px 2px no-repeat,linear-gradient(currentColor,currentColor) center/2px 14px no-repeat;transition:transform .22s ease}
+#preguntas details[open] summary::after{transform:rotate(180deg);background-size:14px 2px,0 0}
+#preguntas details[open] summary,#preguntas summary:hover{color:var(--accent-text)}
+#preguntas details p{padding:0 40px 20px 37px;max-width:80ch;overflow-wrap:anywhere}
+@media(max-width:740px){
+  #clientes,#preguntas{padding-inline:18px}
+  .quotes{gap:16px}
+  .quote{padding:20px;gap:16px}
+  #preguntas summary{font-size:1rem;gap:10px;padding-block:16px}
+  #preguntas summary::before{width:20px;height:20px}
+  #preguntas details p{padding-inline:30px 0;font-size:.9375rem}
+}
+#faq-horario{--icon:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.6%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M22%2012a10%2010%200%201%201-20%200%2010%2010%200%201%201%2020%200M12%206v6l4%202%22%2F%3E%3C%2Fsvg%3E")}
+#faq-capacidad{--icon:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.6%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M4%2018V5q0-3%208-3t8%203v13H4ZM4%2012h16M4%206h16M7%2015h1m8%200h1M6%2018v3m12-3v3%22%2F%3E%3C%2Fsvg%3E")}
+#faq-monitoreo{--icon:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.6%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M12%2022S4%2014%204%209a8%208%200%201%201%2016%200c0%205-8%2013-8%2013ZM15%209a3%203%200%201%201-6%200%203%203%200%201%201%206%200%22%2F%3E%3C%2Fsvg%3E")}
+#faq-conductores{--icon:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.6%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M12%202%203%206v5q0%207%209%2011%209-4%209-11V6ZM8%2012l3%203%205-6%22%2F%3E%3C%2Fsvg%3E")}
+#faq-envios{--icon:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.6%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M3%207l9-5%209%205v10l-9%205-9-5V7Zm0%200%209%205%209-5m-9%205v10M7.5%204.5l9%205%22%2F%3E%3C%2Fsvg%3E")}
+#faq-costos{--icon:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.6%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M3%203v18h18M8%2016v-4m5%204V5m5%2011V9%22%2F%3E%3C%2Fsvg%3E")}
+#faq-contacto{--icon:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.6%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M3%2014v-3a9%209%200%200%201%2018%200v6q0%204-7%204M3%2011h4v6H3zM21%2011h-4v6h4%22%2F%3E%3C%2Fsvg%3E")}

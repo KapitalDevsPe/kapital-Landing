@@ -33,6 +33,7 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Michroma&text=APITL&display=swap">
   <link rel="stylesheet" href="styles.css?v=20261220f">
   <link rel="stylesheet" href="unidades.css?v=1">
+  <link rel="stylesheet" href="opiniones.css?v=3">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -180,7 +181,7 @@
           <figcaption class="about-badge"><strong>2010</strong><span>movilizando empresas en Lima</span></figcaption>
         </figure>
         <header class="about-head b-card b-head">
-          <p class="kicker"><span aria-hidden="true"></span>Nosotros</p>
+          <p class="kicker"><svg class="px" aria-hidden="true"><use href="#px"/></svg>Nosotros</p>
           <h2 class="heading-2 about-title">Movemos a la gente que mueve a tu empresa</h2>
           <p class="body-7 about-lead">Somos una empresa peruana especialista en movilidad corporativa. Nos ocupamos del traslado de tu personal, de tus ejecutivos y de tus entregas, con seguridad y confianza en cada trayecto.</p>
           <ul class="facts about-facts" aria-label="Kapital en cifras">
@@ -207,7 +208,7 @@
       <div class="hs-track">
     <section class="section alt services" id="servicios">
       <div class="svc-side">
-        <p class="kicker"><span aria-hidden="true"></span>Servicios</p>
+        <p class="kicker"><i aria-hidden="true"></i>Servicios</p>
         <h2 class="heading-2 svc-title">Tres formas de mover a tu empresa</h2>
         <div class="svc-tabs" role="tablist" aria-label="Servicios">
             <button class="svc-tab active" type="button" role="tab" id="tab-svc-personal" aria-controls="svc-personal" aria-selected="true" tabindex="0">
@@ -394,14 +395,14 @@
 
     <section class="section alt reveal" id="clientes">
       <div class="quotes">
-        <h2 class="heading-3">Lo que dicen quienes viajan con nosotros</h2>
+        <h2 class="heading-3">Lo que cuentan nuestros clientes</h2>
         <figure class="quote">
           <blockquote class="heading-5">Lo recomiendo. Fue una bonita experiencia llegar a tiempo. La atención y recomendaciones que recibí me ayudaron a disfrutar de un viaje seguro y con total tranquilidad.</blockquote>
-          <figcaption><strong>Evelyn Galvez</strong>Globo Azul SAC</figcaption>
+          <figcaption><span class="review-photo"><img src="assets/testimonio-evelyn.jpg" width="52" height="52" alt="" loading="lazy"></span><strong>Evelyn Galvez</strong>Globo Azul SAC</figcaption>
         </figure>
         <figure class="quote">
           <blockquote class="heading-5">Tomar un servicio de taxi fue una decisión muy difícil porque sentía mucha desconfianza e inseguridad. Gracias a Kapital mi experiencia fue totalmente confiable y, sobre todo, segura.</blockquote>
-          <figcaption><strong>Julio César Sigil</strong>Durkania Studio</figcaption>
+          <figcaption><span class="review-photo"><img src="assets/testimonio-julio.jpg" width="52" height="52" alt="" loading="lazy"></span><strong>Julio César Sigil</strong>Durkania Studio</figcaption>
         </figure>
       </div>
     </section>
@@ -409,13 +410,13 @@
     <section class="section faq reveal" id="preguntas">
       <h2 class="heading-2">Preguntas frecuentes</h2>
       <div class="faq-list">
-        <details><summary class="title-1">¿En qué horario atienden?</summary><p>De lunes a domingo y feriados, las 24 horas.</p></details>
-        <details><summary class="title-1">¿Qué capacidad tienen sus unidades?</summary><p>De 4 a 60 pasajeros: autos y SUV, vans y minivans de 7 a 15 asientos, Sprinter para 20 personas y buses corporativos para 40 colaboradores o más. Para entregas usamos motos lineales.</p></details>
-        <details><summary class="title-1">¿Puedo saber dónde está cada servicio?</summary><p>Sí. Nuestra central de supervisión monitorea cada unidad en tiempo real. Tú, desde la intranet, ves cómo avanza cada servicio y, con un clic, dónde está la unidad en ese momento.</p></details>
-        <details><summary class="title-1">¿Cómo seleccionan a sus conductores?</summary><p>Pasan una prueba psicotécnica, verificación de antecedentes, de puntos de conducción y papeletas, una entrevista psicológica y una certificación de valores con polígrafo.</p></details>
-        <details><summary class="title-1">¿Hacen envíos fuera de Lima?</summary><p>Sí. Con nuestro servicio de delivery courier tramitamos envíos al interior y al exterior del país.</p></details>
-        <details><summary class="title-1">¿Cómo controlo el gasto en transporte?</summary><p>Trabajamos con control por centro de costos, para reducir el valor per cápita por usuario.</p></details>
-        <details><summary class="title-1">¿Cómo me comunico con Kapital?</summary><p>Completa el formulario de esta página, escríbenos por WhatsApp o envía un correo a <a href="mailto:informes@kapitalbusiness.pe">informes@kapitalbusiness.pe</a>.</p></details>
+        <details name="preguntas" id="faq-horario" open><summary class="title-1">¿En qué horario atienden?</summary><p>De lunes a domingo y feriados, las 24 horas.</p></details>
+        <details name="preguntas" id="faq-capacidad"><summary class="title-1">¿Qué capacidad tienen sus unidades?</summary><p>De 4 a 60 pasajeros: autos y SUV, vans y minivans de 7 a 15 asientos, Sprinter para 20 personas y buses corporativos para 40 colaboradores o más. Para entregas usamos motos lineales.</p></details>
+        <details name="preguntas" id="faq-monitoreo"><summary class="title-1">¿Puedo saber dónde está cada servicio?</summary><p>Sí. Nuestra central de supervisión monitorea cada unidad en tiempo real. Tú, desde la intranet, ves cómo avanza cada servicio y, con un clic, dónde está la unidad en ese momento.</p></details>
+        <details name="preguntas" id="faq-conductores"><summary class="title-1">¿Cómo seleccionan a sus conductores?</summary><p>Pasan una prueba psicotécnica, verificación de antecedentes, de puntos de conducción y papeletas, una entrevista psicológica y una certificación de valores con polígrafo.</p></details>
+        <details name="preguntas" id="faq-envios"><summary class="title-1">¿Hacen envíos fuera de Lima?</summary><p>Sí. Con nuestro servicio de delivery courier tramitamos envíos al interior y al exterior del país.</p></details>
+        <details name="preguntas" id="faq-costos"><summary class="title-1">¿Cómo controlo el gasto en transporte?</summary><p>Trabajamos con control por centro de costos, para reducir el valor per cápita por usuario.</p></details>
+        <details name="preguntas" id="faq-contacto"><summary class="title-1">¿Cómo me comunico con Kapital?</summary><p>Completa el formulario de esta página, escríbenos por WhatsApp o envía un correo a <a href="mailto:informes@kapitalbusiness.pe">informes@kapitalbusiness.pe</a>.</p></details>
       </div>
     </section>
 

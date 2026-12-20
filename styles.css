@@ -190,6 +190,22 @@ h2,h3{color:var(--text)}
 .about-head{display:grid;gap:var(--s-200)}
 .kicker{display:inline-flex;align-items:center;gap:var(--s-100);line-height:1.25rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--accent-text);font-size:.875rem}
 .kicker span{width:8px;height:8px;background:var(--brand-teal);box-shadow:12px -6px 0 -1px var(--brand-blue);margin-right:var(--s-100)}
+.about-head .kicker .px{width:24px;height:19px}
+.svc-side .kicker i{width:23px;height:13px;transform:skew(-24deg);margin-left:3px;background:linear-gradient(90deg,var(--brand-teal) 0 47%,transparent 47% 62%,var(--brand-blue) 62% 79%,transparent 79% 90%,var(--brand-blue) 90%)}
+
+/* Una ruta junto a la navegación, sin superponerla a los vehículos. */
+#catalog-title{display:flex;align-items:center;gap:clamp(16px,2vw,32px)}
+#catalog-title::after{content:"";flex:none;width:clamp(74px,9vw,130px);aspect-ratio:120/26;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 26' fill='none' stroke-width='2'%3E%3Cpath d='M6 21h35c23 0 16-16 37-16h36' stroke='%2328b6a3' stroke-dasharray='4 5' stroke-linecap='round'/%3E%3Ccircle cx='5' cy='21' r='3.5' stroke='%232b8ae0'/%3E%3Ccircle cx='115' cy='5' r='4' fill='%2328b6a3'/%3E%3C/svg%3E") center/contain no-repeat}
+#contenido .quote{position:relative}
+#contenido .quote:first-of-type::before,#contenido .quote:last-of-type::after{content:"";position:absolute;pointer-events:none}
+#contenido .quote:first-of-type::before{width:110px;height:80px;top:-19px;left:-19px;background:radial-gradient(circle,var(--brand-teal) 1.6px,transparent 1.9px) 0 0/10px 10px;clip-path:polygon(0 0,100% 0,100% 24%,18% 24%,18% 100%,0 100%)}
+#contenido .quote:last-of-type::after{width:112px;aspect-ratio:112/26;bottom:-12px;right:22px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 112 26' fill='none' stroke-width='1.8'%3E%3Cpath id='w' d='M0 4q7-7 14 0t14 0 14 0 14 0 14 0 14 0 14 0 14 0'/%3E%3Cuse href='%23w' stroke='%2328b6a3'/%3E%3Cuse href='%23w' y='9' stroke='%232b8ae0'/%3E%3Cuse href='%23w' y='18' stroke='%2328b6a3' opacity='.65'/%3E%3C/svg%3E") center/contain no-repeat}
+@media(max-width:740px){
+  #catalog-title{display:block;position:relative}
+  #catalog-title::after{display:block;width:60px;margin-top:8px}
+  #contenido .quote:first-of-type::before{width:72px;height:54px;top:-12px;left:-12px;background-size:7px 7px;background-image:radial-gradient(circle,var(--brand-teal) 1.2px,transparent 1.4px)}
+  #contenido .quote:last-of-type::after{width:76px;bottom:-8px;right:16px}
+}
 .about-title{max-width:20ch;font-size:3.25rem;line-height:3.5rem}
 .about-lead{color:var(--text-2);font-size:1.125rem;line-height:1.75rem;max-width:60ch}
 .about-photo{grid-area:photo;position:relative;aspect-ratio:4/5;max-height:calc(100svh - var(--s-900) * 2);width:100%;overflow:hidden;margin:0}

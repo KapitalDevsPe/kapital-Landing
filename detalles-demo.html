@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="es" data-surface="soft" data-theme="light">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Kapital · Detalles de marca</title>
+<link rel="stylesheet" href="styles.css?v=20261220e">
+<link rel="stylesheet" href="opiniones.css?v=3">
+<style>
+nav{display:flex;align-items:center;position:sticky;top:0;z-index:20;background:var(--bg-2);border-bottom:1px solid var(--border);padding:10px var(--gutter);gap:6px}
+nav strong{margin-right:auto}
+button{font:600 14px/20px Manrope,sans-serif;padding:11px 14px;background:none;color:inherit;border:1px solid var(--border);border-radius:8px;cursor:pointer}
+button:hover{border-color:var(--accent)}
+button[aria-pressed=true]{background:var(--text);color:var(--bg-2)}
+main{padding-bottom:60px}
+.quote{position:relative}
+.quote>div[aria-hidden]{display:contents}
+.mark{position:absolute;pointer-events:none;display:none;overflow:visible}
+.A .dots,.A .waves,.B .road,.B .turn,.C .pixels,.C .bars{display:block}
+.dots{width:112px;height:82px;top:-19px;left:-19px;background:radial-gradient(circle,var(--brand-teal) 1.65px,transparent 1.9px) 0 0/10px 10px;clip-path:polygon(0 0,100% 0,100% 24%,18% 24%,18% 100%,0 100%)}
+.waves{width:112px;right:18px;bottom:-10px}
+.road{width:132px;bottom:22px;right:24px}
+.turn{width:80px;right:26px;top:21px}
+.pixels{width:68px;right:26px;top:-10px}
+.bars{width:64px;bottom:-5px;right:32px}
+.C .quote:last-child blockquote:before{color:var(--brand-blue)}
+@media(max-width:940px){
+ nav strong{display:none}nav{justify-content:center;padding:8px}
+ .road{width:78px;right:12px;bottom:10px}
+}
+@media(max-width:740px){
+ nav{gap:3px;padding:6px 4px}nav span{display:none}nav button{min-width:42px;padding:10px 6px;font-size:12px}
+ .dots{top:-12px;left:-12px;width:72px;height:54px;background-size:7px 7px;background-image:radial-gradient(circle,var(--brand-teal) 1.2px,transparent 1.4px)}
+ .waves{width:76px;bottom:-7px}
+ .pixels{width:50px;top:-7px}
+ .bars{width:48px}
+ .turn{width:58px;top:14px}
+ .road{width:72px;bottom:-3px}
+}
+</style>
+<body>
+<nav aria-label="Comparar diseños">
+  <strong>Kapital · Reseñas y preguntas</strong>
+  <button data-key="A">A<span> · Puntos y ondas</span></button>
+  <button data-key="B">B<span> · Ruta</span></button>
+  <button data-key="C">C<span> · Píxeles</span></button>
+  <button data-key="actual">Actual</button>
+  <button id="mode">Modo oscuro</button>
+</nav>
+<main></main>
+<template id="marks">
+  <div aria-hidden="true">
+    <i class="mark dots"></i>
+    <svg class="mark turn" viewBox="0 0 80 36" fill="none" stroke="var(--brand-teal)" stroke-width="2">
+      <path d="M0 5h38q15 0 15 13t14 13h5" stroke-dasharray="4 5"/>
+      <circle cx="75" cy="31" r="4" fill="var(--bg-2)"/>
+    </svg>
+    <svg class="mark pixels" viewBox="0 0 68 45" fill="var(--brand-teal)">
+      <path d="M0 20h9v9H0zM15 5h10v10H15zM30 20h8v8h-8z"/>
+      <path fill="var(--brand-blue)" d="M15 34h7v7h-7zM43 6h10v10H43zM59 0h5v5h-5z"/>
+    </svg>
+  </div>
+  <div aria-hidden="true">
+    <svg class="mark waves" viewBox="0 0 112 24" fill="none" stroke-width="1.8" stroke-linecap="round">
+      <path id="wave" d="M0 4q7-7 14 0t14 0 14 0 14 0 14 0 14 0 14 0 14 0" stroke="currentColor" color="var(--brand-teal)"/>
+      <path d="M0 13q7-7 14 0t14 0 14 0 14 0 14 0 14 0 14 0 14 0" stroke="var(--brand-blue)"/>
+      <use href="#wave" y="9" transform="translate(0 9)" opacity=".65"/>
+    </svg>
+    <svg class="mark road" viewBox="0 0 132 58" fill="none" stroke-width="2">
+      <path d="M5 52h32c28 0 16-26 42-26h28" stroke="var(--brand-blue)" stroke-linecap="round"/>
+      <circle cx="5" cy="52" r="4" fill="var(--bg-2)" stroke="var(--brand-teal)"/>
+      <path d="M116 28s-10-11-10-17a10 10 0 1 1 20 0c0 6-10 17-10 17Z" fill="var(--brand-teal)"/>
+      <circle cx="116" cy="11" r="4" fill="var(--bg-2)"/>
+    </svg>
+    <svg class="mark bars" viewBox="0 0 64 12" fill="var(--brand-teal)">
+      <path d="M5 0h34l-5 12H0zM45 0h7l-5 12h-7z"/><path d="M58 0h6l-5 12h-6z" fill="var(--brand-blue)"/>
+    </svg>
+  </div>
+</template>
+<script>
+const $=s=>document.querySelector(s);
+const keys=document.querySelectorAll('[data-key]');
+let source;
+function render(){
+  if(!source)return;
+  const key=/^#(A|B|C|actual)$/.test(location.hash)?location.hash.slice(1):'A';
+  document.body.className=key==='actual'?key:'new '+key;
+  keys.forEach(b=>b.setAttribute('aria-pressed',b.dataset.key===key));
+  $('main').replaceChildren(...['#clientes','#preguntas'].map(s=>source.querySelector(s).cloneNode(true)));
+  document.querySelectorAll('.quote').forEach((q,i)=>q.append($('#marks').content.children[i].cloneNode(true)));
+  scrollTo({top:0,behavior:'instant'});
+}
+keys.forEach(b=>b.onclick=()=>{history.replaceState(null,'','#'+b.dataset.key);render()});
+window.onhashchange=render;
+$('#mode').onclick=()=>{
+  const dark=document.documentElement.dataset.theme==='light';
+  document.documentElement.dataset.theme=dark?'dark':'light';
+  $('#mode').textContent=dark?'Modo claro':'Modo oscuro';
+};
+fetch('./index.html').then(r=>r.text()).then(html=>{
+  source=new DOMParser().parseFromString(html,'text/html');
+  document.body.prepend(source.querySelector('.mesh-page'));
+  render();
+}).catch(()=>{$('main').textContent='No se pudo cargar la landing local.'});
+</script>
+</body>
+</html>

@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="es" data-surface="soft" data-theme="light">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Kapital · Reseñas y preguntas</title>
+<link rel="stylesheet" href="styles.css?v=20261220e">
+<style>
+nav{display:flex;align-items:center;position:sticky;top:0;z-index:20;background:var(--bg-2);border-bottom:1px solid var(--border);padding:10px var(--gutter);gap:6px}
+nav strong{margin-right:auto}
+button{font:600 14px/20px Manrope,sans-serif;padding:11px 14px;background:none;color:inherit;border:1px solid var(--border);border-radius:8px;cursor:pointer}
+button:hover{border-color:var(--accent)}
+button[aria-pressed=true]{background:var(--text);color:var(--bg-2)}
+main{padding-bottom:64px}
+.new main{max-width:1360px;padding:clamp(32px,5vw,76px) var(--gutter);margin:auto;display:grid;gap:54px}
+.new .section{padding:0;min-width:0}
+.new h2{font-size:clamp(30px,3vw,44px);line-height:1.12;letter-spacing:-.045em;font-weight:700;position:static;max-width:none}
+.new .quotes,.new .faq{display:grid;grid-template-columns:1fr;gap:24px;align-content:start}
+.new .quote{margin:0;gap:18px;align-content:space-between}
+.new blockquote{font-size:clamp(16px,1.3vw,19px);line-height:1.58;letter-spacing:-.012em}
+.new figcaption{position:relative;padding-left:54px;min-height:42px;align-content:center}
+.new figcaption:before{content:attr(data-initials);position:absolute;top:0;left:0;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:color-mix(in srgb,var(--brand-teal) 13%,var(--bg-2));color:var(--accent-text);font-weight:700}
+.new .quote:last-of-type figcaption:before{background:color-mix(in srgb,var(--brand-blue) 13%,var(--bg-2));color:var(--text)}
+.new .faq-list{gap:0;align-items:start}
+.new details{border:0;border-bottom:1px solid var(--border);border-radius:0;background:none}
+.new summary{padding:17px 0;font:600 17px/1.45 Manrope,sans-serif;letter-spacing:-.015em;min-height:54px}
+.new .faq details summary:after{width:26px;height:26px;box-shadow:none;background:none;color:var(--accent-text)}
+.new details[open] summary{color:var(--accent-text)}
+.new details p{padding:0 32px 20px 0;font-size:15px;overflow-wrap:anywhere}
+.new summary:hover{color:var(--accent-text)}
+.new .quote blockquote:before{content:"“";font:64px/.78 Georgia,serif;color:var(--accent);display:block;height:32px}
+.new main{max-width:1230px;gap:clamp(44px,5vw,72px)}
+.new .quotes{grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch}
+.new .quotes h2{grid-column:1/-1}
+.new .quote{padding:clamp(22px,2.4vw,34px);background:var(--bg-2);border-radius:18px;border:1px solid var(--border-soft)}
+.new .quote blockquote{font-size:clamp(16px,1.35vw,19px)}
+.new .faq details[open] summary:after{box-shadow:none}
+.D h2{text-align:center}
+.D .faq{width:min(100%,920px);margin:auto}
+.D .faq-list{border-top:1px solid var(--border)}
+.D summary{justify-content:start;gap:15px}
+.D summary:after{margin-left:auto}
+.D summary svg{width:22px;height:22px;flex:none;stroke:var(--accent-text);fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.D details p{padding-left:37px}
+.E main{max-width:1100px}
+.E .quotes{grid-template-columns:1fr;gap:20px}
+.E .quote{grid-area:2/1;visibility:hidden;background:linear-gradient(115deg,#113655,#105664);padding:clamp(24px,4vw,54px);gap:26px}
+.E .quote.chosen{visibility:visible}
+.E .quote blockquote{color:white;font-size:clamp(20px,2vw,28px);line-height:1.4;font-weight:500;letter-spacing:-.025em}
+.E .quote blockquote:before{color:#7ee8d9}
+.E figcaption{color:#d2e6f0}
+.E figcaption strong{color:white}
+.E .quote figcaption:before{background:#ffffff20;color:white}
+.switch{display:flex;gap:8px;justify-content:center}
+.switch button{border-radius:24px}
+.E .faq{grid-template-columns:1fr minmax(240px,36%);align-items:center}
+.E .faq-list,.empty{grid-column:1/-1}
+.E input{font:inherit;font-size:16px;background:var(--bg-2);color:var(--text);padding:12px 16px;border-radius:10px;border:1px solid var(--border);width:100%}
+.E .faq-list{border-top:1px solid var(--border)}
+.F .quote{position:relative;gap:16px;box-shadow:0 8px 26px #05234808}
+.F .quote figcaption{grid-row:1}
+.F .quote blockquote:before{position:absolute;right:22px;top:24px}
+.F .quote blockquote{font-size:16px}
+.F .faq-list{gap:26px}
+.F .topic{border:1px solid var(--border-soft);background:var(--bg-2);padding:0 clamp(16px,2.5vw,32px);border-radius:16px}
+.F .topic h3{display:flex;align-items:center;gap:12px;font-size:19px;letter-spacing:-.02em;padding:20px 0 14px;border-bottom:1px solid var(--border-soft)}
+.F .topic h3 span{color:var(--accent-text);font-size:14px}
+.F details:last-child{border:0}
+.F summary{font-size:16px;padding-block:13px;font-weight:500}
+@media(max-width:960px){
+ nav strong{display:none}nav{justify-content:center;padding:8px}
+}
+@media(max-width:740px){
+ nav{gap:3px;padding:6px 4px}nav span{display:none}nav button{min-width:42px;padding:10px 6px;font-size:12px}
+ .new main{padding:30px 18px 52px;gap:40px}
+ .new .quotes,.new .faq{grid-template-columns:minmax(0,1fr);gap:16px}
+ .new h2{font-size:28px}
+ .new summary{font-size:16px;padding:15px 0;gap:10px}
+ .new details p{padding:0 0 18px}
+ .new .quote{padding:20px}
+ .D summary svg{width:19px}
+ .switch button{font-size:13px;padding-inline:10px}
+ .F .faq-list{gap:16px}
+}
+[hidden]{display:none!important}
+</style>
+<body>
+<nav aria-label="Comparar diseños">
+  <strong>Kapital · Reseñas y preguntas</strong>
+  <button data-key="D">D<span> · Tarjetas</span></button>
+  <button data-key="E">E<span> · Destacada</span></button>
+  <button data-key="F">F<span> · Guía</span></button>
+  <button data-key="actual">Actual</button>
+  <button id="mode">Modo oscuro</button>
+</nav>
+<main></main>
+<script>
+const $=s=>document.querySelector(s);
+const keys=document.querySelectorAll('[data-key]');
+let source;
+function render(){
+  if(!source)return;
+  const key=/^#(D|E|F|actual)$/.test(location.hash)?location.hash.slice(1):'D';
+  document.body.className=key==='actual'?key:'new '+key;
+  keys.forEach(b=>b.setAttribute('aria-pressed',b.dataset.key===key));
+  $('main').replaceChildren(...['#clientes','#preguntas'].map(s=>source.querySelector(s).cloneNode(true)));
+  scrollTo({top:0,behavior:'instant'});
+  document.querySelectorAll('.quote .review-photo').forEach(img=>img.remove());
+  if(key==='actual')return;
+  $('.quotes h2').textContent='Lo que cuentan nuestros clientes';
+  const quotes=[...document.querySelectorAll('.quote')];
+  quotes.forEach(q=>{
+    const author=q.querySelector('strong').textContent.split(' ');
+    q.querySelector('figcaption').dataset.initials=author[0][0]+author.at(-1)[0];
+  });
+  const items=[...document.querySelectorAll('details')];
+  items.forEach((item,i)=>{
+    item.name='dudas';
+    item.querySelector('summary').dataset.index=String(i+1).padStart(2,'0');
+  });
+  if(key==='D'){
+    const paths=[
+      'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M12 6v6l4 2',
+      'M4 18V5q0-3 8-3t8 3v13H4ZM4 12h16M4 6h16M7 15h1m8 0h1M6 18v3m12-3v3',
+      'M12 22S4 14 4 9a8 8 0 1 1 16 0c0 5-8 13-8 13ZM15 9a3 3 0 1 1-6 0 3 3 0 1 1 6 0',
+      'M12 2 3 6v5q0 7 9 11 9-4 9-11V6ZM8 12l3 3 5-6',
+      'M3 7l9-5 9 5v10l-9 5-9-5V7Zm0 0 9 5 9-5m-9 5v10M7.5 4.5l9 5',
+      'M3 3v18h18M8 16v-4m5 4V5m5 11V9',
+      'M3 14v-3a9 9 0 0 1 18 0v6q0 4-7 4M3 11h4v6H3zM21 11h-4v6h4'
+    ];
+    items.forEach((el,i)=>el.querySelector('summary').insertAdjacentHTML('afterbegin','<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+paths[i]+'"/></svg>'));
+    items[0].open=true;
+  }
+  if(key==='E'){
+    $('.quotes').insertAdjacentHTML('beforeend','<div class="switch" role="group" aria-label="Elegir testimonio"></div>');
+    quotes.forEach(q=>{
+      const button=document.createElement('button');
+      button.textContent=q.querySelector('strong').textContent;
+      button.onclick=()=>{
+        quotes.forEach(el=>el.classList.toggle('chosen',el===q));
+        for(const b of $('.switch').children)b.setAttribute('aria-pressed',b===button);
+      };
+      $('.switch').append(button);
+    });
+    $('.switch button').click();
+    $('.faq h2').insertAdjacentHTML('afterend','<input type="search" placeholder="Buscar una pregunta" aria-label="Buscar en preguntas y respuestas">');
+    $('.faq').insertAdjacentHTML('beforeend','<p class="empty" role="status" hidden>Sin resultados. Prueba con «horario» o «envíos».</p>');
+    const clean=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();
+    $('.faq input').oninput=e=>{
+      items.forEach(el=>el.hidden=!clean(el.textContent).includes(clean(e.target.value)));
+      $('.empty').hidden=items.some(el=>!el.hidden);
+    };
+  }
+  if(key==='F'){
+    const groups=[['Servicios y cobertura',[1,4]],['Seguridad y seguimiento',[2,3]],['Atención y costos',[0,5,6]]];
+    groups.forEach(([title,list],i)=>{
+      const group=document.createElement('div');
+      group.className='topic';
+      group.innerHTML='<h3><span>0'+(i+1)+'</span>'+title+'</h3>';
+      group.append(...list.map(n=>items[n]));
+      $('.faq-list').append(group);
+    });
+  }
+}
+keys.forEach(b=>b.onclick=()=>{history.replaceState(null,'','#'+b.dataset.key);render()});
+window.onhashchange=render;
+$('#mode').onclick=()=>{
+  const dark=document.documentElement.dataset.theme==='light';
+  document.documentElement.dataset.theme=dark?'dark':'light';
+  $('#mode').textContent=dark?'Modo claro':'Modo oscuro';
+};
+fetch('./index.html').then(r=>r.text()).then(html=>{
+  source=new DOMParser().parseFromString(html,'text/html');
+  document.body.prepend(source.querySelector('.mesh-page'));
+  render();
+}).catch(()=>{$('main').textContent='No se pudo cargar la landing local.'});
+</script>
+</body>
+</html>
