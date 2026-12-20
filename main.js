@@ -111,7 +111,8 @@
     els.forEach((el) => io.observe(el));
   };
   once([...document.querySelectorAll('.reveal')], 'in', { threshold: 0.12 });
-  once([document.getElementById('steps')], 'in', { threshold: 0.35 });
+  const stepsEl = document.getElementById('steps');
+  if (stepsEl) once([stepsEl], 'in', { threshold: 0.35 });
 
   // Listas que entran una a una y fotos que se descubren con el corte diagonal de la K
   if (!reduceMotion) {
