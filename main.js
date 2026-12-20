@@ -115,7 +115,7 @@
 
   // Listas que entran una a una y fotos que se descubren con el corte diagonal de la K
   if (!reduceMotion) {
-    const groups = [...document.querySelectorAll('.about-head, .about-stats, .pillars, .svc-tabs, .how, .reasons, .quotes, .faq-list, .contact-list, .steps, .biz-grid, .biz-flow')];
+    const groups = [...document.querySelectorAll('.bento, .svc-tabs, .how, .reasons, .quotes, .faq-list, .contact-list, .steps, .biz-grid, .biz-flow')];
     groups.forEach((g) => {
       g.classList.add('stg');
       [...g.children].forEach((child, i) => child.style.setProperty('--i', String(Math.min(i, 8))));
@@ -302,6 +302,28 @@
       else if (keys[e.key]) { e.preventDefault(); selectTab(tabs[(i + keys[e.key] + tabs.length) % tabs.length], true); }
     });
   });
+
+  // Malla de color: solo se mueve mientras está en pantalla
+  if (hasIO) {
+    const meshIo = new IntersectionObserver((entries) => entries.forEach((en) => en.target.classList.toggle('on', en.isIntersecting)), { rootMargin: '100px' });
+    document.querySelectorAll('.mesh').forEach((m) => meshIo.observe(m));
+  }
+  // Tarjetas bento: el borde se ilumina donde está el cursor (solo mientras el mouse está encima)
+  if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+    document.querySelectorAll('.b-card').forEach((card) => {
+      let raf = 0, ex = 0, ey = 0;
+      card.addEventListener('pointermove', (e) => {
+        ex = e.clientX; ey = e.clientY;
+        if (raf) return;
+        raf = requestAnimationFrame(() => {
+          raf = 0;
+          const r = card.getBoundingClientRect();
+          card.style.setProperty('--mx', (ex - r.left) + 'px');
+          card.style.setProperty('--my', (ey - r.top) + 'px');
+        });
+      });
+    });
+  }
 
   // Unidades (escritorio): la sección se fija y cada ~2 pasos de ruedita salta completa al siguiente vehículo
   const fleetEl = document.querySelector('[data-hs-fleet]');
@@ -650,6 +672,16 @@
 
   // Monitoreo en vivo (portada y vista para empresas): un reloj de turno (05:05 a 06:00) mueve unidades,
   // paradas, lista, indicadores y actividad. Cada monitor lleva su propio reloj y lo apaga cuando no se ve.
+  // Mientras se hace scroll: el mapa no reacciona al cursor ni se redibuja, así el scroll no se traba al pasar por encima
+  const liveEls = [...document.querySelectorAll('.live')];
+  let liveScrolling = false;
+  let liveScrollTimer = 0;
+  window.addEventListener('scroll', () => {
+    if (!liveScrolling) { liveScrolling = true; liveEls.forEach((l) => l.classList.add('is-scrolling')); }
+    clearTimeout(liveScrollTimer);
+    liveScrollTimer = setTimeout(() => { liveScrolling = false; liveEls.forEach((l) => l.classList.remove('is-scrolling')); }, 160);
+  }, { passive: true });
+
   const initLive = (live) => {
     const NS = 'http://www.w3.org/2000/svg';
     const svg = live.querySelector('.live-map');
@@ -863,7 +895,7 @@
     let lastT = T_START;
     let lastDraw = -Infinity;
     let raf = 0;
-    const FRAME_MS = 32; // ~30 cuadros por segundo: el movimiento sigue fluido y cuesta la mitad
+    const FRAME_MS = 0; // un cuadro por cada refresco de pantalla: a 30 cuadros se veía a tirones en monitores rápidos
     const loop = (now) => {
       raf = 0;
       if (!visible || paused) { prev = null; return; } // fuera de pantalla el reloj se apaga del todo
