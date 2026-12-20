@@ -524,7 +524,7 @@ h2,h3{color:var(--text)}
   .pillars>li:hover .pillar-n{color:var(--accent-text)}
   .values li:hover{border-color:var(--brand-teal);background:color-mix(in srgb,var(--brand-teal) 10%,transparent)}
   .nav-cta:hover svg{transform:translateX(2px)}
-  .theme-btn:hover,.menu-btn:hover{background:var(--bg-2)}
+  .menu-btn:hover{background:var(--bg-2)}
   .btn-primary:hover{background:#3fcab7}
   .btn-ghost:hover{border-color:var(--text-2)}
   .btn-light:hover{background:#e0f2fe}
@@ -1047,13 +1047,16 @@ html.hs-on .hs-pin::after{content:'';position:absolute;left:var(--gutter);right:
 @keyframes px-fast{from{translate:0 0}to{translate:0 -56px}}
 @keyframes px-mesh{from{translate:0 -12%}to{translate:0 12%}}
 
-/* Neumorfismo, solo en controles pequeños */
-.theme-btn{background:var(--bg);box-shadow:4px 4px 10px rgb(0 0 0/.55),-3px -3px 8px rgb(255 255 255/.05),inset 0 1px 0 rgb(255 255 255/.05);transition:box-shadow .25s var(--ease),color .3s var(--ease)}
-.theme-btn:active{box-shadow:inset 3px 3px 8px rgb(0 0 0/.6),inset -2px -2px 6px rgb(255 255 255/.05)}
+/* Selector integrado en la navegación */
+@media (hover:hover) and (pointer:fine){
+  .theme-btn:hover{background:color-mix(in srgb,currentColor 8%,transparent)}
+}
+.theme-btn:active{background:color-mix(in srgb,currentColor 13%,transparent)}
+.theme-btn:focus-visible{outline:2px solid var(--accent-text);outline-offset:2px}
+
+/* Controles de preguntas frecuentes */
 .faq summary::after{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--bg-2);box-shadow:4px 4px 10px rgb(0 0 0/.5),-3px -3px 8px rgb(255 255 255/.05);font-size:1.375rem;transition:transform .5s var(--ease),box-shadow .3s var(--ease)}
 .faq details[open] summary::after{box-shadow:inset 3px 3px 8px rgb(0 0 0/.55),inset -2px -2px 6px rgb(255 255 255/.05)}
-[data-theme="light"] .theme-btn{box-shadow:4px 4px 10px rgb(148 163 184/.45),-4px -4px 10px #fff}
-[data-theme="light"] .theme-btn:active{box-shadow:inset 3px 3px 8px rgb(148 163 184/.5),inset -3px -3px 8px #fff}
 [data-theme="light"] .faq summary::after{box-shadow:4px 4px 10px rgb(148 163 184/.45),-4px -4px 10px #fff}
 [data-theme="light"] .faq details[open] summary::after{box-shadow:inset 3px 3px 8px rgb(148 163 184/.5),inset -3px -3px 8px #fff}
 
@@ -1214,7 +1217,7 @@ html.js .about-facts:not(.seen),html.js .about-facts:not(.seen) li,html.js .abou
 @media (max-width:560px){
   .site-header{width:calc(100% - var(--s-300));justify-content:space-between;gap:var(--s-100);padding:var(--s-50) var(--s-75) var(--s-50) var(--s-200)}
   .tools{gap:var(--s-100)}
-  .theme-btn{width:36px;height:36px;box-shadow:none;border:1px solid color-mix(in srgb,var(--text) 14%,transparent);background:transparent}
+  .theme-btn{width:36px;height:36px}
   .theme-btn svg{width:18px;height:18px}
   .nav-cta{margin-left:0;font-size:.8125rem;padding:var(--s-50) var(--s-200) var(--s-50) var(--s-100)}
   .nav-cta svg{display:none}
@@ -1241,7 +1244,7 @@ html[data-surface="soft"] .mesh i{animation:none;will-change:auto}
 @media(min-width:981px) and (max-height:820px){
   .fleet-pinned .catalog-img{height:clamp(210px,calc(100vh - 450px),350px)}
   .fleet-pinned .catalog-view{gap:18px}
-  .fleet-pinned .catalog-tabs img{height:44px}
+  .fleet-pinned .catalog-tabs .vehicle{height:44px}
   .fleet-pinned .catalog-tabs button{padding-block:10px}
   .fleet-pinned .catalog-info h3{font-size:clamp(36px,3.2vw,48px)}
   html.hs-on .svc-copy{padding:22px;gap:10px}
@@ -1252,3 +1255,60 @@ html[data-surface="soft"] .mesh i{animation:none;will-change:auto}
 [data-theme="light"]{--page-bg:#f5f8fb;--page-top:#eef3f9}
 body{background:linear-gradient(180deg,var(--page-top) 0,var(--page-bg) 1400px) var(--page-bg)}
 .mesh-page{display:none}
+/* Portada fotográfica. Las filas crecen con el contenido en pantallas bajas. */
+.entry{height:auto;min-height:100svh;grid-template-rows:auto auto;padding-top:90px}
+.entry-top{min-height:clamp(520px,calc(100svh - 302px),850px)}
+.entry-svcs{min-height:180px}
+.entry-svcs>.svc-chip{display:none}
+.entry .svc-card-pic{width:56%}
+.door,.entry .svc-card,#unidades .catalog-view{border-radius:22px}
+.door-body{padding:clamp(24px,2.6vw,52px);gap:16px}
+.door-title{max-width:15ch;text-wrap:balance;font-weight:700}
+.door-tag{font-size:15px;text-transform:none;letter-spacing:0;text-shadow:0 1px 5px #021124}
+.door-sub{font-size:16px;line-height:1.55;max-width:43ch;color:#eef4fc;text-wrap:pretty}
+.door-drv .door-body{max-width:min(92%,460px)}
+.door-drv .door-title{max-width:12ch}
+.door-pic img{filter:brightness(.94);object-position:32% 25%}
+.door-pic:after{content:"";position:absolute;inset:0;background:linear-gradient(15deg,#031426fa,rgba(3,20,38,.65) 37%,transparent 72%)}
+.door-photo:after{background:linear-gradient(10deg,#041730 3%,#041730bd 54%,#0417301a)}
+.door-drv:after{content:"";position:absolute;right:22px;bottom:24px;width:65px;height:34px;background:radial-gradient(#8cebd7 1.4px,transparent 1.6px) 0 0/11px 11px;opacity:.68;pointer-events:none}
+.door-biz .door-link,.door-drv .btn-light{background:#0a1529c9}
+.about-photo{border-radius:clamp(42px,7vw,100px) 22px 22px 22px}
+#clientes .quote{border-radius:26px;background:var(--bg-2);box-shadow:0 12px 38px #132e4809}
+#clientes .review-photo{width:60px;height:60px}
+#clientes .quote figcaption{padding-left:76px;min-height:60px}
+/* El tinte se desvanece hasta el fondo común en ambos extremos. */
+#contenido .section.alt{background:linear-gradient(transparent,rgb(40 182 163 / .04) 32% 68%,transparent)}
+@media(min-width:981px) and (hover:hover) and (pointer:fine){
+  .entry .door-body{width:min(100%,38vw);flex-shrink:0}
+  .entry .svc-card-text{width:20vw;max-width:54%}
+  .entry .door:is(:hover,:focus-within){flex-grow:1.32}
+  .entry .svc-card:is(:hover,:focus-visible){flex-grow:1.24}
+}
+@media(max-width:1150px){
+  .door-body{gap:12px}
+  .door-sub{font-size:15px;line-height:1.5}
+  .door-cta{flex-wrap:wrap;gap:10px}
+}
+@media(max-width:980px){
+  .entry{padding-top:76px;min-height:0}
+  .entry-top{min-height:0}
+  .entry .door{min-height:470px;padding-top:110px}
+  .entry .door-drv{padding-top:230px;flex-direction:row}
+  .door-pic{position:absolute;inset:0;height:100%}
+  .door-pic img{object-position:27% top}
+  .door-pic:after{background:linear-gradient(0deg,#031124fa 0%,#031124bf 45%,transparent 76%)}
+  .entry .door-body{max-width:100%;padding:20px}
+  .entry .door-title{font-size:clamp(30px,7.7vw,42px)}
+  .entry .door-cta a{font-size:14px;padding:0 14px;min-height:46px}
+  .entry .door-cta .door-go{padding-right:24px}
+  .door-drv:after{display:none}
+  .entry .svc-card{min-height:174px;padding:18px;flex-direction:column;align-items:flex-start;gap:16px}
+  .entry .svc-card-text{max-width:60%}
+  .entry .svc-card-t{font-size:20px;line-height:1.2}
+  .entry .svc-card-d{font-size:14px;line-height:1.45}
+  .entry .svc-card-go{position:static;font-size:13px;padding:7px 15px 7px 10px}
+}
+@media(prefers-reduced-motion:reduce){
+  .entry .door,.entry .svc-card{transition:none;flex-grow:1!important}
+}

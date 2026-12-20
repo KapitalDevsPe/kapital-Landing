@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="es">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Kapital · Tres propuestas</title>
+<style>
+@font-face{font-family:Manrope;src:url(assets/fonts/manrope-latin-wght.woff2)}
+*{box-sizing:border-box}
+body{--paper:#fff;--ink:#192e49;--line:#d5e0eb;--accent:#087966;--back:#dae3ec;margin:0;display:flex;flex-direction:column;height:100dvh;background:var(--back);color:var(--ink);font:600 14px Manrope,sans-serif}
+body.dark{color-scheme:dark;--paper:#0b1426;--ink:#edf4ff;--line:#344258;--accent:#68dfce;--back:#182338}
+header,nav,button,strong{display:flex;align-items:center}
+header{background:var(--paper);border-bottom:1px solid var(--line);padding:10px 2vw;gap:10px;justify-content:space-between}
+strong{gap:8px;font-size:15px}
+nav{gap:4px}
+button{font:inherit;gap:7px;justify-content:center;background:none;color:inherit;border:1px solid transparent;border-radius:8px;min-height:40px;padding:0 12px;cursor:pointer}
+button:hover{border-color:var(--line)}
+button[aria-pressed=true]{background:color-mix(in srgb,var(--accent) 11%,var(--paper));color:var(--accent);border-color:var(--accent)}
+button b{font-weight:700}
+svg{width:18px;height:18px;stroke:currentColor;stroke-width:1.6;fill:none}
+main{flex:1;min-height:0;display:flex;justify-content:center}
+iframe{width:100%;height:100%;border:0;background:var(--paper)}
+.mobile iframe{max-width:390px}
+output{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);padding:14px 20px;background:var(--paper);border:1px solid var(--line);border-radius:10px;box-shadow:0 8px 32px #0002;width:max-content;max-width:90%}
+@media(max-width:1050px){strong{display:none}button{padding:0 8px;font-size:13px}}
+@media(max-width:820px){#size{display:none}header{justify-content:center;padding:6px;gap:4px}nav{gap:2px}}
+@media(max-width:630px){button{font-size:12px;gap:4px;padding:0 6px}button span{display:none}nav:first-of-type{flex:1}nav:first-of-type button{flex:1}#mode{width:36px}}
+@media(max-width:375px){button{padding:0 3px;font-size:11px}#mode{width:28px}}
+</style>
+<body>
+<header>
+  <strong><img src="assets/logo.png" width="23" height="23" alt="">Kapital · Demos</strong>
+  <nav aria-label="Diseños de la landing">
+    <button data-design="A" title="Corporativa editorial"><b>A</b> Editorial</button>
+    <button data-design="B" title="Movilidad interactiva"><b>B</b> Rutas</button>
+    <button data-design="C" title="Premium humana"><b>C</b> Humana</button>
+
+  </nav>
+  <nav aria-label="Vista previa">
+    <button id="size" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M10 19h4"/></svg><span>Celular</span></button>
+    <button id="mode" aria-label="Cambiar tema"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 1 12 2Z"/><path fill="currentColor" d="M12 2a10 10 0 0 0 0 20Z"/></svg><span>Tema</span></button>
+  </nav>
+</header>
+<main><iframe title="Landing completa de Kapital Business"></iframe></main>
+<output hidden></output>
+<template id="variants">
+<style>
+[data-demo=A] .section:not(.tagline){border-top:1px solid var(--border-soft);background:var(--bg)}
+[data-demo=A] :is(.quote,.svc-card,.catalog-view,.about-photo,.faq-list details){border-radius:0;box-shadow:none}
+[data-demo=A] #contenido{counter-reset:chapter}
+[data-demo=A] #contenido :is(.about-title,.svc-title,#day-t,#catalog-title,.quotes h2,.faq h2):before{counter-increment:chapter;content:counter(chapter,decimal-leading-zero) "   /   KAPITAL";display:block;font:700 12px/1.5 Manrope;letter-spacing:.15em;color:var(--accent-text);margin-bottom:16px}
+[data-demo=B] .routing{display:grid;grid-template-rows:auto 1fr auto;border-radius:24px;overflow:hidden;background:var(--bg-2);border:1px solid var(--border-soft);box-shadow:0 18px 55px #002e5210}
+.routing header,.routing footer{display:flex;justify-content:space-between;align-items:center;padding:18px 22px;gap:8px;flex-wrap:wrap;background:var(--bg-2);font-size:14px;color:var(--text)}
+.routing header b{font-size:20px;letter-spacing:-.04em}
+.routing header span{color:var(--text-2);font-size:12px}
+.routing .map{position:relative;background:#102942 url(assets/lima-mapa.svg) center/cover;isolation:isolate}
+.routing .map:before{content:"";position:absolute;inset:0;background:#082b49aa;z-index:-1}
+.routing svg{display:block;width:100%;height:auto}
+.routing button{font:inherit;cursor:pointer;padding:9px 14px;border:1px solid var(--border-soft);border-radius:9px;color:inherit;background:none}
+.routing button[aria-pressed=true]{background:#28b6a3;color:#021b17}
+.routing output{position:absolute;left:5%;bottom:6%;color:white;background:#071c31ed;padding:9px 13px;border-radius:8px;font-size:14px}
+[data-demo=B] :is(.svc-tab.active,.faq-list details[open],.quote){background:color-mix(in srgb,var(--accent) 6%,var(--bg-2));border-left:3px solid var(--accent)}
+[data-demo=B] .svc-tab{padding-inline:14px}
+[data-demo=B] .catalog-view{background-image:radial-gradient(circle,color-mix(in srgb,var(--text) 10%,transparent) 1px,transparent 1.3px);background-size:19px 19px}
+[data-demo=B] .day-line time{color:var(--accent-text)}
+[data-demo=C] .about-photo{border-radius:100px 22px 22px 22px}
+[data-demo=C] .quote{border-radius:26px;background:var(--bg-2);box-shadow:0 12px 38px #132e4809}
+[data-demo=C] .review-photo,[data-demo=C] .review-photo img{width:62px;height:62px}
+[data-demo=C] .quote figcaption{grid-template-columns:62px auto}
+[data-demo=C] :is(.svc-card,.catalog-view){border-radius:22px}
+[data-demo=C] #contenido .alt{background:color-mix(in srgb,var(--bg) 95%,#28b6a3)}
+.routing-demo{display:none}
+[data-demo] .entry{height:auto;min-height:100svh;grid-template-rows:auto auto;padding-top:90px}
+[data-demo] .entry-top{min-height:clamp(520px,calc(100svh - 302px),850px)}
+[data-demo] .door{flex:1 1 0}
+[data-demo] .door-body{padding:clamp(24px,2.6vw,52px);gap:16px}
+[data-demo] .door-title{max-width:15ch;text-wrap:balance}
+[data-demo] .door-drv .door-body{max-width: min(92%,460px)}
+[data-demo] .door-drv .door-title{max-width:12ch}
+[data-demo] .door-sub{color:#eef4fc;text-wrap:pretty}
+[data-demo] .door-pic:after{content:"";position:absolute;inset:0;background:linear-gradient(22deg,#020a1ce8,transparent 72%)}
+[data-demo] .entry-svcs{min-height:180px}
+[data-demo] .entry-svcs>.svc-chip{display:none}
+[data-demo] .entry-svcs .svc-card{flex:1 1 0}
+[data-demo] .door-link,[data-demo] .door-drv .btn-light{background:#0a1529c9}
+[data-demo=A] .door-tag:before{width:34px;height:2px;box-shadow:none}
+[data-demo=A] .door,[data-demo=A] .entry .svc-card{border-radius:6px}
+[data-demo=A] .door-tag{letter-spacing:.14em}
+[data-demo=A] .door-body{border-left:2px solid #28b6a3;margin:0 0 32px 5%;padding:0 5% 0 4%;max-width:90%}
+[data-demo=A] .door-drv .door-body{max-width:min(92%,490px)}
+[data-demo=A] .svc-card-k{letter-spacing:.16em}
+[data-demo=B] .door-tag{justify-self:start;padding:7px 13px;border:1px solid #81e8db66;border-radius:20px;background:#031629b8}
+[data-demo=B] .door-tag:before{border-radius:50%;box-shadow:0 0 0 4px #28b6a333;margin-right:3px}
+[data-demo=B] .door-biz:after{content:"";position:absolute;inset:0 0 auto auto;width:45%;height:30%;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 150'%3E%3Cpath d='M35 100H98Q114 100 126 88L173 41Q185 29 204 29H270' stroke='%23a2f5e6' stroke-width='2' fill='none' stroke-dasharray='6 5'/%3E%3Cg fill='%2328b6a3' stroke='white' stroke-width='2'%3E%3Ccircle cx='35' cy='100' r='6'/%3E%3Ccircle cx='270' cy='29' r='6'/%3E%3C/g%3E%3C/svg%3E") right top/contain no-repeat;pointer-events:none}
+[data-demo=B] .entry .svc-card{border-bottom:3px solid var(--brand-teal)}
+[data-demo=B] .entry .svc-courier{border-bottom-color:var(--brand-blue)}
+[data-demo=B] .routing-demo{display:grid;grid-template-columns:1fr 1.2fr;align-items:center;gap:5vw}
+.routing-demo p{color:var(--text-2);font-size:18px;line-height:1.6;max-width:42ch;margin-top:20px}
+[data-demo=C] .door{border-radius:22px}
+[data-demo=C] .door-tag{font-size:15px;text-transform:none;letter-spacing:0}
+[data-demo=C] .door-title{font-weight:700}
+[data-demo=C] .door-sub{font-size:16px;line-height:1.55;max-width:43ch}
+[data-demo=C] .door-pic img{filter:brightness(.94);object-position:32% 25%}
+[data-demo=C] .door-pic:after{background:linear-gradient(15deg,#031426fa,rgba(3,20,38,.65) 37%,transparent 72%)}
+[data-demo=C] .door-photo:after{background:linear-gradient(10deg,#041730 3%,#041730ab 54%,transparent)}
+[data-demo=C] .door-drv:after{content:"";position:absolute;right:22px;bottom:24px;width:65px;height:34px;background:radial-gradient(#8cebd7 1.4px,transparent 1.6px) 0 0/11px 11px;opacity:.68}
+[data-demo=C] .entry .svc-card-pic{width:56%}
+@media(max-width:1050px){
+[data-demo] .door-body{gap:12px}
+[data-demo] .door-sub{font-size:15px;line-height:1.5}
+[data-demo] .entry-svcs .svc-card{min-height:200px}
+[data-demo] .door-cta{flex-wrap:wrap;gap:10px}
+}
+@media(max-width:900px){
+[data-demo] .entry{padding-top:76px}
+[data-demo] .entry-top,[data-demo] .entry-svcs{flex-direction:column;min-height:0}
+[data-demo] .entry .door,[data-demo] .entry .svc-card{flex:0 0 auto}
+[data-demo] .entry .door{min-height:470px;padding-top:110px}
+[data-demo] .entry .door-drv{padding-top:230px;flex-direction:row}
+[data-demo] .entry .door-pic{position:absolute;inset:0;height:100%}
+[data-demo] .entry .door-pic img{object-position:27% top}
+[data-demo] .entry .door-pic:after{background:linear-gradient(0deg,#031124fa 0%,#031124bf 45%,transparent 76%)}
+[data-demo] .entry .door-body{max-width:100%;padding:20px}
+[data-demo=A] .entry .door-body{padding:0 14px;margin-bottom:24px}
+[data-demo] .entry .door-title{font-size:clamp(30px,7.7vw,42px)}
+[data-demo] .entry .door-cta a{font-size:14px;padding:0 14px;min-height:46px}
+[data-demo] .entry .door-go{padding-right:24px!important}
+[data-demo] .entry .svc-card{min-height:174px;padding:18px}
+[data-demo] .entry .svc-card-text{max-width:57%}
+[data-demo] .entry .svc-card-t{font-size:20px;line-height:1.2}
+[data-demo] .entry .svc-card-d{font-size:14px;line-height:1.45}
+[data-demo] .entry .svc-card-go{right:8px;bottom:12px;font-size:13px;padding:7px 15px 7px 10px}
+[data-demo=C] .door-drv:after{display:none}
+[data-demo=B] .routing-demo{grid-template-columns:1fr}
+.routing footer,.routing header{padding:12px}
+.routing button{font-size:13px;padding:9px}
+.routing output{font-size:12px}
+}</style></template><template id="concept"><section class="section routing-demo"><div><h2 class="heading-2">Cada turno tiene su ruta</h2><p>Elige un turno para explorar un recorrido de ejemplo en Kapital Routing.</p></div><div class="routing">
+<header><b>Kapital Routing</b><span>Simulación de turnos</span></header>
+<div class="map">
+<svg viewBox="0 0 500 310" aria-label="Recorrido ilustrativo" role="img">
+<path fill="none" stroke="#32eed4" stroke-width="5" stroke-linejoin="round"/>
+<circle cx="72" cy="210" r="8" fill="white" stroke="#28b6a3" stroke-width="4"/>
+<circle cx="409" cy="74" r="8" fill="white" stroke="#28b6a3" stroke-width="4"/>
+<g fill="white" font-family="Manrope" font-size="17" font-weight="700"><text x="35" y="187">Recojo</text><text x="385" y="50">Sede</text></g>
+<circle r="13" fill="#2b8ae0" stroke="white" stroke-width="4"/>
+</svg>
+<output aria-live="polite"></output>
+</div>
+<footer><button>Mañana</button><button>Tarde</button><button>Noche</button></footer></div></section></template><script>
+const frame=document.querySelector('iframe');
+const choices=document.querySelectorAll('[data-design]');
+const mode=document.querySelector('#mode');
+const size=document.querySelector('#size');
+const notice=document.querySelector('output');
+let page, timer;
+function choose(){
+  const key=/^#(A|B|C|actual)$/.test(location.hash)?location.hash.slice(1):'C';
+  for(const button of choices)button.setAttribute('aria-pressed',button.dataset.design===key);
+  if(!page)return;
+  const root=page.documentElement;
+  if(key==='actual'||key==='C') delete root.dataset.demo;
+  else root.dataset.demo=key;
+  page.defaultView.dispatchEvent(new Event('resize'));
+}
+function syncTheme(){
+  const dark=page.documentElement.dataset.theme==='dark';
+  document.body.classList.toggle('dark',dark);
+  mode.querySelector('span').textContent=dark?'Modo claro':'Modo oscuro';
+  mode.setAttribute('aria-label',mode.textContent.trim());
+}
+function previewOnly(event){
+  event.preventDefault();
+  event.stopImmediatePropagation();
+  notice.textContent='Vista previa · No se envían datos desde esta demo.';
+  notice.hidden=false;
+  clearTimeout(timer);
+  timer=setTimeout(()=>notice.hidden=true,3200);
+}
+for(const button of choices)button.onclick=()=>location.hash=button.dataset.design;
+window.addEventListener('hashchange',choose);
+mode.onclick=()=>page?.querySelector('.theme-btn').click();
+size.onclick=()=>{
+  const section=page && [...page.querySelectorAll('section,footer')].find(el=>{
+    const rect=el.getBoundingClientRect();
+    return rect.top<frame.clientHeight/2 && rect.bottom>frame.clientHeight/2 && rect.right>0 && rect.left<frame.clientWidth;
+  });
+  const mobile=document.body.classList.toggle('mobile');
+  size.setAttribute('aria-pressed',mobile);
+  size.querySelector('span').textContent=mobile?'Escritorio':'Celular';
+  if(section)requestAnimationFrame(()=>requestAnimationFrame(()=>section.scrollIntoView({behavior:'instant'})));
+};
+frame.onload=()=>{
+  page=frame.contentDocument;
+  if(!page)return;
+  page.head.append(document.querySelector('#variants').content.cloneNode(true));
+  page.querySelector('#un-dia').after(document.querySelector('#concept').content.cloneNode(true));
+
+  const map=page.querySelector('.routing');
+  const routes=[
+    ['M72 210 H140 Q156 210 156 194 V150 L232 74 H409','05:30 · Bus corporativo',.26],
+    ['M72 210 L155 127 H260 Q280 127 280 107 V74 H409','14:00 · Sprinter',.54],
+    ['M72 210 H273 L325 158 V114 L365 74 H409','23:00 · Van',.79]
+  ];
+  const tabs=map.querySelectorAll('button');
+  tabs.forEach((tab,i)=>tab.onclick=()=>{
+    tabs.forEach(t=>t.setAttribute('aria-pressed',t===tab));
+    const [d,label,pos]=routes[i], path=map.querySelector('path');
+    path.setAttribute('d',d);
+    const point=path.getPointAtLength(path.getTotalLength()*pos);
+    map.querySelector('circle:last-child').setAttribute('transform','translate('+point.x+' '+point.y+')');
+    map.querySelector('output').textContent=label;
+  });
+  tabs[0].click();
+  page.addEventListener('submit',previewOnly,true);
+  page.addEventListener('click',event=>{
+    const link=event.target.closest('a');
+    if(link && !link.getAttribute('href')?.startsWith('#')) previewOnly(event);
+  },true);
+  new MutationObserver(syncTheme).observe(page.documentElement,{attributes:true,attributeFilter:['data-theme']});
+  choose();
+  syncTheme();
+  page.defaultView.dispatchEvent(new Event('resize'));
+};
+choose();
+frame.src='./index.html';
+</script>
+</body>
+</html>
