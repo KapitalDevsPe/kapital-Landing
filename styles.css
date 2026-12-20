@@ -1123,10 +1123,11 @@ html.hs-on .hs-pin::after{content:'';position:absolute;left:var(--gutter);right:
 /* ══ Malla de color de toda la página ══
    Una sola capa fija detrás de todo: las secciones son transparentes, así el fondo es el mismo en toda la web.
    Al bajar, la malla gira despacio (ligado al scroll, en la tarjeta gráfica), y las manchas se mueven solas. */
-.mesh-page{position:fixed;inset:-10vmax;z-index:-1}
-.mesh-page .m1{left:-8vmax;top:-6vmax}
-.mesh-page .m2{right:-6vmax;top:30vh}
-.mesh-page .m3{left:30vw;bottom:-20vmax}
+/* cuadrado de 150vmax centrado: cubre la diagonal de la pantalla en cualquier ángulo de giro */
+.mesh-page{position:fixed;inset:auto;width:150vmax;height:150vmax;left:calc(50vw - 75vmax);top:calc(50vh - 75vmax);z-index:-1}
+.mesh-page .m1{left:calc(50% - 50vw - 18vmax);top:calc(50% - 50vh - 16vmax)}
+.mesh-page .m2{right:calc(50% - 50vw - 16vmax);top:calc(50% - 50vh + 30vh - 10vmax)}
+.mesh-page .m3{left:calc(50% - 50vw + 30vw - 10vmax);bottom:calc(50% - 50vh - 30vmax)}
 .entry,.facts-band,.section,.section.alt,.band,.site-footer,.platform,.biz-clients{background:transparent}
 .section.alt{--wipe-bg:var(--bg)}
 @supports (animation-timeline:scroll()){
