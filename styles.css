@@ -1230,3 +1230,9 @@ html[data-surface="soft"] .mesh i{animation:none;will-change:auto}
   .fleet-pinned .catalog-info h3{font-size:clamp(36px,3.2vw,48px)}
   html.hs-on .svc-copy{padding:22px;gap:10px}
 }
+/* ── Fondo general sólido y sobrio (reemplaza la malla de color animada) ──
+   Un azul noche apenas más claro arriba, casi imperceptible; en claro, gris muy suave. */
+:root{--page-bg:#050c1d;--page-top:#08132a}
+[data-theme="light"]{--page-bg:#f5f8fb;--page-top:#eef3f9}
+body{background:linear-gradient(180deg,var(--page-top) 0,var(--page-bg) 1400px) var(--page-bg)}
+.mesh-page{display:none}
