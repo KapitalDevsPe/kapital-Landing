@@ -1213,3 +1213,10 @@ html.js .about-facts:not(.seen),html.js .about-facts:not(.seen) li,html.js .abou
   .nav-cta svg{display:none}
   .menu-btn{width:40px;height:40px}
 }
+
+/* ── Fondo general sólido y sobrio (reemplaza la malla de color animada) ──
+   Un azul noche apenas más claro arriba, casi imperceptible; en claro, gris muy suave. */
+:root{--page-bg:#050c1d;--page-top:#08132a}
+[data-theme="light"]{--page-bg:#f5f8fb;--page-top:#eef3f9}
+body{background:linear-gradient(180deg,var(--page-top) 0,var(--page-bg) 1400px) var(--page-bg)}
+.mesh-page{display:none}
