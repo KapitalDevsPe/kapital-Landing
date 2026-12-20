@@ -544,7 +544,7 @@
   }
 
   // Cifras: cuentan desde 0 la primera vez que aparecen en pantalla
-  const COUNT_MS = 1800;
+  const COUNT_MS = 2200;
   const fmtCount = (n) => (n >= 1000 ? String(n).replace(/\B(?=(\d{3})+(?!\d))/g, '\u00a0') : String(n));
   const runCount = (el) => {
     const target = Number(el.dataset.to);
@@ -553,7 +553,7 @@
     const step = (now) => {
       t0 ??= now;
       const k = Math.min(1, (now - t0) / COUNT_MS);
-      const eased = 1 - Math.pow(1 - k, 4);
+      const eased = 1 - Math.pow(1 - k, 3);
       el.textContent = fmtCount(Math.round((target * eased) / unit) * unit);
       if (k < 1) requestAnimationFrame(step);
     };
@@ -566,7 +566,9 @@
       entries.forEach((e) => {
         if (!e.isIntersecting) return;
         io.unobserve(e.target);
-        runCount(e.target);
+        // En tarjetas que aparecen con fundido, el conteo empieza cuando la tarjeta ya se ve
+        const inCard = e.target.closest('.stg');
+        setTimeout(() => runCount(e.target), inCard ? 450 : 0);
       });
     }, { threshold: 0.6 });
     counters.forEach((el) => io.observe(el));
