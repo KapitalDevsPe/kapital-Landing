@@ -539,6 +539,12 @@
     };
     requestAnimationFrame(tick);
   };
+  // La barra de cifras de Nosotros empieza su entrada al aparecer en pantalla
+  const aboutFacts = document.querySelector('.about-facts');
+  if (aboutFacts) {
+    if (hasIO) new IntersectionObserver(([e], o) => { if (e.isIntersecting) { aboutFacts.classList.add('seen'); o.disconnect(); } }, { threshold: 0.5 }).observe(aboutFacts);
+    else aboutFacts.classList.add('seen');
+  }
   if (!reduceMotion && hasIO) {
     document.querySelectorAll('.facts').forEach((f) => runTrack(f, f.classList.contains('biz-facts') ? 1900 : 2200));
   }

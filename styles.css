@@ -1170,3 +1170,10 @@ html.hs-on .svc-panel .svc-copy>*,html.hs-on .svc-panel .svc-chip,html.hs-on .sv
 @media (hover:hover){.b-pillar:hover .pillar-n{-webkit-text-stroke-color:color-mix(in srgb,var(--brand-teal) 60%,transparent)}}
 [data-theme="light"] .b-pillar .pillar-n{-webkit-text-stroke-color:color-mix(in srgb,var(--brand-teal) 45%,transparent)}
 @media (max-width:980px){.b-pillar .pillar-n{font-size:4.5rem}}
+
+/* Cifras de Kapital debajo de Nosotros: la línea y los puntos entran cuando la barra aparece en pantalla */
+.about-facts{position:relative;z-index:1;margin-top:var(--s-600);padding:0}
+.about-facts::before{left:0}
+.about-facts strong{font-size:1.5rem;line-height:2rem;letter-spacing:-.02em}
+html.js .about-facts:not(.seen),html.js .about-facts:not(.seen) li,html.js .about-facts:not(.seen) li::before,html.js .about-facts:not(.seen)::before{animation-play-state:paused}
+.about-facts::after{left:12px!important;width:calc(100% - 12px)!important}
