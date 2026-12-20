@@ -303,7 +303,7 @@
   // Unidades (escritorio): el catálogo se queda fijo y cada ~2 pasos de ruedita pasa completo al siguiente vehículo.
   // No se intercepta la rueda: la página sigue bajando y ese avance elige la unidad.
   const fleetView = fleet.querySelector('.catalog-view');
-  const fleetMq = window.matchMedia('(min-width: 981px) and (min-height: 620px) and (prefers-reduced-motion: no-preference)');
+  const fleetMq = window.matchMedia('(min-width: 981px) and (min-height: 620px) and (hover: hover) and (pointer: fine) and (orientation: landscape) and (prefers-reduced-motion: no-preference)');
   const F_ZONE = 200;
   let fOn = false, fTick = false, fDist = 0, fStick = 0, fIdx = -1;
   const fMeasure = () => {
@@ -409,8 +409,9 @@
   // Scroll horizontal (escritorio): Servicios queda fijo y la ruedita pasa sus pestañas 1 → 2 → 3 hacia la derecha;
   // luego entra «Un día con Kapital» y la ruedita avanza las horas. No se intercepta la rueda: la página
   // sigue bajando y ese avance se traduce en movimiento lateral.
+  // Solo en PC: pantalla ancha y horizontal, con mouse o touchpad (los celulares y tablets táctiles no entran)
   const hsEl = document.querySelector('[data-hs]');
-  const hsMq = window.matchMedia('(min-width: 981px) and (min-height: 620px) and (prefers-reduced-motion: no-preference)');
+  const hsMq = window.matchMedia('(min-width: 981px) and (min-height: 620px) and (hover: hover) and (pointer: fine) and (orientation: landscape) and (prefers-reduced-motion: no-preference)');
   if (hsEl && services && day) {
     const pin = hsEl.querySelector('.hs-pin');
     const track = hsEl.querySelector('.hs-track');
