@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="es" data-theme="light">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Kapital · Propuestas de footer</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Michroma&text=APITL&display=swap">
+<link rel="stylesheet" href="styles.css">
+<style>
+body{min-height:100svh;display:flex;flex-direction:column}
+.preview{margin:auto 0;padding:40px var(--gutter)}
+.preview h1{font:700 clamp(24px,3vw,40px)/1.2 Manrope,sans-serif;letter-spacing:-.04em}
+.controls{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin-top:24px}
+.controls button{font:600 14px/20px Manrope,sans-serif;color:var(--text);background:transparent;border:1px solid var(--border);border-radius:8px;padding:11px 16px;cursor:pointer}
+.controls button:hover{border-color:var(--accent)}
+.controls [aria-pressed=true]{background:var(--text);color:var(--bg)}
+#theme{margin-left:auto}
+.site-footer{background:var(--bg-2);padding-top:40px}
+.foot-brand .brand{font-size:1.55rem}
+.foot-h{font-weight:700}
+.foot-contact a{color:var(--text);font-weight:600}
+.foot-contact svg,.claims svg{stroke:var(--accent-text)}
+.foot a:hover,.foot-legal a:hover{color:var(--accent-text)}
+.foot-bottom{border-color:var(--border)}
+[data-design=A] .foot-contact{border-left:1px solid var(--border);padding-left:clamp(16px,2vw,32px)}
+[data-design=A] .foot{grid-template-columns:1.35fr 1fr 1fr minmax(17rem,1.45fr)}
+[data-design=A] .claims{background:var(--bg)}
+[data-design=B] .site-footer{background:linear-gradient(105deg,color-mix(in srgb,var(--brand-blue) 9%,var(--bg-2)),var(--bg-2) 58%);border-image:linear-gradient(90deg,var(--brand-teal),var(--brand-blue)) 1}
+[data-design=B] .foot-contact{grid-column:2;grid-row:1}
+[data-design=B] .foot{grid-template-columns:1.3fr minmax(15rem,1.4fr) 1fr 1fr}
+[data-design=B] .foot-h{display:flex;align-items:center;gap:10px}
+[data-design=B] .foot-h:before{display:block;content:"";width:7px;height:7px;border-radius:50%;border:2px solid var(--accent)}
+[data-design] .foot-contact{grid-area:auto}
+.foot-h::before,.foot-route{display:none}
+.site-footer{border-image:none}
+.foot-bottom{border-top:1px solid var(--border);padding-top:16px}
+.foot-legal .claims{border-color:var(--border)}
+[data-design=B] .foot-route{display:block;width:100%;height:auto;margin:-8px 0 12px}
+[data-design=B] .foot-bottom{border:0;padding-top:0}
+[data-design=B] .claims{border-color:var(--accent)}
+[data-design=C] .site-footer{background:var(--bg)}
+[data-design=C] .foot{grid-template-columns:1fr 1fr 1.2fr;gap:28px}
+[data-design=C] .foot-brand{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:24px;border-bottom:1px solid var(--border);padding-bottom:24px}
+[data-design=C] .foot-brand p{margin:0;max-width:52ch}
+[data-design=C] .socials{margin:0}
+[data-design=C] .brand{font-size:clamp(24px,2.5vw,40px);line-height:1.2}
+[data-design=C] .foot-h{font-size:1.375rem;letter-spacing:-.04em}
+@media(max-width:980px){
+ body[data-design] .foot{grid-template-columns:1fr 1fr minmax(15rem,1.25fr)}
+ body[data-design] .foot-contact{grid-area:auto;border:0;padding:0}
+ [data-design=C] .foot-brand{flex-wrap:wrap;gap:12px}
+ #theme{margin-left:0}
+}
+@media(max-width:760px){
+ .controls{display:grid;grid-template-columns:1fr 1fr}
+ .controls button{padding:10px 4px;height:100%}
+ .preview{padding-block:24px}
+ body[data-design] .foot{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 16px}
+ body[data-design] .foot-contact{grid-column:1/-1}
+ [data-design=C] .foot-brand{display:grid;padding-bottom:12px}
+ [data-design=C] .socials{margin-left:-10px}
+ .site-footer{padding-top:28px}
+}
+</style>
+<body data-design="A">
+<main class="preview">
+  <h1>Kapital · Propuestas de footer</h1>
+  <div class="controls">
+    <button data-option="A">A · Corporativo premium</button>
+    <button data-option="B">B · Tecnológico</button>
+    <button data-option="C">C · Minimalista editorial</button>
+    <button id="theme">Modo oscuro</button>
+  </div>
+</main>
+<script>
+const options = document.querySelectorAll('[data-option]');
+function choose(key) {
+  document.body.dataset.design = key;
+  for (const button of options) button.setAttribute('aria-pressed',button.dataset.option === key);
+  history.replaceState(null,'','#'+key);
+}
+for (const button of options) button.onclick = () => choose(button.dataset.option);
+function readDesign(){choose(/^#[ABC]$/.test(location.hash) ? location.hash.slice(1) : 'A')}
+window.addEventListener('hashchange',readDesign);
+readDesign();
+const toggle = document.querySelector('#theme');
+toggle.onclick = () => {
+  const root = document.documentElement;
+  const dark = root.dataset.theme === 'light';
+  root.dataset.theme = dark ? 'dark' : 'light';
+  toggle.textContent = dark ? 'Modo claro' : 'Modo oscuro';
+};
+async function preview() {
+  const response = await fetch('./index.html',{cache:'no-store'});
+  const page = new DOMParser().parseFromString(await response.text(),'text/html');
+  const footer = page.querySelector('footer');
+
+  for (const link of footer.querySelectorAll('a[href^="#"]')) link.href = './'+link.getAttribute('href');
+  for (const link of footer.querySelectorAll('[data-wa]')) link.href += '?text='+encodeURIComponent(link.dataset.wa);
+  document.body.append(footer);
+}
+preview().catch(()=>document.querySelector('main').append('No se pudo cargar el footer. Abre la demo desde el servidor local.'));
+</script>
+</body>
+</html>

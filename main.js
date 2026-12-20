@@ -97,7 +97,7 @@
 
   // Tarjetas de servicio de la primera vista: llevan al formulario con el servicio ya elegido
   document.querySelectorAll('[data-pick]').forEach((a) => {
-    a.addEventListener('click', () => { form.elements.servicio.value = a.dataset.pick; });
+    a.addEventListener('click', () => { prepareService(a.dataset.pick); });
   });
 
   // Aparición de secciones: una sola vez, al entrar en pantalla
@@ -269,101 +269,74 @@
     update();
   });
 
-  // Flota: pestañas con teclado
-  const tabs = [...document.querySelectorAll('.fleet-tabs [role="tab"]')];
-  const fleetTrack = document.querySelector('.fleet-track');
-  let fleetIdx = 0;
-  const selectTab = (tab, focus) => {
-    const next = tabs.indexOf(tab);
-    if (fleetTrack && next !== fleetIdx) {
-      // dirección del cambio: el que llega entra por un lado y el que se va sale por el otro
-      fleetTrack.style.setProperty('--dir', next > fleetIdx ? '1' : '-1');
-      const prev = document.getElementById(tabs[fleetIdx].getAttribute('aria-controls'));
-      prev.classList.add('out');
-      setTimeout(() => prev.classList.remove('out'), 900);
-      fleetIdx = next;
-      const row = tab.parentElement;
-      if (row.scrollWidth > row.clientWidth) row.scrollTo({ left: tab.offsetLeft - row.offsetLeft - 16, behavior: 'smooth' });
-    }
-    tabs.forEach((t) => {
-      const on = t === tab;
-      t.setAttribute('aria-selected', String(on));
-      t.tabIndex = on ? 0 : -1;
-      document.getElementById(t.getAttribute('aria-controls')).classList.toggle('active', on);
+  // Flota: navegación manual sin capturar el scroll vertical.
+  const fleet = document.getElementById('unidades');
+  const units = [...fleet.querySelectorAll('.catalog-tabs button')];
+  const panels = units.map(button => document.getElementById(button.getAttribute('aria-controls')));
+  let currentUnit = 0;
+  function moveUnit(step) {
+    currentUnit = (currentUnit + step + units.length) % units.length;
+    fleet.style.setProperty('--catalog-shift', step < 0 ? '-14px' : '14px');
+    units.forEach((button, i) => {
+      button.setAttribute('aria-pressed', String(i === currentUnit));
+      panels[i].classList.toggle('active', i === currentUnit);
     });
-    if (focus) tab.focus();
-  };
-  tabs.forEach((t, i) => {
-    t.addEventListener('click', () => selectTab(t, false));
-    t.addEventListener('keydown', (e) => {
-      const keys = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 };
-      if (e.key === 'Home') { e.preventDefault(); selectTab(tabs[0], true); }
-      else if (e.key === 'End') { e.preventDefault(); selectTab(tabs[tabs.length - 1], true); }
-      else if (keys[e.key]) { e.preventDefault(); selectTab(tabs[(i + keys[e.key] + tabs.length) % tabs.length], true); }
+    const pad = n => String(n).padStart(2, '0');
+    fleet.querySelector('.catalog-controls span').textContent = pad(currentUnit + 1) + ' / ' + pad(units.length);
+  }
+  fleet.querySelectorAll('.catalog-controls button').forEach((button, i) => {
+    button.addEventListener('click', () => moveUnit(i ? 1 : -1));
+  });
+  units.forEach((button, i) => {
+    button.addEventListener('click', () => moveUnit(i - currentUnit));
+    button.addEventListener('keydown', e => {
+      const row = window.matchMedia('(max-width:980px)').matches ? 3 : 1;
+      const step = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: -row, ArrowDown: row, Home: -i, End: units.length - 1 - i }[e.key];
+      if (step === undefined) return;
+      e.preventDefault();
+      const next = (i + step + units.length) % units.length;
+      moveUnit(next - currentUnit);
+      units[next].focus();
     });
   });
 
-  // Unidades (escritorio): la sección se fija y cada ~2 pasos de ruedita salta completa al siguiente vehículo
-  const fleetEl = document.querySelector('[data-hs-fleet]');
-  const fleetMq = window.matchMedia('(min-width: 981px) and (min-height: 620px) and (prefers-reduced-motion: no-preference)');
-  if (fleetEl && tabs.length) {
-    const fPin = fleetEl.querySelector('.fleet-pin');
-    const fTrack = fleetEl.querySelector('.fleet-track');
-    const fTabs = fleetEl.querySelector('.fleet-tabs');
-    const F_ZONE = 200;
-    // Indicador que se desliza por la lista y contador «01 / 06»
-    const ind = document.createElement('span');
-    ind.className = 'fleet-ind';
-    ind.setAttribute('aria-hidden', 'true');
-    fTabs.prepend(ind);
-    const count = document.createElement('p');
-    count.className = 'fleet-count';
-    count.setAttribute('aria-hidden', 'true');
-    const pad = (n) => String(n).padStart(2, '0');
-    count.innerHTML = `<b>01</b><span>/ ${pad(tabs.length)}</span><i><u></u></i>`;
-    fTabs.after(count);
-    let fOn = false, fTick = false, step = 0, dist = 0, fIdx = -1;
-    const show = (idx) => {
-      fIdx = idx;
-      selectTab(tabs[idx], false);
-      ind.style.transform = `translateY(${tabs[idx].offsetTop}px)`;
-      ind.style.height = tabs[idx].offsetHeight + 'px';
-      count.querySelector('b').textContent = pad(idx + 1);
-      count.style.setProperty('--f', ((idx + 1) / tabs.length).toFixed(4));
-    };
-    const fMeasure = () => {
-      const ps = fTrack.children;
-      step = ps.length > 1 ? ps[1].offsetLeft - ps[0].offsetLeft : fTrack.parentElement.clientWidth;
-      dist = tabs.length * F_ZONE;
-      fleetEl.style.height = (fPin.offsetHeight + dist) + 'px';
-      fIdx = -1;
-    };
-    const fRender = () => {
-      fTick = false;
-      if (!fOn) return;
-      const x = Math.min(Math.max(-fleetEl.getBoundingClientRect().top, 0), dist);
-      const idx = Math.min(tabs.length - 1, Math.floor((x + 4) / F_ZONE));
-      if (idx !== fIdx) show(idx);
-    };
-    const fTop = () => window.scrollY + fleetEl.getBoundingClientRect().top;
-    const fSet = () => {
-      fOn = fleetMq.matches;
-      document.documentElement.classList.toggle('hs-on', fOn);
-      if (fOn) { fMeasure(); fRender(); }
-      else { fleetEl.style.height = ''; fTrack.style.transform = ''; }
-    };
-    window.addEventListener('scroll', () => { if (fOn && !fTick) { fTick = true; requestAnimationFrame(fRender); } }, { passive: true });
-    window.addEventListener('resize', () => { if (fOn) { fMeasure(); fRender(); } });
-    fleetMq.addEventListener('change', fSet);
-    // Elegir una unidad en la lista lleva hasta su tramo
-    tabs.forEach((t, i) => {
-      const go = () => { if (fOn && fIdx !== i) { window.scrollTo({ top: fTop() + i * F_ZONE + 1, behavior: 'instant' }); show(i); } };
-      t.addEventListener('click', go);
-      t.addEventListener('focus', go);
-    });
-    fSet();
-    window.addEventListener('load', () => { if (fOn) { fMeasure(); fRender(); } });
+  const fleetTrack = fleet.querySelector('.catalog-track');
+  let swipe;
+  fleetTrack.addEventListener('pointerdown', e => {
+    swipe = null;
+    if (e.pointerType === 'mouse' || !e.isPrimary || !e.target.closest('.catalog-img')) return;
+    fleetTrack.setPointerCapture(e.pointerId);
+    swipe = { id: e.pointerId, x: e.clientX, y: e.clientY };
+  });
+  fleetTrack.addEventListener('pointercancel', () => { swipe = null; });
+  fleetTrack.addEventListener('pointerup', e => {
+    if (!swipe || swipe.id !== e.pointerId) return;
+    const dx = e.clientX - swipe.x;
+    const dy = e.clientY - swipe.y;
+    swipe = null;
+    if (Math.abs(dx) >= 40 && Math.abs(dx) > Math.abs(dy) * 1.5) moveUnit(dx < 0 ? 1 : -1);
+  });
+
+  // Sustituir solo la línea generada por el catálogo, sin borrar el mensaje del usuario.
+  let unitLine = '';
+  function prepareService(service, unit) {
+    const { servicio, mensaje } = form.elements;
+    const lines = mensaje.value.split('\n');
+    if (unitLine && lines[0] === unitLine) lines.shift();
+    unitLine = unit ? 'Unidad de interés: ' + unit : '';
+    const draft = lines.join('\n');
+    mensaje.value = [unitLine, draft].filter(Boolean).join('\n');
+    servicio.value = service;
+    servicio.removeAttribute('aria-invalid');
+    if (form.elements.nombre.value.trim()) msg.textContent = '';
   }
+  panels.forEach((panel, i) => {
+    const link = panel.querySelector('.catalog-quote');
+    link.addEventListener('click', () => prepareService(link.dataset.service, units[i].querySelector('span').textContent));
+  });
+  form.elements.servicio.addEventListener('change', e => {
+    if (unitLine) prepareService(e.target.value);
+  });
 
   // Scroll horizontal (escritorio): Servicios queda fijo y la ruedita pasa sus pestañas 1 → 2 → 3 hacia la derecha;
   // luego entra «Un día con Kapital» y la ruedita avanza las horas. No se intercepta la rueda: la página
