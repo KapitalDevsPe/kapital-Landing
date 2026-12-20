@@ -1573,3 +1573,87 @@ body{background:linear-gradient(180deg,var(--page-top) 0,var(--page-bg) 1400px) 
   #empresas .biz-signup-copy{padding:19px 16px}
   #empresas .biz-signup-copy h2{font-size:25px}
 }
+
+/* La tarjeta y la portada de Empresas comparten la misma imagen de Lima. */
+#biz-t.pointer-entry:focus,#biz-t:focus:not(:focus-visible){outline:none}
+@media(prefers-reduced-motion:no-preference){
+  :root:not(.driver-transition) :is(.door-biz,#empresas .biz-hero),.driver-transition :is(.door-drv,#conductores .biz-hero){view-transition-name:kapital-lima}
+  ::view-transition-group(kapital-lima){
+    animation-duration:320ms;
+    animation-timing-function:cubic-bezier(.2,.72,.26,1);
+    overflow:hidden;border-radius:22px;
+  }
+  ::view-transition-old(kapital-lima),::view-transition-new(kapital-lima){
+    height:100%;object-fit:cover;object-position:left center;
+    animation-duration:230ms;
+  }
+  ::view-transition-old(root),::view-transition-new(root){animation-duration:190ms}
+  html:has(#contenido:not([hidden]))::view-transition-new(root){
+    animation-delay:90ms;animation-fill-mode:both;
+  }
+  #empresas .biz-hero-body>*{animation-duration:.29s;animation-delay:35ms}
+  #empresas .biz-hero h1 .w{animation-duration:.28s;animation-delay:calc(30ms + var(--i) * 12ms)}
+  #empresas .biz-hero .biz-cta{animation-delay:115ms}
+  #empresas .biz-facts li,#empresas .biz-facts li::before{animation-duration:280ms;animation-delay:145ms}
+  #empresas .biz-facts::before{animation-duration:260ms;animation-delay:100ms}
+  @media(max-width:740px){
+    ::view-transition-group(kapital-lima){animation-duration:270ms}
+  }
+}
+
+/* Conductores */
+.door-drv{cursor:pointer}
+#drv-t.pointer-entry:focus,#drv-t:focus:not(:focus-visible){outline:none}
+#conductores{max-width:1770px;margin:auto;padding:90px var(--gutter) 0}
+#conductores .biz-hero{min-height:clamp(460px,63svh,680px);padding:clamp(32px,4vw,72px);border-radius:22px;align-content:center;grid-template-columns:minmax(0,1fr)}
+#conductores .biz-hero-pic img{object-position:center 23%;transform:scaleX(-1);animation:none}
+#conductores .biz-hero-pic:after{background:linear-gradient(90deg,#041329f5,#041329bf 40%,transparent 80%)}
+#conductores .biz-hero-body{max-width:52%;animation:none}
+#conductores .body-7{max-width:44ch}
+.drv-info{max-width:1280px;margin:auto;padding:clamp(36px,5vw,76px) 0;display:grid;gap:clamp(40px,5vw,76px)}
+.drv-info h2{font-size:clamp(26px,2.7vw,42px);line-height:1.13;letter-spacing:-.04em;text-wrap:balance}
+.drv-info h3{font-size:clamp(17px,1.5vw,21px);line-height:1.25;letter-spacing:-.025em}
+.drv-info p{color:var(--text-2);font-size:clamp(14px,1.1vw,16px);line-height:1.55;margin-top:7px;font-weight:400}
+.drv-perks,.drv-services{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-top:26px}
+.drv-perks>div{display:flex;gap:14px;padding-right:12px}
+.drv-perks svg{flex:none;width:28px;height:28px;stroke:var(--accent-text);fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.drv-services article{border-radius:18px;overflow:hidden;background:var(--bg-2);border:1px solid var(--border-soft)}
+.drv-services img{display:block;width:100%;height:clamp(155px,15vw,215px);object-fit:cover;object-position:50% 32%}
+.drv-services article>div{padding:22px}
+.drv-process{display:grid;grid-template-columns: .85fr 1.15fr;gap:7%}
+.drv-process>div p{margin-top:16px;max-width:44ch}
+.drv-process ol{list-style:none;padding:0;margin:0}
+.drv-process li{counter-increment:step;border-bottom:1px solid var(--border);font-weight:650}
+.drv-process summary{cursor:pointer;display:flex;align-items:center;gap:16px;padding:16px 0;list-style:none}
+.drv-process summary::-webkit-details-marker{display:none}
+.drv-process summary:before{content:counter(step,decimal-leading-zero);color:var(--accent-text);font-weight:800}
+.drv-process summary:after{content:"+";margin-left:auto;font-size:22px;line-height:1;color:var(--accent-text)}
+.drv-process details[open] summary:after{content:"−"}
+.drv-process details p{margin:0 24px 16px 36px}
+.drv-end{display:flex;align-items:center;gap:24px;flex-wrap:wrap;padding:32px;border-radius:18px;background:color-mix(in srgb,var(--accent) 8%,var(--bg-2))}
+.drv-end h2{margin-right:auto}
+.drv-end a:last-child{color:var(--accent-text);font-weight:700;text-underline-offset:4px}
+@media(max-width:800px){
+  #conductores{padding-top:76px}
+  #conductores .biz-hero{padding:20px;align-content:end;min-height:0;border-radius:18px}
+  #conductores .biz-hero-body{max-width:100%;gap:12px}
+  #conductores .biz-back{margin-bottom:clamp(140px,40vw,230px)}
+  #conductores .biz-hero-pic:after{background:linear-gradient(0deg,#041329 5%,#041329df 42%,transparent 84%)}
+  #conductores .biz-hero-pic img{object-position:32% top}
+  #conductores h1{font-size:clamp(32px,8vw,44px)}
+  #conductores .biz-cta{display:grid;gap:10px}
+  #conductores .btn{font-size:15px;padding:12px}
+  .drv-perks,.drv-services,.drv-process{grid-template-columns:1fr;gap:14px}
+  .drv-perks,.drv-services{margin-top:20px}
+  .drv-perks>div{padding:0;gap:12px}
+  .drv-perks svg{width:23px;height:23px}
+  .drv-services article{display:grid;grid-template-columns:29% 1fr;border-radius:14px}
+  .drv-services img{height:100%;min-height:116px}
+  .drv-services article>div{padding:14px}
+  .drv-process summary{font-size:15px;gap:10px}
+  .drv-end{display:grid;text-align:center;gap:16px;padding:24px 14px}
+  .drv-end h2{margin:auto}
+  .drv-end a:last-child{font-size:14px}
+}
+@media(prefers-reduced-motion:no-preference){#conductores .biz-hero-body>*{animation-duration:280ms;animation-delay:35ms}#conductores .biz-cta{animation-delay:100ms}}
+@media(min-width:801px){.drv-services article:first-child img{object-position:center top}.drv-services article:nth-child(2) img{object-position:center 48%}}

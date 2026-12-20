@@ -684,34 +684,65 @@
       if (closed) toggleRoutes.scrollIntoView({block:'nearest'});
     });
 
+    const drivers = document.getElementById('conductores');
+    const driverTitle = drivers.querySelector('h1');
+    document.querySelector('.door-drv').addEventListener('click', e => {
+      driverTitle.classList.toggle('pointer-entry', e.detail > 0);
+      if (!e.target.closest('a,button')) location.hash = '#conductores';
+    });
+    driverTitle.addEventListener('blur', () => driverTitle.classList.remove('pointer-entry'));
     const baseTitle = document.title;
     const bizTitle = bizView.querySelector('h1');
     bizTitle.tabIndex = -1;
+    const bizDoor = document.querySelector('.door-biz');
+    bizDoor.addEventListener('click', (e) => {
+      if (e.target.closest('a,button') && !e.target.closest('.door-go')) return;
+      bizTitle.classList.toggle('pointer-entry', e.detail > 0);
+      if (!e.target.closest('a,button')) location.hash = '#empresas';
+    });
+    bizTitle.addEventListener('blur', () => bizTitle.classList.remove('pointer-entry'));
     const isBiz = (h) => h === '#empresas' || h.startsWith('#empresas-');
     const jump = (el) => {
       if (el) el.scrollIntoView({ behavior: 'instant', block: 'start' });
       else window.scrollTo({ top: 0, behavior: 'instant' });
     };
-    const showView = () => {
+    const showView = (event) => {
       const h = location.hash;
       const toBiz = isBiz(h);
-      const switched = toBiz !== landing.hidden;
-      landing.hidden = toBiz;
-      bizView.hidden = !toBiz;
-      document.title = toBiz ? 'Kapital para empresas | Transporte de personal en Lima' : baseTitle;
+      const toDriver = h === "#conductores";
+      const next = toDriver ? drivers : toBiz ? bizView : landing;
+      const switched = next.hidden;
       if (!switched) return;
-      setMenu(false);
-      header.classList.remove('away');
-      let target = null;
-      try { target = h && h !== '#top' && h !== '#empresas' ? document.querySelector(h) : null; } catch (e) { /* hash no válido */ }
-      jump(target);
-      if (toBiz && !target) bizTitle.focus({ preventScroll: true });
+      const update = () => {
+        if (location.hash !== h) return;
+        landing.hidden = next !== landing;
+        drivers.hidden = !toDriver;
+        bizView.hidden = !toBiz;
+        document.title = toDriver ? 'Conductores | Kapital Business' : toBiz ? 'Kapital para empresas | Transporte de personal en Lima' : baseTitle;
+        setMenu(false);
+        header.classList.remove('away');
+        const target = !toDriver && h && h !== '#top' && h !== '#empresas' ? document.getElementById(h.slice(1)) : null;
+        jump(target);
+        if (toDriver) driverTitle.focus({ preventScroll: true });
+        if (toBiz && !target) bizTitle.focus({ preventScroll: true });
+      };
+      document.documentElement.classList.toggle('driver-transition', toDriver || !drivers.hidden);
+      const atEntrance = toDriver || h === '#empresas' || h === '#top' || !h;
+      if (!event || !atEntrance || matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        update();
+        return;
+      }
+      if (document.startViewTransition) {
+        document.startViewTransition(update);
+      } else {
+        update();
+        const panel = next.querySelector(next === landing ? '.entry-top' : '.biz-hero');
+        panel.animate?.([{opacity:0, transform:'translateY(10px)'}, {opacity:1, transform:'none'}],
+          {duration:250, easing:'ease-out'});
+      }
     };
     window.addEventListener('hashchange', showView);
     showView();
-    // Toda la puerta de empresas lleva a la vista, no solo su botón
-    const bizDoor = document.querySelector('.door-biz');
-    bizDoor.addEventListener('click', (e) => { if (!e.target.closest('a,button')) location.hash = '#empresas'; });
 
     // Alta de empresa: valida aquí y crea la cuenta de cliente en la app web.
     // EMPRESA_API vacía = el alta automática aún no está activa en la app; no se envía nada.
