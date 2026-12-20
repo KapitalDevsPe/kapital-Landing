@@ -31,7 +31,8 @@
   <link rel="preload" href="assets/lima-miraflores.jpg" as="image">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Michroma&text=APITL&display=swap">
-  <link rel="stylesheet" href="styles.css?v=20261219p">
+  <link rel="stylesheet" href="styles.css?v=20261219t">
+  <link rel="stylesheet" href="unidades.css?v=1">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -302,57 +303,98 @@
       <p class="tagline-text heading-2" data-words>Cada trayecto está programado, ruteado y monitoreado, para que tu gente llegue segura y tú sepas siempre cómo va cada servicio.</p>
     </section>
 
-    <div class="hs-fleet" data-hs-fleet>
-    <section class="section reveal fleet-pin" id="unidades">
-      <div class="fleet-view">
-        <div class="fleet-side">
-          <h2 class="heading-2">Una unidad para cada ruta</h2>
-          <div class="fleet-tabs" role="tablist" aria-label="Tipos de unidad" aria-orientation="vertical">
-            <button type="button" role="tab" id="t-bus" aria-controls="p-bus" aria-selected="true" tabindex="0"><span>Bus corporativo</span><i>40+</i></button>
-            <button type="button" role="tab" id="t-sprinter" aria-controls="p-sprinter" aria-selected="false" tabindex="-1"><span>Sprinter</span><i>20</i></button>
-            <button type="button" role="tab" id="t-van" aria-controls="p-van" aria-selected="false" tabindex="-1"><span>Vans y minivans</span><i>7–15</i></button>
-            <button type="button" role="tab" id="t-suv" aria-controls="p-suv" aria-selected="false" tabindex="-1"><span>Autos y SUV</span><i>Individual</i></button>
-            <button type="button" role="tab" id="t-auto" aria-controls="p-auto" aria-selected="false" tabindex="-1"><span>Autos de alta gama</span><i>Ejecutivo</i></button>
-            <button type="button" role="tab" id="t-moto" aria-controls="p-moto" aria-selected="false" tabindex="-1"><span>Motos lineales</span><i>Envíos</i></button>
+    <section class="section reveal" id="unidades" aria-labelledby="catalog-title">
+      <div class="catalog-view">
+        <h2 class="heading-2" id="catalog-title">Una unidad para cada ruta</h2>
+        <div class="catalog-controls">
+          <button type="button" aria-label="Unidad anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+          <span aria-hidden="true">01 / 06</span>
+          <button type="button" aria-label="Unidad siguiente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+        </div>
+        <div class="catalog-track" aria-live="polite">
+          <div class="catalog-panel active" id="p-bus">
+            <div class="catalog-img"><img src="assets/unidad-bus.webp" alt="Bus corporativo" loading="lazy" draggable="false"></div>
+            <div class="catalog-info">
+              <p>Bus corporativo</p>
+              <h3>40 o más pasajeros</h3>
+              <p>Movilidad exclusiva para los turnos de entrada y salida de tu empresa.</p>
+              <a class="btn catalog-quote" href="#contacto" data-service="Transporte de personal">Cotizar esta unidad <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
+            </div>
+          </div>
+          <div class="catalog-panel" id="p-sprinter">
+            <div class="catalog-img"><img src="assets/unidad-sprinter.webp" alt="Sprinter" loading="lazy" draggable="false"></div>
+            <div class="catalog-info">
+              <p>Sprinter</p>
+              <h3>20 pasajeros</h3>
+              <p>Para equipos que comparten horarios y puntos de recojo.</p>
+              <a class="btn catalog-quote" href="#contacto" data-service="Transporte de personal">Cotizar esta unidad <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
+            </div>
+          </div>
+          <div class="catalog-panel" id="p-van">
+            <div class="catalog-img"><img src="assets/unidad-van.webp" alt="Vans y minivans" loading="lazy" draggable="false"></div>
+            <div class="catalog-info">
+              <p>Vans y minivans</p>
+              <h3>7 a 15 asientos</h3>
+              <p>Para trasladar grupos pequeños entre las sedes de tu empresa.</p>
+              <a class="btn catalog-quote" href="#contacto" data-service="Transporte de personal">Cotizar esta unidad <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
+            </div>
+          </div>
+          <div class="catalog-panel" id="p-suv">
+            <div class="catalog-img"><img src="assets/unidad-suv.webp" alt="Autos y SUV" loading="lazy" draggable="false"></div>
+            <div class="catalog-info">
+              <p>Autos y SUV</p>
+              <h3>Traslado individual</h3>
+              <p>Viajes puerta a puerta para colaboradores con horarios propios.</p>
+              <a class="btn catalog-quote" href="#contacto" data-service="Taxi remisse">Cotizar esta unidad <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
+            </div>
+          </div>
+          <div class="catalog-panel" id="p-auto">
+            <div class="catalog-img"><img src="assets/unidad-sedan.webp" alt="Autos de alta gama" loading="lazy" draggable="false"></div>
+            <div class="catalog-info">
+              <p>Autos de alta gama</p>
+              <h3>Viaje ejecutivo</h3>
+              <p>Para recibir a un cliente en el aeropuerto o llevarlo a una reunión.</p>
+              <a class="btn catalog-quote" href="#contacto" data-service="Taxi remisse">Cotizar esta unidad <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
+            </div>
+          </div>
+          <div class="catalog-panel" id="p-moto">
+            <div class="catalog-img"><img src="assets/unidad-moto.webp" alt="Motos lineales" loading="lazy" draggable="false"></div>
+            <div class="catalog-info">
+              <p>Motos lineales</p>
+              <h3>Envíos y recojos</h3>
+              <p>Para documentos y pedidos de empresas y tiendas en línea.</p>
+              <a class="btn catalog-quote" href="#contacto" data-service="Delivery courier">Cotizar esta unidad <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
+            </div>
           </div>
         </div>
-        <div class="fleet-stage">
-          <div class="fleet-track">
-          <div class="fleet-panel active" role="tabpanel" id="p-bus" aria-labelledby="t-bus">
-            <div class="fleet-img"><img src="assets/unidad-bus.webp" alt="Bus corporativo blanco" width="1000" height="516"></div>
-            <p class="big">40 o más<span>colaboradores por unidad</span></p>
-            <p>Movilidad exclusiva para transportar de 40 a más colaboradores.</p>
-          </div>
-          <div class="fleet-panel" role="tabpanel" id="p-sprinter" aria-labelledby="t-sprinter">
-            <div class="fleet-img"><img src="assets/unidad-sprinter.webp" alt="Sprinter blanca para pasajeros" width="1000" height="564" loading="lazy"></div>
-            <p class="big">20<span>personas</span></p>
-            <p>Ideal para equipos de trabajo, con capacidad para 20 personas.</p>
-          </div>
-          <div class="fleet-panel" role="tabpanel" id="p-van" aria-labelledby="t-van">
-            <div class="fleet-img"><img src="assets/unidad-van.webp" alt="Van blanca para pasajeros" width="1000" height="553" loading="lazy"></div>
-            <p class="big">7 a 15<span>asientos</span></p>
-            <p>Confort para tus pasajeros, con capacidad de 7 a 15 asientos.</p>
-          </div>
-          <div class="fleet-panel" role="tabpanel" id="p-suv" aria-labelledby="t-suv">
-            <div class="fleet-img"><img src="assets/unidad-suv.webp" alt="SUV blanca" width="1000" height="522" loading="lazy"></div>
-            <p class="big">Individual<span>traslado personalizado</span></p>
-            <p>Traslados individuales y personalizados para tu staff.</p>
-          </div>
-          <div class="fleet-panel" role="tabpanel" id="p-auto" aria-labelledby="t-auto">
-            <div class="fleet-img"><img src="assets/unidad-sedan.webp" alt="Sedán ejecutivo blanco" width="1000" height="428" loading="lazy"></div>
-            <p class="big">Ejecutivo<span>viaje elegante y cómodo</span></p>
-            <p>Para ejecutivos que buscan un viaje elegante, seguro y cómodo.</p>
-          </div>
-          <div class="fleet-panel" role="tabpanel" id="p-moto" aria-labelledby="t-moto">
-            <div class="fleet-img"><img src="assets/unidad-moto.webp" alt="Moto scooter blanca con caja de reparto" width="831" height="728" loading="lazy"></div>
-            <p class="big">Entregas<span>rápidas y seguras</span></p>
-            <p>Entregas y recojos rápidos y seguros para empresas y eCommerce.</p>
-          </div>
-          </div>
-          </div>
+        <div class="catalog-tabs" role="group" aria-label="Seleccionar unidad">
+          <button type="button" id="t-bus" aria-controls="p-bus" aria-pressed="true">
+            <img src="assets/unidad-bus.webp" alt="" loading="lazy">
+            <span>Bus corporativo</span><small>40+ pasajeros</small>
+          </button>
+          <button type="button" id="t-sprinter" aria-controls="p-sprinter" aria-pressed="false">
+            <img src="assets/unidad-sprinter.webp" alt="" loading="lazy">
+            <span>Sprinter</span><small>20 pasajeros</small>
+          </button>
+          <button type="button" id="t-van" aria-controls="p-van" aria-pressed="false">
+            <img src="assets/unidad-van.webp" alt="" loading="lazy">
+            <span>Vans y minivans</span><small>7–15 asientos</small>
+          </button>
+          <button type="button" id="t-suv" aria-controls="p-suv" aria-pressed="false">
+            <img src="assets/unidad-suv.webp" alt="" loading="lazy">
+            <span>Autos y SUV</span><small>Individual</small>
+          </button>
+          <button type="button" id="t-auto" aria-controls="p-auto" aria-pressed="false">
+            <img src="assets/unidad-sedan.webp" alt="" loading="lazy">
+            <span>Autos de alta gama</span><small>Ejecutivo</small>
+          </button>
+          <button type="button" id="t-moto" aria-controls="p-moto" aria-pressed="false">
+            <img src="assets/unidad-moto.webp" alt="" loading="lazy">
+            <span>Motos lineales</span><small>Envíos</small>
+          </button>
+        </div>
       </div>
     </section>
-    </div>
 
     <section class="section alt reveal" id="clientes">
       <div class="quotes">
@@ -394,57 +436,60 @@
     </section>
 
     <section class="section reveal" id="contacto">
-      <div class="contact">
+      <div class="contact contact-lima">
         <div>
-          <h2 class="heading-2">Contáctanos</h2>
+          <span class="office-pin" aria-hidden="true"></span>
+          <h2>Contáctanos</h2>
           <p class="body-7">Escríbenos y un asesor de Kapital se comunicará contigo a la brevedad.</p>
           <dl class="contact-list">
-            <div><dt class="caption-3">Sede principal</dt><dd>Jr. Ayacucho 750, Magdalena del Mar. Lima, Perú.</dd></div>
-            <div><dt class="caption-3">Horario de atención</dt><dd>Lunes a domingo y feriados, las 24 horas.</dd></div>
-            <div><dt class="caption-3">Correo</dt><dd><a href="mailto:informes@kapitalbusiness.pe">informes@kapitalbusiness.pe</a></dd></div>
-            <div><dt class="caption-3">Teléfonos</dt><dd><a href="tel:+51937293371">+51 937 293 371</a> · <a href="tel:+51999819871">+51 999 819 871</a></dd></div>
-            <div><dt class="caption-3">Central telefónica</dt><dd><a href="tel:+51987766210">+51 987 766 210</a> · <a href="tel:+51987318932">+51 987 318 932</a></dd></div>
-            <div><dt class="caption-3">WhatsApp</dt><dd><a data-wa="Hola Kapital, quisiera comunicarme con ustedes." href="https://wa.me/51999819871" rel="noopener">Escribir por WhatsApp</a></dd></div>
+            <div><dt><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 22S4 14 4 9a8 8 0 1 1 16 0c0 5-8 13-8 13ZM15 9a3 3 0 1 1-6 0 3 3 0 1 1 6 0"/></svg>Sede principal</dt><dd>Jr. Ayacucho 750, Magdalena del Mar. Lima, Perú.</dd></div>
+            <div><dt><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M12 6v6l4 2"/></svg><span class="office-hours">Atención 24/7</span></dt><dd>De lunes a domingo, incluidos los feriados.</dd></div>
+            <div><dt><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 5h20v14H2zM2 6l10 7L22 6"/></svg>Correo</dt><dd><a href="mailto:informes@kapitalbusiness.pe">informes@kapitalbusiness.pe</a></dd></div>
+            <div><dt><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 3h5l2 5-3 2q2 5 7 7l2-3 5 2v5Q4 21 3 3Z"/></svg>Teléfonos</dt><dd><a href="tel:+51937293371">+51 937 293 371</a> · <a href="tel:+51999819871">+51 999 819 871</a></dd></div>
+            <div><dt><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 14v-3a9 9 0 0 1 18 0v6q0 4-7 4M3 11h4v6H3zM21 11h-4v6h4"/></svg>Central telefónica</dt><dd><a href="tel:+51987766210">+51 987 766 210</a> · <a href="tel:+51987318932">+51 987 318 932</a></dd></div>
+            <div><dt><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 17a10 10 0 1 1 4 4l-6 1zM8 8q0 7 8 8"/></svg>WhatsApp</dt><dd><a data-wa="Hola Kapital, quisiera comunicarme con ustedes." href="https://wa.me/51999819871" rel="noopener">Escribir por WhatsApp</a></dd></div>
           </dl>
         </div>
         <form id="contacto-form" class="form" novalidate>
+          <h3>Cuéntanos qué necesitas</h3>
           <label>Nombre y apellido
-            <input name="nombre" type="text" autocomplete="name" required>
+            <input name="nombre" placeholder="Juan Pérez" type="text" autocomplete="name" required>
           </label>
-          <label>Empresa <span class="opt">(opcional)</span>
-            <input name="empresa" type="text" autocomplete="organization">
+          <label><span>Empresa <span class="opt">(opcional)</span></span>
+            <input name="empresa" placeholder="Nombre de tu empresa" type="text" autocomplete="organization">
           </label>
           <label>Servicio de interés
             <select name="servicio" required>
-              <option value="">Selecciona una opción</option>
-              <option>Transporte de personal</option>
-              <option>Taxi remisse</option>
-              <option>Delivery courier</option>
+              <option value="" disabled selected>Selecciona una opción</option>
+              <option value="Transporte de personal"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 17V5q0-3 8-3t8 3v12H4ZM4 12h16M4 6h16M7 15h1m8 0h1M6 17v3m12-3v3"/></svg>Transporte de personal</option>
+              <option value="Taxi remisse"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 18v-6l3-7h12l3 7v6H3ZM3 12h18M6 15h2m8 0h2M6 18v2m12-2v2M10 5V3h4v2"/></svg>Taxi remisse</option>
+              <option value="Delivery courier"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 7l9-5 9 5v10l-9 5-9-5V7Zm0 0 9 5 9-5m-9 5v10M7.5 4.5l9 5"/></svg>Delivery courier</option>
             </select>
           </label>
           <label>Mensaje
-            <textarea name="mensaje" rows="4"></textarea>
+            <textarea name="mensaje" rows="3" placeholder="Indica las rutas, los horarios o los detalles de tu consulta."></textarea>
           </label>
           <p class="form-msg" role="alert" aria-live="polite"></p>
-          <button class="btn btn-primary" type="submit">Enviar por WhatsApp</button>
+          <button class="btn send" type="submit"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg> Enviar por WhatsApp</button>
         </form>
       </div>
     </section>
 
     <section class="section alt reveal" id="conductores">
       <div class="drivers">
-        <div>
-          <h2 class="heading-3">¿Eres conductor? Únete al staff de Kapital</h2>
-          <p>Buscamos conductores con vehículo propio, que se caractericen por su amabilidad, honestidad, puntualidad y respeto a las personas y a las reglas de tránsito.</p>
-          <ul class="ticks">
-            <li>Servicio de calidad, con atención personalizada.</li>
-            <li>Soluciones de movilidad sincronizadas en tiempo real.</li>
-            <li>Tarifas atractivas: altos porcentajes sobre el ticket promedio.</li>
+        <div class="driver-copy">
+          <h2><span>¿Eres conductor?</span>Únete al staff de Kapital</h2>
+          <p>Buscamos conductores con vehículo propio que destaquen por su amabilidad, honestidad y puntualidad, y que respeten a las personas y las reglas de tránsito.</p>
+          <ul>
+            <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="7" r="4"/><path d="M2 21v-2a7 7 0 0 1 12-5m1 3 2 2 5-6"/></svg>Servicio de calidad y atención personalizada.</li>
+            <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="5" r="3"/><circle cx="19" cy="19" r="3"/><path d="M8 5h10a3.5 3.5 0 0 1 0 7H6a3.5 3.5 0 0 0 0 7h10"/></svg>Soluciones de movilidad sincronizadas en tiempo real.</li>
+            <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m8 16 8-8"/><circle cx="8" cy="8" r="1"/><circle cx="16" cy="16" r="1"/></svg>Tarifas atractivas con altos porcentajes sobre el ticket promedio.</li>
           </ul>
-          <a class="btn btn-ghost" href="https://kapital-routing-app-seven.vercel.app/?registro=conductor" rel="noopener">Postular como conductor</a>
+          <a class="btn driver-apply" href="https://kapital-routing-app-seven.vercel.app/?registro=conductor" rel="noopener">Postular como conductor<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
         </div>
+        <div class="driver-photo"><img width="1095" height="929" loading="lazy" src="assets/conductor-pulgar.webp" alt="Conductor de Kapital al volante"></div>
         <div class="steps-wrap">
-          <h3 class="title-1">Proceso de selección</h3>
+          <h3>Proceso de selección</h3>
           <ol class="steps" id="steps">
             <li>Prueba psicotécnica</li>
             <li>Verificación de antecedentes</li>
@@ -697,7 +742,11 @@
         <p><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Atención las 24 horas, los 365 días</p>
       </div>
     </div>
-    <p class="wordmark" aria-hidden="true"><img src="assets/logo.png" alt="" width="252" height="256" loading="lazy"><span>apital</span></p>
+    <svg class="foot-route" aria-hidden="true" viewBox="0 0 1200 44" preserveAspectRatio="none" fill="none">
+      <defs><linearGradient id="foot-line"><stop stop-color="#28B6A3"/><stop offset="1" stop-color="#2B8AE0"/></linearGradient></defs>
+      <path d="M0 30H230Q240 30 248 22T266 14H665Q675 14 683 22T701 30H975Q985 30 993 22T1011 14H1200" stroke="url(#foot-line)" stroke-width="1.5"/>
+      <g fill="var(--bg-2)" stroke-width="2"><circle cx="100" cy="30" r="5" stroke="#28B6A3"/><circle cx="420" cy="14" r="5" stroke="#29A8B6"/><circle cx="780" cy="30" r="5" stroke="#299ACD"/><circle cx="1100" cy="14" r="5" stroke="#2B8AE0"/></g>
+    </svg>
     <div class="foot-bottom">
       <p class="caption-5">&copy; <span id="year">2026</span> Kapital. Todos los derechos reservados.</p>
       <nav class="foot-legal" aria-label="Legal">
@@ -708,6 +757,6 @@
     </div>
   </footer>
 
-  <script src="main.js?v=20261219p" defer></script>
+  <script src="main.js?v=20261219t" defer></script>
 </body>
 </html>

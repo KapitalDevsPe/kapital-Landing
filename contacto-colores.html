@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="es" data-theme="dark">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Kapital · Colores de contacto</title>
+<link rel="stylesheet" href="styles.css">
+<style>
+nav{display:flex;align-items:center;flex-wrap:wrap;gap:8px;padding:16px var(--gutter);border-bottom:1px solid var(--border)}
+nav strong{margin-right:auto}
+nav button{font:600 14px/20px Manrope,sans-serif;border:1px solid var(--border);color:inherit;background:transparent;border-radius:8px;padding:10px 14px;cursor:pointer}
+nav button:hover{border-color:var(--accent)}
+nav button[aria-pressed=true]{background:var(--text);color:var(--bg)}
+nav [data-key]::before{content:"";display:inline-block;background:var(--swatch);width:11px;height:11px;border:1px solid #8099ad;border-radius:50%;margin-right:7px;vertical-align:-1px}
+#mode{margin-left:12px}
+body[data-color=A]{--start:#083c4a;--end:#08635e}
+body[data-color=B]{--start:#103665;--end:#185c92}
+body[data-color=C]{--start:#183555;--end:#125665}
+[data-theme=light] [data-color=A]{--start:#e5faf6;--end:#bdebe5}
+[data-theme=light] [data-color=B]{--start:#ebf5ff;--end:#c2e1fb}
+[data-theme=light] [data-color=C]{--start:#12467c;--end:#00746d}
+body:not([data-color=actual]) .contact-lima>div{
+  background:linear-gradient(112deg,var(--start),var(--end));position:relative;isolation:isolate;
+  --text-2:#f1fbff;--accent-text:#93ffeb
+}
+body:not([data-color=actual]) .contact-lima>div::before{
+  content:"";position:absolute;inset:0;z-index:-1;background:url(assets/lima-mapa.svg) center/cover;
+  mix-blend-mode:screen;opacity:.6;mask-image:linear-gradient(105deg,transparent 8%,#0004 50%,black)
+}
+[data-theme=light] :is([data-color=A],[data-color=B]) .contact-lima>div{
+  color:#133354;--text:#133354;--text-2:#234664;--accent-text:#00675f
+}
+[data-theme=light] [data-color=B] .contact-lima>div{--accent-text:#105997}
+[data-theme=light] :is([data-color=A],[data-color=B]) .contact-lima>div::before{
+  filter:invert(1) grayscale(1);mix-blend-mode:multiply;opacity:.46
+}
+@media(max-width:780px){
+  nav{display:grid;grid-template-columns:1fr 1fr;padding:12px 16px}
+  nav strong{grid-column:1/-1}
+  nav button{padding:10px 2px}
+  #mode{grid-column:1/-1;margin:0}
+}
+</style>
+<body data-color="A">
+<nav aria-label="Comparar fondos">
+  <strong>Kapital · Contacto</strong>
+  <button data-key="actual" style="--swatch:#06182e">Actual</button>
+  <button data-key="A" style="--swatch:#28b6a3">A · Turquesa</button>
+  <button data-key="B" style="--swatch:#2b8ae0">B · Azul</button>
+  <button data-key="C" style="--swatch:linear-gradient(120deg,#2b8ae0,#28b6a3)">C · Degradado</button>
+  <button id="mode">Modo claro</button>
+</nav>
+<main></main>
+<script>
+const choices=document.querySelectorAll('[data-key]');
+function update(){
+  const key=location.hash.slice(1);
+  document.body.dataset.color=/^(actual|A|B|C)$/.test(key)?key:'A';
+  for(const item of choices) item.setAttribute('aria-pressed',item.dataset.key===document.body.dataset.color);
+}
+for(const item of choices) item.onclick=()=>location.hash=item.dataset.key;
+window.addEventListener('hashchange',update);
+update();
+const mode=document.querySelector('#mode');
+mode.onclick=()=>{
+  const root=document.documentElement;
+  const dark=root.dataset.theme==='light';
+  root.dataset.theme=dark?'dark':'light';
+  mode.textContent=dark?'Modo claro':'Modo oscuro';
+};
+async function loadContact(){
+  const response=await fetch('./index.html',{cache:'no-store'});
+  const section=new DOMParser().parseFromString(await response.text(),'text/html').querySelector('#contacto');
+  section.classList.remove('reveal');
+  section.querySelector('form').onsubmit=event=>{
+    event.preventDefault();
+    section.querySelector('.form-msg').textContent='Vista previa de colores. No se ha enviado ningún mensaje.';
+  };
+  document.querySelector('main').append(section);
+}
+loadContact().catch(()=>document.querySelector('main').textContent='No se pudo cargar la sección de contacto.');
+</script>
+</body>
+</html>

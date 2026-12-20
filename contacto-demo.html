@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="es" data-theme="light">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Kapital · Contacto</title>
+<link rel="stylesheet" href="styles.css">
+<style>
+nav{display:flex;align-items:center;gap:8px;padding:16px var(--gutter);border-bottom:1px solid var(--border);flex-wrap:wrap}
+nav strong{margin-right:auto}
+nav button{font:600 14px/20px Manrope,sans-serif;border:1px solid var(--border);color:inherit;background:transparent;border-radius:7px;padding:10px 14px;cursor:pointer}
+nav button:hover{border-color:var(--accent)}
+nav button[aria-pressed=true]{background:var(--text);color:var(--bg)}
+main{padding:clamp(28px,5vw,80px) var(--gutter)}
+.contact{max-width:1280px;margin:auto;align-items:center;gap:6%;grid-template-columns:1fr 1.1fr}
+.contact>*{min-width:0}
+h1{font-size:clamp(36px,4vw,58px);line-height:1.1;letter-spacing:-.05em;margin-bottom:16px}
+.body-7{max-width:42ch}
+.contact-list{grid-template-columns:1fr;gap:15px;margin-top:28px}
+.contact-list div{position:relative;padding-left:34px}
+dt{font-size:14px;font-weight:700;line-height:20px}
+.contact-list dd{margin-top:2px;font-size:15px;overflow-wrap:anywhere}
+a[href^="tel"]{white-space:nowrap}
+svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.7}
+dt svg{position:absolute;left:0;top:1px;color:var(--accent-text)}
+.contact-list a{text-decoration:none}
+.contact-list a:hover{text-decoration:underline}
+[data-wa]{font-weight:700;color:var(--accent-text)}
+.form{padding:clamp(22px,3vw,42px);grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 16px;border-radius:18px}
+.form>*{grid-column:1/-1;min-width:0}
+.form label:nth-of-type(-n+2){grid-column:auto}
+.form input,.form textarea,.form select{min-width:0;width:100%;resize:vertical}
+.form h2{max-width:none;margin:0;font-size:clamp(21px,2vw,28px);letter-spacing:-.035em;line-height:1.2}
+.form textarea::placeholder{color:var(--text-2)}
+.form .send{width:100%;background:var(--brand-teal);color:#021b17;padding:14px;gap:14px;font-weight:700}
+.form .send:hover{background:#42cbb7}
+.form-msg:empty,[hidden]{display:none!important}
+.B .contact{gap:0;align-items:stretch;background:var(--bg-2);border-radius:22px;overflow:hidden;border:1px solid var(--border)}
+.B .contact>div{padding:clamp(24px,3.4vw,52px);background:linear-gradient(105deg,#06182e 10%,#06182eef 55%,#08344cc4),url(assets/lima-mapa.svg) center/cover,#123f59;color:white;--text:white;--text-2:#d9e7f4;--accent-text:#59e4ce}
+.B .form{align-content:center;border:0;border-radius:0}
+.B h1{font-size:clamp(34px,3.4vw,50px)}
+.C .contact{grid-template-columns:1fr;gap:32px;max-width:1120px}
+.C .contact>div{display:contents}
+.C h1,.C .body-7{text-align:center;margin:auto;max-width:none}
+.C .body-7{margin-top:-18px}
+.C .form{grid-row:3;padding:0;background:none;border:0}
+.C .form h2{display:none}
+.C .contact-list{grid-template-columns:repeat(3,1fr);border-top:1px solid var(--border);padding-top:28px;margin:0;gap:24px}
+fieldset{grid-row:1;border:0;padding:0;margin:0}
+legend{font-size:14px;font-weight:600;margin-bottom:8px}
+fieldset div{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.form fieldset label{display:flex;align-items:center;padding:16px;cursor:pointer;background:var(--bg-2);border:1px solid var(--border);border-radius:8px}
+.form fieldset input{width:18px;height:18px;flex:none;accent-color:var(--accent-text);margin:0;padding:0;border-radius:50%}
+fieldset label:has(:checked){border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
+.C .send{width:auto;justify-self:end;padding-inline:28px}
+@media(max-width:980px){
+ .contact{grid-template-columns:1fr;gap:32px}
+ .contact-list,.C .contact-list{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:740px){
+ nav{display:grid;grid-template-columns:1fr 1fr;padding:14px 16px}
+ nav strong{grid-column:1/-1}
+ nav button{padding:9px 3px;font-size:13px}
+ main{padding-inline:16px}
+ .contact-list,.C .contact-list,fieldset div,.form{grid-template-columns:minmax(0,1fr)}
+ .form,.B .contact>div{padding:20px 16px}
+ .C .send{width:100%}
+ .form fieldset label{padding:12px}
+}
+</style>
+<body class="A">
+<nav aria-label="Comparar diseños">
+  <strong>Kapital · Contacto</strong>
+  <button data-key="A">A · Corporativo</button>
+  <button data-key="B">B · Lima</button>
+  <button data-key="C">C · Por servicio</button>
+  <button id="mode">Modo oscuro</button>
+</nav>
+<main>
+      <div class="contact">
+        <div>
+          <h1>Contáctanos</h1>
+          <p class="body-7">Escríbenos y un asesor de Kapital se comunicará contigo a la brevedad.</p>
+          <dl class="contact-list">
+            <div><dt><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 22S4 14 4 9a8 8 0 1 1 16 0c0 5-8 13-8 13ZM15 9a3 3 0 1 1-6 0 3 3 0 1 1 6 0"/></svg>Sede principal</dt><dd>Jr. Ayacucho 750, Magdalena del Mar. Lima, Perú.</dd></div>
+            <div><dt><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M12 6v6l4 2"/></svg>Horario de atención</dt><dd>Lunes a domingo y feriados, las 24 horas.</dd></div>
+            <div><dt><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 5h20v14H2zM2 6l10 7L22 6"/></svg>Correo</dt><dd><a href="mailto:informes@kapitalbusiness.pe">informes@kapitalbusiness.pe</a></dd></div>
+            <div><dt><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 3h5l2 5-3 2q2 5 7 7l2-3 5 2v5Q4 21 3 3Z"/></svg>Teléfonos</dt><dd><a href="tel:+51937293371">+51 937 293 371</a> · <a href="tel:+51999819871">+51 999 819 871</a></dd></div>
+            <div><dt><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 14v-3a9 9 0 0 1 18 0v6q0 4-7 4M3 11h4v6H3zM21 11h-4v6h4"/></svg>Central telefónica</dt><dd><a href="tel:+51987766210">+51 987 766 210</a> · <a href="tel:+51987318932">+51 987 318 932</a></dd></div>
+            <div><dt><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 17a10 10 0 1 1 4 4l-6 1zM8 8q0 7 8 8"/></svg>WhatsApp</dt><dd><a data-wa="Hola Kapital, quisiera comunicarme con ustedes." href="https://wa.me/51999819871" rel="noopener">Escribir por WhatsApp</a></dd></div>
+          </dl>
+        </div>
+        <form id="contacto-form" class="form" >
+          <h2>Cuéntanos qué necesitas</h2>
+          <label>Nombre y apellido
+            <input name="nombre" type="text" autocomplete="name" required>
+          </label>
+          <label><span>Empresa <span class="opt">(opcional)</span></span>
+            <input name="empresa" type="text" autocomplete="organization">
+          </label>
+          <fieldset hidden><legend>Servicio de interés</legend><div><label><input type="radio" name="choice" value="Transporte de personal">Transporte de personal</label><label><input type="radio" name="choice" value="Taxi remisse">Taxi remisse</label><label><input type="radio" name="choice" value="Delivery courier">Delivery courier</label></div></fieldset>
+          <label>Servicio de interés
+            <select name="servicio" required>
+              <option value="">Selecciona una opción</option>
+              <option>Transporte de personal</option>
+              <option>Taxi remisse</option>
+              <option>Delivery courier</option>
+            </select>
+          </label>
+          <label>Mensaje
+            <textarea name="mensaje" rows="3" placeholder="Indica las rutas, los horarios o los detalles de tu consulta."></textarea>
+          </label>
+          <p class="form-msg" role="alert" aria-live="polite"></p>
+          <button class="btn send" type="submit">Enviar por WhatsApp <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></button>
+        </form>
+      </div>
+    </main>
+<script>
+const form=document.querySelector('form'), select=form.elements.servicio, services=form.querySelector('fieldset');
+services.onchange=e=>select.value=e.target.value;
+const direct=document.querySelector('[data-wa]');
+direct.href+='?text='+encodeURIComponent(direct.dataset.wa);
+form.onsubmit=e=>{
+  e.preventDefault();
+  const data=new FormData(form);
+  if(!data.get('nombre').trim()){form.elements.nombre.focus();return}
+  const lines=[direct.dataset.wa];
+  for(const [name,label] of Object.entries({nombre:'Nombre',empresa:'Empresa',servicio:'Servicio',mensaje:'Mensaje'})){
+    const value=data.get(name).trim();
+    if(value) lines.push(label+': '+value);
+  }
+  window.open('https://wa.me/51999819871?text='+encodeURIComponent(lines.join('\n')),'_blank','noopener');
+};
+const choices = document.querySelectorAll('[data-key]');
+function showDesign(){
+  const key = /^#[ABC]$/.test(location.hash) ? location.hash.slice(1) : 'A';
+  document.body.className = key;
+  const custom = key === 'C';
+  services.hidden = !custom;
+  select.parentElement.hidden = custom;
+  select.required = !custom;
+  for(const radio of services.querySelectorAll('input')){
+    radio.required = custom;
+    radio.checked = radio.value === select.value;
+  }
+  for(const choice of choices) choice.setAttribute('aria-pressed',choice.dataset.key === key);
+}
+for(const choice of choices) choice.onclick = () => location.hash = choice.dataset.key;
+window.addEventListener('hashchange',showDesign);
+showDesign();
+const mode = document.querySelector('#mode');
+mode.onclick = () => {
+  const dark = document.documentElement.dataset.theme === 'light';
+  document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+  mode.textContent = dark ? 'Modo claro' : 'Modo oscuro';
+};
+</script>
+</body>
+</html>
