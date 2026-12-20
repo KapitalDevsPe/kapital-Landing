@@ -417,12 +417,11 @@ h2,h3{color:var(--text)}
 .foot-h{display:flex;align-items:center;gap:10px;margin-bottom:var(--s-50);font-size:1rem;line-height:1.75rem;font-weight:700;color:var(--text)}
 .foot-h::before{content:"";width:7px;height:7px;border-radius:50%;border:2px solid var(--accent)}
 .foot-contact a{color:var(--text);font-weight:600}
-.foot-route{display:block;width:100%;height:auto;margin:-8px 0 var(--s-100)}
 @media (min-width:981px){.foot-contact{grid-column:2;grid-row:1}}
 .foot-col a,.foot-col p{position:relative;display:flex;align-items:flex-start;gap:var(--s-100);width:fit-content;text-decoration:none;color:var(--text-2);font-size:.875rem;line-height:1.25rem;transition:color .3s var(--ease),transform .3s var(--ease)}
 .foot-col:not(.foot-contact) a::before{content:'';position:absolute;left:calc(var(--s-100) * -1);top:7px;width:6px;height:6px;background:var(--brand-teal);opacity:0;transform:scale(0);transition:opacity .3s var(--ease),transform .3s var(--ease)}
 .foot-contact svg,.foot-legal svg{flex:none;width:16px;height:16px;margin-top:2px;fill:none;stroke:var(--accent-text);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
-.foot-bottom{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--s-200);padding-bottom:var(--s-200);color:var(--text-2)}
+.foot-bottom{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--s-200);padding:var(--s-300) 0 var(--s-200);border-top:1px solid color-mix(in srgb,var(--text) 10%,transparent);color:var(--text-2)}
 .foot-legal{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s-100) var(--s-300)}
 .foot-legal a{display:inline-flex;align-items:center;gap:var(--s-75);font-size:.8125rem;line-height:1.25rem;color:var(--text-2);text-decoration:none;transition:color .3s var(--ease),border-color .3s var(--ease)}
 .foot-legal svg{margin-top:0}
@@ -625,7 +624,7 @@ h2,h3{color:var(--text)}
 }
 @media (max-width:640px){
   .entry-svcs{flex-direction:column}
-  .svc-card{flex-direction:column;align-items:flex-start;gap:var(--s-200);padding:var(--s-300)}
+  .svc-card{flex:none;flex-direction:column;align-items:flex-start;gap:var(--s-200);padding:var(--s-300)}
   .svc-card-text{max-width:62%}
   .svc-card-pic{width:56%}
   .svc-card-go{position:static}
@@ -981,12 +980,14 @@ html.hs-on .hs-pin::after{content:'';position:absolute;left:var(--gutter);right:
 
 /* Nosotros como bento */
 .about{display:block;position:relative;isolation:isolate;overflow:clip}
-.bento{position:relative;z-index:1;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:var(--s-200)}
-.b-photo{grid-column:1/6;grid-row:1/3;aspect-ratio:auto;max-height:none;height:100%;min-height:520px}
-.b-head{grid-column:6/13;grid-row:1}
-.b-stat{grid-column:6/9;grid-row:2}
-.b-stat-wide{grid-column:9/13}
-.b-pillar{grid-column:span 4}
+/* Foto a la izquierda (todo el alto) y todos los recuadros a su lado: título, cifras, Visión/Misión y Valores */
+.bento{position:relative;z-index:1;display:grid;grid-template-columns:repeat(20,minmax(0,1fr));gap:var(--s-200)}
+.b-photo{grid-column:1/9;grid-row:1/5;aspect-ratio:auto;max-height:none;height:100%;min-height:520px}
+.b-head{grid-column:9/21;grid-row:1}
+.b-stat{grid-column:9/15;grid-row:2}
+.b-stat-wide{grid-column:15/21}
+.b-pillar{grid-column:span 6;grid-row:3}
+.bento .b-values{grid-column:9/21;grid-row:4}
 .b-card{position:relative;isolation:isolate;display:grid;align-content:start;gap:var(--s-100);padding:var(--s-500);border:1px solid color-mix(in srgb,var(--text) 10%,transparent);border-radius:20px;background:linear-gradient(160deg,color-mix(in srgb,var(--bg-2) 72%,transparent),color-mix(in srgb,var(--bg-2) 38%,transparent));box-shadow:inset 0 1px 0 rgb(255 255 255/.08),0 30px 60px -44px rgb(2 6 23/.9)}
 .b-head{gap:var(--s-200);align-content:center}
 .b-head .about-title{font-size:3rem;line-height:3.25rem}
@@ -1009,7 +1010,7 @@ html.hs-on .hs-pin::after{content:'';position:absolute;left:var(--gutter);right:
 @media (max-width:980px){
   .bento{grid-template-columns:repeat(2,minmax(0,1fr))}
   .b-photo{grid-column:1/-1;grid-row:auto;min-height:0;aspect-ratio:4/3}
-  .b-head,.b-pillar{grid-column:1/-1;grid-row:auto}
+  .b-head,.b-pillar,.bento .b-values{grid-column:1/-1;grid-row:auto}
   .b-stat,.b-stat-wide{grid-column:auto;grid-row:auto}
   .b-card{padding:var(--s-300)}
   .b-head .about-title{font-size:2.25rem;line-height:2.5rem}
@@ -1149,3 +1150,50 @@ html.hs-on .hs-pin::after{content:'';position:absolute;left:var(--gutter);right:
   .services .svc-copy{gap:var(--s-100)}
   .services .svc-copy .ticks{display:none}
 }
+
+/* Servicios con la sección fija: las pestañas se deslizan hacia la derecha al bajar */
+html.hs-on .svc-stage{overflow:clip}
+html.hs-on .svc-track{display:flex;gap:var(--s-900);will-change:transform;transition:transform .7s var(--ease)}
+html.hs-on .svc-panel{flex:0 0 100%;min-width:0;opacity:1;visibility:visible;transition:none}
+html.hs-on .svc-panel .svc-copy>*,html.hs-on .svc-panel .svc-chip,html.hs-on .svc-panel .svc-live,html.hs-on .svc-panel .frame img{opacity:1;transform:none;transition:none}
+/* Unidades con la sección fija (main.js agrega .fleet-pinned y la altura extra) */
+#unidades.fleet-pinned{box-sizing:border-box}
+#unidades.fleet-pinned .catalog-view{position:sticky}
+
+/* Visión / Misión / Valores: ícono en recuadro de color y número grande de fondo, en contorno */
+.b-pillar{position:relative;overflow:clip}
+.b-pillar .pillar-ic{display:grid;place-items:center;width:48px;height:48px;border-radius:12px;color:var(--brand-teal);background:color-mix(in srgb,var(--brand-teal) 12%,transparent);border:1px solid color-mix(in srgb,var(--brand-teal) 28%,transparent);margin-bottom:var(--s-100)}
+.b-pillar .pillar-ic svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.b-pillar .pillar-n{position:absolute;top:var(--s-100);right:var(--s-300);z-index:0;font-size:6.5rem;line-height:1;font-weight:700;letter-spacing:-.05em;color:transparent;-webkit-text-stroke:1.5px color-mix(in srgb,var(--brand-teal) 30%,transparent);pointer-events:none;transition:-webkit-text-stroke-color .4s var(--ease)}
+.b-pillar>:not(.pillar-n){position:relative;z-index:1}
+@media (hover:hover){.b-pillar:hover .pillar-n{-webkit-text-stroke-color:color-mix(in srgb,var(--brand-teal) 60%,transparent)}}
+[data-theme="light"] .b-pillar .pillar-n{-webkit-text-stroke-color:color-mix(in srgb,var(--brand-teal) 45%,transparent)}
+@media (max-width:980px){.b-pillar .pillar-n{font-size:4.5rem}}
+
+/* Cifras de Kapital debajo de Nosotros: la línea y los puntos entran cuando la barra aparece en pantalla */
+.about-facts{position:relative;z-index:1;margin-top:var(--s-300);padding:0}
+.about-facts::before{left:0}
+.about-facts li{padding:var(--s-300) var(--s-200) 0 0;font-size:.8125rem;line-height:1.125rem}
+.about-facts strong{font-size:1.125rem;line-height:1.5rem}
+html.js .about-facts:not(.seen),html.js .about-facts:not(.seen) li,html.js .about-facts:not(.seen) li::before,html.js .about-facts:not(.seen)::before{animation-play-state:paused}
+.about-facts::after{left:12px!important;width:calc(100% - 12px)!important}
+@media (max-width:980px){.about-facts{row-gap:var(--s-300)}}
+
+/* ── Ajustes para celular ── */
+@media (max-width:740px){
+  /* Enlaces cómodos para el dedo (mín. ~40px de alto) */
+  .foot-col:not(.foot-contact) a,.foot-legal a:not(.claims),.contact-list a{display:inline-block;padding-block:10px;margin-block:-6px}
+  .foot-contact a{padding-block:10px;margin-block:-6px}
+  .socials a{display:grid;place-items:center;width:44px;height:44px}
+  .svc-copy a{display:inline-flex;padding-block:10px}
+  /* Testimonios más legibles */
+  .quote blockquote{font-size:1.125rem;line-height:1.65rem}
+  /* Visión / Misión / Valores compactos: ícono al lado del título */
+  .b-pillar{grid-template-columns:auto 1fr;column-gap:var(--s-150,12px);align-items:center}
+  .b-pillar .pillar-ic{width:40px;height:40px;margin:0}
+  .b-pillar>p,.b-pillar>ul{grid-column:1/-1}
+  .b-pillar .pillar-n{font-size:3.5rem;top:var(--s-150,12px);right:var(--s-200)}
+  /* Miniaturas de Unidades: texto legible */
+  .catalog-tabs small{font-size:12px}
+}
+@media (max-width:980px){.bento .b-photo{max-width:none;aspect-ratio:16/10}}
