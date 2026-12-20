@@ -25,6 +25,36 @@
   #clientes,#preguntas{padding-inline:18px}
   .quotes{gap:16px}
   .quote{padding:20px;gap:16px}
+  .quotes:has(.review-track){gap:6px}
+  .quotes h2{text-wrap:balance;font-size:clamp(24px,6vw,30px)}
+  .review-track{
+    display:flex;gap:14px;min-width:0;margin-inline:-18px;padding:16px 18px 20px;
+    overflow-x:auto;scrollbar-width:none;scroll-snap-type:x mandatory;
+    scroll-padding-inline:18px;overscroll-behavior-x:contain;
+  }
+  .review-track::-webkit-scrollbar{display:none}
+  #clientes .review-track .quote{
+    flex:0 0 calc(100% - 13px);min-width:0;scroll-snap-align:start;
+    padding:clamp(16px,5vw,22px);box-shadow:0 5px 15px rgb(8 38 73/.06);
+  }
+  #clientes .review-track .quote:last-child{scroll-snap-align:end}
+  .review-track blockquote{line-height:1.48}
+  #clientes .review-track figcaption{padding-left:65px;min-height:50px}
+  #clientes .review-track .review-photo{width:50px;height:50px}
+  .review-pager{display:flex;align-items:center;justify-content:center;gap:6px}
+  .review-pager button{
+    display:grid;place-items:center;width:44px;height:44px;margin-inline:10px;
+    color:var(--text);background:transparent;border:1px solid var(--border);border-radius:50%;cursor:pointer;
+  }
+  .review-pager button:disabled{opacity:.38;cursor:default}
+  .review-pager button:active:not(:disabled){background:var(--bg-2);color:var(--accent-text)}
+  .review-pager svg{width:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+  .review-pager i{width:7px;height:7px;border-radius:8px;background:var(--border)}
+  .review-pager i.active{width:24px;background:var(--accent)}
+  @media(prefers-reduced-motion:no-preference){
+    .review-track{scroll-behavior:smooth}
+    .review-pager i{transition:width .2s ease}
+  }
   #preguntas summary{font-size:1rem;gap:10px;padding-block:16px}
   #preguntas summary::before{width:20px;height:20px}
   #preguntas details p{padding-inline:30px 0;font-size:.9375rem}

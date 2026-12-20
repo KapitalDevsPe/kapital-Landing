@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="es" data-theme="light">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Kapital · Reseñas en celular</title>
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="opiniones.css">
+<style>
+body{min-height:100svh}
+.tools,.pager{display:flex;align-items:center;justify-content:center;gap:6px}
+.tools{background:var(--bg-2);padding:10px 4px;border-bottom:1px solid var(--border);flex-wrap:wrap}
+.tools button,.pager button{background:transparent;border:1px solid transparent;color:var(--text);cursor:pointer;font:600 14px Manrope,sans-serif;border-radius:10px;padding:0 12px;min-height:44px}
+.tools [aria-pressed=true]{color:var(--accent-text);border-color:var(--accent);background:rgb(40 182 163/.09)}
+#tone,.pager button{border-color:var(--border);width:44px;border-radius:50%;font-size:20px;padding:0}
+#clientes{max-width:450px;margin:auto;padding:clamp(26px,6vh,68px) 0}
+.quotes{gap:10px}
+.quotes h2{font-size:clamp(24px,6vw,30px);text-wrap:balance;padding-inline:16px}
+.track{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:18px;overscroll-behavior-x:contain;scrollbar-width:none;padding:14px 18px 20px}
+.track::-webkit-scrollbar{display:none}
+#clientes .quote{flex:0 0 100%;min-width:0;scroll-snap-align:start;padding:20px;gap:17px;box-shadow:0 6px 16px #0826490b}
+#clientes .quote blockquote{font-size:16px;line-height:1.48}
+#clientes .quote figcaption{padding-left:65px;min-height:50px}
+#clientes .review-photo{width:50px;height:50px}
+[data-view=B] .quote{flex-basis:calc(100% - 13px)!important}
+[data-view=B] .quote:last-child{scroll-snap-align:end}
+.pager{gap:16px}
+.pager button:disabled{opacity:.38;cursor:default}
+.pager output{display:flex;gap:6px}
+.pager i{width:7px;height:7px;border-radius:8px;background:var(--border)}
+.pager i.active{width:24px;background:var(--accent)}
+[data-view=V] .track{display:grid;overflow:visible}
+[data-view=V] .pager{display:none}
+@media(max-width:420px){.tools button{font-size:12px;padding:0 6px}.tools{gap:2px}}
+@media(prefers-reduced-motion:no-preference){.track{scroll-behavior:smooth}.pager i{transition:width .2s}}
+</style>
+<body data-view="B">
+<nav class="tools" aria-label="Comparar reseñas"><button data-key="A">A · Completa</button><button data-key="B">B · Parcial</button><button data-key="V">Vertical</button><button id="tone" aria-label="Cambiar tema">☾</button></nav>
+<main id="contenido"><section id="clientes">
+<div class="quotes">
+        <h2 class="heading-3">Lo que cuentan nuestros clientes</h2>
+        <figure class="quote">
+          <blockquote class="heading-5">Lo recomiendo. Fue una bonita experiencia llegar a tiempo. La atención y recomendaciones que recibí me ayudaron a disfrutar de un viaje seguro y con total tranquilidad.</blockquote>
+          <figcaption><span class="review-photo"><img src="assets/testimonio-evelyn.jpg" width="52" height="52" alt="" loading="lazy"></span><strong>Evelyn Galvez</strong>Globo Azul SAC</figcaption>
+        </figure>
+        <figure class="quote">
+          <blockquote class="heading-5">Tomar un servicio de taxi fue una decisión muy difícil porque sentía mucha desconfianza e inseguridad. Gracias a Kapital mi experiencia fue totalmente confiable y, sobre todo, segura.</blockquote>
+          <figcaption><span class="review-photo"><img src="assets/testimonio-julio.jpg" width="52" height="52" alt="" loading="lazy"></span><strong>Julio César Sigil</strong>Durkania Studio</figcaption>
+        </figure>
+      </div>
+<div class="pager"><button aria-label="Reseña anterior">←</button><output><i></i><i></i></output><button aria-label="Reseña siguiente">→</button></div>
+</section></main>
+<script>
+const track=document.createElement('div'),cards=[...document.querySelectorAll('.quote')];
+track.className='track';
+track.tabIndex=0;
+track.setAttribute('role','region');
+track.setAttribute('aria-label','Reseñas de clientes');
+document.querySelector('.quotes').append(track);
+track.append(...cards);
+const [prev,next]=document.querySelectorAll('.pager button');
+function sync(){
+ const last=track.scrollLeft>(track.scrollWidth-track.clientWidth)/2;
+ prev.disabled=!last;next.disabled=last;
+ document.querySelectorAll('.pager i').forEach((dot,i)=>dot.classList.toggle('active',i===Number(last)));
+ document.querySelector('.pager output').setAttribute('aria-label',last?'2 de 2':'1 de 2');
+}
+prev.onclick=()=>track.scrollTo({left:0});
+next.onclick=()=>track.scrollTo({left:track.scrollWidth});
+track.onscroll=sync;
+function choose(){
+ const key=/^#[ABV]$/.test(location.hash)?location.hash[1]:'B';
+ document.body.dataset.view=key;
+ document.querySelectorAll('[data-key]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.key===key));
+ track.scrollTo({left:0,behavior:'instant'});sync();
+}
+document.querySelectorAll('[data-key]').forEach(b=>b.onclick=()=>location.hash=b.dataset.key);
+window.onhashchange=choose;
+window.onresize=sync;
+document.querySelector('#tone').onclick=e=>{
+ const dark=document.documentElement.dataset.theme==='dark';
+ document.documentElement.dataset.theme=dark?'light':'dark';
+ e.currentTarget.textContent=dark?'☾':'☀';
+};
+choose();
+</script>
+</body></html>

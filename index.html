@@ -31,9 +31,9 @@
   <link rel="preload" href="assets/lima-miraflores.jpg" as="image">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Michroma&text=APITL&display=swap">
-  <link rel="stylesheet" href="styles.css?v=20261221e">
+  <link rel="stylesheet" href="styles.css?v=20261222i">
   <link rel="stylesheet" href="unidades.css?v=2">
-  <link rel="stylesheet" href="opiniones.css?v=3">
+  <link rel="stylesheet" href="opiniones.css?v=4">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -273,7 +273,7 @@
           <p class="kicker"><span aria-hidden="true"></span>24 horas</p>
           <h2 class="heading-2" id="day-t">Un día con Kapital</h2>
         </div>
-        <p class="body-7">Así se ve una jornada de servicio, de la madrugada a la medianoche. Los horarios son de ejemplo.</p>
+        <p class="body-7"><span class="day-context">Así se ve una jornada de servicio, de la madrugada a la medianoche. </span>Los horarios son de ejemplo.</p>
       </div>
       <div class="day-bar" aria-hidden="true">
         <i style="--k:0"></i>
@@ -448,9 +448,19 @@
 
     <section class="section reveal" id="contacto">
       <div class="contact contact-lima">
-        <div>
+        <section class="contact-mobile" aria-label="Contacto y cotización">
+          <div class="contact-switch" role="group" aria-label="Mostrar">
+            <button type="button" aria-controls="contacto-form" aria-pressed="true">Cotizar</button>
+            <button type="button" aria-controls="contacto-datos" aria-pressed="false">Datos de contacto</button>
+          </div>
+        </section>
+        <div id="contacto-datos">
           <span class="office-pin" aria-hidden="true"></span>
           <h2>Contáctanos</h2>
+          <div class="contact-shortcuts">
+            <a href="tel:+51937293371"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 3h5l2 5-3 2q2 5 7 7l2-3 5 2v5Q4 21 3 3Z"/></svg>Llamar</a>
+            <a data-wa="Hola Kapital, quisiera comunicarme con ustedes." href="https://wa.me/51999819871" rel="noopener"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 17a10 10 0 1 1 4 4l-6 1zM8 8q0 7 8 8"/></svg>WhatsApp</a>
+          </div>
           <p class="body-7">Escríbenos y un asesor de Kapital se comunicará contigo a la brevedad.</p>
           <dl class="contact-list">
             <div><dt><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 22S4 14 4 9a8 8 0 1 1 16 0c0 5-8 13-8 13ZM15 9a3 3 0 1 1-6 0 3 3 0 1 1 6 0"/></svg>Sede principal</dt><dd>Jr. Ayacucho 750, Magdalena del Mar. Lima, Perú.</dd></div>
@@ -696,7 +706,7 @@
     <div class="foot">
       <div class="foot-brand">
         <a class="brand" href="#top" aria-label="Kapital, inicio"><img src="assets/logo.png" alt="" width="252" height="256"><span>apital</span></a>
-        <p>Movilizando empresas desde 2010. Transporte de personal, taxi remisse y delivery courier en Lima, las 24 horas.</p>
+        <p><span class="foot-description">Movilizando empresas desde 2010. Transporte de personal, taxi remisse y delivery courier en Lima, las 24 horas.</span><span class="foot-summary">Transporte corporativo en Lima desde 2010. Atención las 24 horas.</span></p>
         <ul class="socials" aria-label="Redes sociales">
           <li><a href="https://www.facebook.com/Kapital-Taxi-Service-SAC-1031362043568390/" rel="noopener" aria-label="Facebook de Kapital"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="fill" d="M13.5 21v-7.5h2.6l.4-3h-3V8.6c0-.9.3-1.5 1.5-1.5h1.6V4.4c-.3 0-1.2-.1-2.3-.1-2.3 0-3.9 1.4-3.9 4v2.2H7.8v3h2.6V21Z"/></svg></a></li>
           <li><a href="https://www.linkedin.com/company/kapitaltaxi/" rel="noopener" aria-label="LinkedIn de Kapital"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="fill" d="M4.5 9h3.3v11H4.5Zm1.7-5.2a1.9 1.9 0 1 1 0 3.8 1.9 1.9 0 0 1 0-3.8ZM10 9h3.2v1.5h.1c.4-.8 1.5-1.8 3.2-1.8 3.4 0 4 2.2 4 5.1V20h-3.3v-5.4c0-1.3 0-2.9-1.8-2.9s-2.1 1.4-2.1 2.8V20H10Z"/></svg></a></li>
@@ -738,6 +748,6 @@
     </div>
   </footer>
 
-  <script src="main.js?v=20261220f" defer></script>
+  <script src="main.js?v=20261222b" defer></script>
 </body>
 </html>

@@ -70,6 +70,21 @@
 
   // Formulario: arma el mensaje y abre WhatsApp (sitio estático, sin backend)
   const form = document.getElementById('contacto-form');
+  const contactBox = form.closest('.contact-lima');
+  const contactButtons = contactBox.querySelectorAll('.contact-switch button');
+  function showContact(panel) {
+    contactBox.dataset.panel = panel;
+    contactButtons.forEach(button => {
+      button.setAttribute('aria-pressed', button.getAttribute('aria-controls') === panel);
+    });
+  }
+  contactButtons.forEach(button => {
+    button.addEventListener('click', () => showContact(button.getAttribute('aria-controls')));
+  });
+  document.querySelectorAll('a[href="#contacto"]').forEach(link => {
+    link.addEventListener('click', () => showContact(form.id));
+  });
+  showContact(form.id);
   const msg = form.querySelector('.form-msg');
   form.addEventListener('submit', (e) => {
     e.preventDefault();
@@ -126,6 +141,62 @@
     photos.forEach((p) => p.classList.add('wipe'));
     once(photos, 'in', { threshold: 0.3 });
     document.querySelectorAll('.values').forEach((v) => [...v.children].forEach((li, k) => li.style.setProperty('--j', k)));
+  }
+
+  // Solo en móvil. El navegador controla el deslizamiento y el ajuste de las tarjetas.
+  const reviews = document.querySelector('#clientes .quotes');
+  if (reviews && reviews.querySelectorAll('.quote').length > 1) {
+    const mobile = matchMedia('(max-width:740px)');
+    const cards = [...reviews.querySelectorAll('.quote')];
+    const track = document.createElement('div');
+    track.className = 'review-track';
+    track.tabIndex = 0;
+    track.setAttribute('role', 'region');
+    track.setAttribute('aria-label', 'Reseñas de clientes');
+    const pager = document.createElement('div');
+    pager.className = 'review-pager';
+    pager.innerHTML = `
+      <button type="button" aria-label="Reseña anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5m6-6-6 6 6 6"/></svg></button>
+      <span class="sr-only" aria-live="polite"></span>
+      <button type="button" aria-label="Reseña siguiente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></button>`;
+    const [prev, next] = pager.querySelectorAll('button');
+    const status = pager.querySelector('span');
+    const dots = cards.map(() => pager.insertBefore(document.createElement('i'), next));
+    let current = -1;
+    function syncReviews() {
+      const center = track.getBoundingClientRect().left + track.clientWidth / 2;
+      const index = cards.findIndex(card => card.getBoundingClientRect().right >= center);
+      if (index < 0 || index === current) return;
+      current = index;
+      prev.disabled = index === 0;
+      next.disabled = index === cards.length - 1;
+      dots.forEach((dot, i) => dot.classList.toggle('active', i === index));
+      status.textContent = `Reseña ${index + 1} de ${cards.length}`;
+    }
+    function showReview(index) {
+      if (cards[index]) track.scrollTo({left: cards[index].offsetLeft - cards[0].offsetLeft});
+    }
+    prev.onclick = () => showReview(current - 1);
+    next.onclick = () => showReview(current + 1);
+    track.onkeydown = e => {
+      if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+      e.preventDefault();
+      showReview(current + (e.key === 'ArrowRight' ? 1 : -1));
+    };
+    track.onscroll = syncReviews;
+    function layoutReviews() {
+      if (mobile.matches) {
+        track.append(...cards);
+        reviews.append(track, pager);
+        syncReviews();
+      } else if (track.isConnected) {
+        track.replaceWith(...cards);
+        pager.remove();
+        current = -1;
+      }
+    }
+    mobile.addEventListener('change', layoutReviews);
+    layoutReviews();
   }
 
   // Menú: marca la sección visible y una píldora se desliza hasta ella

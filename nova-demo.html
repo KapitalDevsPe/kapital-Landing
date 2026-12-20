@@ -1,0 +1,138 @@
+<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Nova Shirts · Gestión de pedidos</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f6f9;color:#192137;font:14px 'Segoe UI',system-ui,sans-serif;--blue:#3458db;--line:#e4e7ee;--muted:#657086}button,input,select{font:inherit;color:inherit;border:1px solid #dce0e8;background:white;border-radius:8px;padding:0 14px;height:40px;min-width:0}button,select{cursor:pointer}button,.row,header,.actions,.brand,.user,.item{display:flex;align-items:center;gap:10px}button{font-weight:550;justify-content:center}button:hover{filter:brightness(.95)}svg{width:19px;height:19px;flex:none;vertical-align:middle}aside{background:#131b30;color:#bbc4d7;position:fixed;inset:0 auto 0 0;width:222px;padding:25px 15px;display:flex;flex-direction:column;overflow:auto;z-index:3}.brand{font-size:19px;font-weight:750;letter-spacing:-.6px;color:white;margin:0 10px 28px}.brand svg{width:35px;height:34px;color:#819aff}aside button{border:none;background:none;width:100%;justify-content:start;gap:14px;height:44px;margin:3px 0;font-weight:500;flex:none}aside button:hover{background:#26314c}aside .on{background:#3458db;color:white}aside small{margin:20px 14px 9px;color:#96a3bf;font-size:10px;font-weight:650;letter-spacing:1.6px}.user{margin-top:auto;padding:22px 8px 0;border-top:1px solid #313a50;color:white}.user span{background:#dae3ff;color:#2849ab;border-radius:50%;padding:9px;font-weight:650}.user small{display:block;letter-spacing:0;font-size:12px;margin:3px 0;font-weight:400}main{margin-left:222px}header{background:white;border-bottom:1px solid var(--line);height:66px;padding:0 3.5%;color:var(--muted);font-size:13px}header strong{color:#28334a;font-weight:550}header span{margin-left:auto;display:flex;align-items:center;gap:8px}header span:before,.tag:before{content:'';width:7px;height:7px;background:#259c79;border-radius:50%}article{padding:32px 3.5%;max-width:1580px;margin:auto}.row{justify-content:space-between}h1{font-size:30px;letter-spacing:-1px;margin:0}p{color:var(--muted);margin:6px 0 0}.primary{background:var(--blue);color:white;border-color:var(--blue)}section{background:white;border:1px solid var(--line);border-radius:13px;margin-top:25px;overflow:hidden;box-shadow:0 2px 4px #17234004}#metrics{display:grid;grid-template-columns:repeat(4,1fr);padding:22px 0}#metrics div{padding:0 9%;border-right:1px solid var(--line);color:#56627a;font-weight:500;font-size:13px}#metrics div:last-child{border:none}#metrics svg{margin-right:8px}#metrics b{display:block;color:#172139;font-size:27px;letter-spacing:-.8px;margin-top:9px;font-weight:650;font-variant-numeric:tabular-nums}nav{display:flex;gap:24px;overflow:auto;border-bottom:1px solid var(--line);padding:0 22px}nav button{flex:none;border:none;border-bottom:2px solid transparent;border-radius:0;height:55px;padding:0;white-space:nowrap;color:var(--muted);font-size:13px}nav button.on{color:var(--blue);border-color:currentColor}nav i{font:600 11px system-ui;background:#f0f2f6;border-radius:6px;padding:2px 6px}.on i{background:#eaf0ff}.tools{padding:17px 22px;display:flex;gap:10px;font-size:13px}.search{position:relative;flex:1}.search svg{position:absolute;left:12px;top:11px;color:var(--muted)}.search input{padding-left:40px;width:min(100%,360px)}.scroll{overflow:auto}table{width:100%;border-collapse:collapse;text-align:left;font-size:13px;white-space:nowrap}th,td{padding:14px 10px;border-block:1px solid #ebedf2}th{background:#f8f9fb;color:#647087;font-weight:600;font-size:12px;padding-block:11px}tr>*:first-child{padding-left:22px}tr>*:last-child{padding-right:20px}tbody tr{cursor:pointer}tbody tr:hover{background:#f8faff}td:first-child{font-weight:600;color:#44516a}td small{display:block;color:var(--muted);font-size:12px;margin-top:3px}td b{font-weight:600}.item svg{width:41px;height:41px;background:#f1f3f6;border-radius:8px;padding:4px}.tag{display:inline-flex;align-items:center;gap:7px;color:var(--c);background:var(--bg);font-size:12px;padding:5px 10px;border-radius:20px;font-weight:600}.tag:before{background:currentColor;width:6px;height:6px}footer{padding:15px 22px;color:var(--muted);font-size:13px}.plain{border:none;background:none;padding:5px;height:auto}dialog{border:none;border-radius:16px;width:min(490px,94vw);padding:26px;color:inherit}dialog::backdrop{background:#0e163666}form{display:grid;grid-template-columns:1fr 1fr;gap:16px}form .row,form button.primary{grid-column:1/-1}label{font-size:13px;font-weight:550}label>*{display:block;width:100%;margin-top:6px;font-weight:400}h2{margin:0;font-size:21px}#menu{display:none}
+@media(max-width:1050px){aside{display:none}aside.open{display:flex;box-shadow:0 0 0 100vw #10173366}main{margin:0}#menu{display:flex}}
+@media(max-width:720px){header{height:54px}header>strong,header>svg{display:none}article{padding:20px 14px}h1{font-size:24px}p{font-size:12px}.actions button:first-child{display:none}.actions button{font-size:13px;padding:0 10px;gap:5px}#metrics{grid-template-columns:1fr 1fr;row-gap:17px;padding:16px 0}#metrics b{font-size:22px;margin-top:4px}#metrics div{padding:0 12px;font-size:12px}section{margin-top:17px}nav{gap:18px;padding:0 14px}.tools{padding:12px;flex-wrap:wrap}.search{flex-basis:100%}.search input{width:100%}.tools select{flex:1}table,tbody,td{display:block}tbody tr[onclick] td:nth-child(4):after{content:" uds."}tbody tr[style]{grid-template-columns:1fr}tbody tr[style] td:nth-child(n){grid-area:auto;text-align:left}tbody tr[style] td:not(:first-child):before{content:attr(data-label) "  ";color:#657086;margin-right:6px}thead{display:none}tbody tr{display:grid;grid-template-columns:1fr auto;align-items:center;padding:12px;border-top:1px solid var(--line);gap:6px}tbody tr td:nth-child(n){padding:0;border:0}td:nth-child(3){grid-area:2/1}td:nth-child(6){grid-area:1/2}td:nth-child(2){grid-area:3/1}td:nth-child(8){display:none}td{white-space:normal;overflow-wrap:anywhere}tbody tr{grid-template-columns:minmax(0,1fr) auto}td:nth-child(even),td:nth-child(5),td:nth-child(7){text-align:right}td:nth-child(2){text-align:left}td:nth-child(7){grid-column:2}form{gap:12px}dialog{padding:16px}}
+</style>
+<aside></aside><main><header><button class="plain" id="menu" aria-label="Menú"></button>Nova Shirts <svg viewBox="0 0 20 20"><path d="M8 6l4 4-4 4" stroke="currentColor" fill="none"/></svg><strong></strong><span>Demo local</span></header>
+<article><div class="row"><div><h1></h1><p></p></div><div class="actions"></div></div>
+<section id="metrics"></section><section><nav></nav><div class="tools"><div class="search"><input type="search" placeholder="Buscar pedido, cliente o diseño…" aria-label="Buscar"></div><select id="priority" aria-label="Prioridad"><option value="">Toda prioridad</option><option>Urgente</option><option>Normal</option><option>Con tiempo</option></select><select id="sort" aria-label="Orden"><option>Próxima entrega</option><option>Más recientes</option><option>Mayor saldo</option></select></div><div class="scroll"><table><thead></thead><tbody></tbody></table></div><footer></footer></section></article></main>
+<dialog><form></form></dialog><script>
+const $=s=>document.querySelector(s),paths=[
+'M5 4h14v17H5z M9 2h6v4H9z M9 11h6m-6 5h4',
+'M8 3l-6 4 3 5 3-2v11h8V10l3 2 3-5-6-4a4 4 0 0 1-8 0Z',
+'M2 3h3l3 13h11l3-9H6 M10 20a1 1 0 1 1-2 0 1 1 0 1 1 2 0 M20 20a1 1 0 1 1-2 0 1 1 0 1 1 2 0',
+'M12 2 2 7v10l10 5 10-5V7z M2 7l10 5 10-5M12 12v10M7 5l10 5',
+'M3 3h9l10 10-9 9L3 12z M8 8h.1',
+'M6 9V3h12v6M6 17H3V9h18v8h-3 M6 14h12v7H6z',
+'M2 17V5h12v12H8M14 9h5l3 5v3h-2 M8 18a2 2 0 1 1-4 0 2 2 0 1 1 4 0 M20 18a2 2 0 1 1-4 0 2 2 0 1 1 4 0',
+'M12 5v14M5 12h14','M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5',
+'M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0ZM15 15l6 6',
+'M12 3 2 20h20z M12 9v4m0 3v.2','M3 5h18v14H3zM3 10h18M7 15h3',
+'M4 6h16M4 12h16M4 18h16','M6 6l12 12M18 6 6 18','M9 6l6 6-6 6']
+const icon=i=>'<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="'+paths[i]+'"/></svg>'
+const pages=['Pedidos','Producción','Compras','Inventario','Referencias y costos','DTF y envíos','Domiciliarios'],states=['Pendiente','En producción','Listo','Entregado'],colors={Negro:'#25272f',Blanco:'#fff',Arena:'#cdb696',Azul:'#2f4770',Verde:'#65735a',Vino:'#84394a'},sizes=['XS','S','M','L','XL','XXL']
+const date=n=>{let d=new Date();d.setDate(d.getDate()+n);return new Date(+d-d.getTimezoneOffset()*60000).toISOString().slice(0,10)}
+const seed=['Valentina Ruiz|Bogotá|Studio Norte','Andrés López|Medellín|Club del Río','Taller Origen|Cali|Origen 01','Camila Torres|Bogotá|Casa Palma','Felipe Díaz|Pereira|Ruta Andina','Laura Gómez|Medellín|Café Sur','Colectivo Nido|Cali|Nido Crew','Daniel Rojas|Bogotá|Distrito 12','María León|Cali|Feria Local','Simón Gil|Medellín|Atlas'].map((s,i)=>{let [client,city,design]=s.split('|'),qty=[12,6,24,8,15,20,4,18,10,5][i];return {id:1048-i,client,city,design,qty,color:Object.keys(colors)[i%6],size:sizes[2+i%3],fit:i%2?'Clásica':'Oversize',due:date(Math.floor(i/2)),status:states[[1,0,2,1,0,1,2,0,3,3][i]],priority:i<2?'Urgente':'Normal',price:45000,paid:i>=8||i===2?qty*45000:qty*20000}})
+let orders=JSON.parse(localStorage.getItem('nova.v1')||'null')||seed,page=0,filter='',visible=[]
+const money=n=>'$'+n.toLocaleString('es-CO'),balance=o=>o.qty*o.price-o.paid,esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('"','&quot;'),search=$('input'),dialog=$('dialog')
+$('#menu').innerHTML=icon(12);$('#menu').onclick=()=>$('aside').classList.add('open')
+$('main').addEventListener('click',e=>{if(!e.target.closest('#menu'))$('aside').classList.remove('open')})
+$('.search').insertAdjacentHTML('afterbegin',icon(9))
+function render(){
+$('aside').innerHTML='<div class="brand"><svg viewBox="0 0 38 32" fill="currentColor"><path d="M0 30 8 2h7l10 17 5-17h8l-8 28h-8L12 13 7 30z"/></svg>Nova Shirts</div>'+pages.map((s,i)=>(i===0?'<small>OPERACIÓN</small>':i===2?'<small>ABASTECIMIENTO</small>':i===5?'<small>LOGÍSTICA</small>':'')+'<button class="'+(page===i?'on':'')+'" onclick="go('+i+')">'+icon(i)+s+'</button>').join('')+'<div class="user"><span>AM</span><div>Ana Martínez<small>Administración</small></div></div>'
+$('header strong').textContent=$('h1').textContent=pages[page]
+$('p').textContent=['Gestiona las órdenes de tus clientes.','Trabajo pendiente en el taller.','Unidades pendientes por referencia.','Disponibilidad después de reservas.','Catálogo de prendas base.','Diseños de pedidos pendientes y en producción.','Pedidos listos para reparto.'][page]
+$('.actions').innerHTML='<button onclick="download()">'+icon(8)+'Exportar</button>'+(page?'':'<button class="primary" onclick="edit()">'+icon(7)+'Nuevo pedido</button>')
+let active=orders.filter(o=>o.status!==states[3]),sum=(a,f)=>a.reduce((t,o)=>t+f(o),0)
+$('#metrics').innerHTML=[[0,'Pedidos activos',active.length,'#3458db'],[1,'Camisas activas',sum(active,o=>o.qty),'#7153c9'],[10,'Urgentes',active.filter(o=>o.priority==='Urgente').length,'#cd552d'],[11,'Por cobrar',money(sum(orders,balance)),'#07876d']].map(([i,t,v,c])=>'<div><span style="color:'+c+'">'+icon(i)+'</span>'+t+'<b>'+v+'</b></div>').join('')
+$('nav').innerHTML=page?'':['Todos',...states].map((s,i)=>'<button class="'+((filter||'Todos')===s?'on':'')+'" onclick="filter=states['+(i-1)+']||\'\';render()">'+s+'<i>'+orders.filter(o=>!i||o.status===s).length+'</i></button>').join('')
+moduleActions()
+$('.tools').style.display=page>=2&&page<=4?'none':'flex'
+list()
+}
+function go(i){page=i;filter=search.value=$('#priority').value='';$('aside').classList.remove('open');render()}
+
+function shirt(c){return '<svg viewBox="0 0 40 40"><path d="M14 3 6 6 1 15l7 4 2-4v22h20V15l2 4 7-4-5-9-8-3Q20 9 14 3Z" fill="'+colors[c]+'" stroke="#0002"/><path d="M14 3q6 12 12 0M10 15l2-7m18 7-2-7M10 34h20" fill="none" stroke="#0002"/></svg>'}
+let csv
+function list(){
+let headers=['Pedido','Cliente','Prenda y diseño','Cant.','Entrega','Estado','Saldo',''],rows=[]
+visible=orders.filter(o=>(!filter||filter===o.status)&&(!page||((page===1||page===5)?states.indexOf(o.status)<2:o.status===states[2]))&&(!$('#priority').value||$('#priority').value===o.priority)&&Object.values(o).join(' ').toLowerCase().includes(search.value.trim().toLowerCase().replace(/^#/,''))).sort([(a,b)=>a.due.localeCompare(b.due),(a,b)=>b.id-a.id,(a,b)=>balance(b)-balance(a)][$('#sort').selectedIndex])
+if(page>=2&&page<=4){
+headers=page===4?['Referencia','Gramaje','Costo unitario']:['Referencia','En stock','Reservadas',page===2?'Comprar':'Disponible']
+let groups=new Map()
+for(let o of orders){let key=[o.fit,o.color,o.size].join(' · ');if(!groups.has(key))groups.set(key,[o,0]);if(states.indexOf(o.status)<2)groups.get(key)[1]+=o.qty}
+for(let [k,[o,q]] of groups){let stock=10+Object.keys(colors).indexOf(o.color)*2;if(page===2&&stock>=q)continue
+rows.push(['<div class="item">'+shirt(o.color)+k+'</div>',...(page===4?[o.fit==='Oversize'?'240 g':'180 g',money(o.fit==='Oversize'?22000:16500)]:[stock,q,Math.max(0,page===2?q-stock:stock-q)])])}
+}else rows=visible.map(o=>{
+let i=states.indexOf(o.status),due=o.due===date(0)?'Hoy':o.due===date(1)?'Mañana':new Date(o.due+'T12:00').toLocaleDateString('es-CO',{day:'numeric',month:'short'})
+return ['#'+o.id,'<b>'+esc(o.client)+'</b><small>'+esc(o.city)+'</small>','<div class="item">'+shirt(o.color)+'<div>'+esc(o.design)+'<small>'+o.fit+' · '+o.color+' · '+o.size+'</small></div></div>',o.qty,due+(o.priority==='Urgente'&&i!==3?'<small style="color:#bd421e">Urgente</small>':''),'<span class="tag" style="--c:'+['#915800','#284ebe','#117256','#525d70'][i]+';--bg:'+['#fff3d9','#eaf0ff','#dcf6eb','#eef0f4'][i]+'">'+o.status+'</span>',balance(o)?money(balance(o)):'Pagado','<button class="plain" aria-label="Editar '+o.id+'">'+icon(14)+'</button>']})
+$('thead').innerHTML='<tr>'+headers.map(h=>'<th>'+h+'</th>').join('')+'</tr>'
+$('tbody').innerHTML=rows.map((r,i)=>'<tr '+(visible[i]?'onclick="edit('+visible[i].id+')"':'style="cursor:default"')+'>'+r.map((x,j)=>'<td data-label="'+headers[j]+'">'+x+'</td>').join('')+'</tr>').join('')
+$('footer').textContent=rows.length?rows.length+' registros · Valores en COP':'Sin resultados'
+csv=[headers,...rows].map(r=>r.slice(0,headers.at(-1)?headers.length:-1).map(x=>{let el=document.createElement('div');el.innerHTML=String(x).replaceAll('<small',' <small');return '"'+el.textContent.replace(/^[=+@-]/,"'$&").replaceAll('"','""')+'"'}).join(';')).join('\r\n')
+}
+function download(){let a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff',csv],{type:'text/csv'}));a.download=pages[page]+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
+function edit(id){
+let o=orders.find(x=>x.id===id)||{id:Math.max(...orders.map(x=>x.id))+1,qty:1,price:45000,paid:0,due:date(1),priority:'Normal',size:'M'}
+let form=$('form')
+form.innerHTML='<div class="row"><h2>'+(id?'Pedido #'+id:'Nuevo pedido')+'</h2><button class="plain" type="button" aria-label="Cerrar" onclick="dialog.close()">'+icon(13)+'</button></div>'+[['client','Cliente'],['city','Ciudad'],['design','Diseño'],['due','Entrega','date'],['fit','Silueta',['Clásica','Oversize']],['color','Color',Object.keys(colors)],['size','Talla',sizes],['qty','Cantidad','number'],['price','Precio unitario','number'],['paid','Abono','number'],['priority','Prioridad',['Normal','Urgente']],['status','Estado',states]].map(([k,l,t])=>'<label>'+l+(Array.isArray(t)?'<select name="'+k+'">'+t.map(v=>'<option '+(o[k]===v?'selected':'')+'>'+v+'</option>').join('')+'</select>':'<input required maxlength="45" name="'+k+'" type="'+(t||'text')+'" min="'+(k==='qty'?1:0)+'" value="'+esc(o[k]??'')+'">')+'</label>').join('')+'<div class="row">Saldo pendiente <b></b></div><button class="primary">Guardar pedido</button>'
+extendOrder(form,o);form.oninput=()=>{let f=form.elements,n=f.qty.value*f.price.value-f.paid.value;f.paid.setCustomValidity(n<0?'El abono supera el total':'');$('form b').textContent=money(n)}
+form.oninput()
+form.onsubmit=e=>{e.preventDefault();Object.assign(o,Object.fromEntries(new FormData(form)));for(let k of ['price','qty','paid'])o[k]=Number(o[k]);if(!id)orders.unshift(o);localStorage.setItem('nova.v1',JSON.stringify(orders));dialog.close();if(id)render();else go(0)}
+dialog.showModal();dialog.scrollTop=0
+}
+search.oninput=$('#priority').onchange=$('#sort').onchange=list
+
+const options={
+'Guías de envío':['Pedido|'+orders.map(o=>'#'+o.id+' · '+o.client).join('|'),'Formato|Etiqueta 10 × 15 cm|Carta · Taller y guía','Tarjeta de diseños|Incluir|Omitir','Salida|Imprimir|Descargar PNG'],
+'Compra a proveedor':['Proveedor · WhatsApp','Fecha y hora:datetime-local','Resumen de compra','Estado|Por comprar|Comprado · sumar al inventario','Acción|Copiar mensaje|Enviar por WhatsApp|Programar recordatorio'],
+'Agregar producto':['Referencia','Stock inicial:number','Compras:number','Vendidas:number'],
+'Agregar referencia':['Palabra clave','Costo de compra:number','Descripción','Gramaje','DTF por metro:number','Luz por unidad:number','Domicilio:number'],
+'Registrar envío DTF':['Fecha:date','Metros DTF:number','Precio por metro:number','Costo de envío:number','Proveedor / Correo','Archivos de plancha','Pedidos asociados','Costo de camisas:number'],
+'Acomodador DTF':['Ancho de plancha (cm):number','Separación (mm):number','Diseños:file','Cantidad:number'],
+'Nueva solicitud':['Servicio|Entrega a cliente|Recogida de camisas o DTF|Diligencia','Pedido|'+orders.map(o=>'#'+o.id).join('|'),'Domiciliario','Fecha:date','Hora:time','Destinatario','Teléfono','Dirección y barrio','Valor a cobrar:number','Instrucciones','Factura:file','Canal|Telegram|WhatsApp'],
+'Configuración':['Google Apps Script · URL /exec','Sincronización|Manual|Automática','Domiciliario','Telegram · Chat ID','WhatsApp','Conexión|Modo local|Google Sheets'],
+'Combinación adicional':['Silueta|Clásica|Oversize','Tela|180 g|200 g|240 g|280 g','Color|'+Object.keys(colors).join('|'),'Grupo|Adulto|Niño',...sizes.map(s=>s+':number')]
+}
+const field=(key,title,o={})=>{
+let [label,...values]=title.split('|'),[name,type]=label.split(':')
+return '<label>'+name+(values.length?'<select name="'+key+'">'+values.map(v=>'<option '+(o[key]===v?'selected':'')+'>'+esc(v)+'</option>').join('')+'</select>':'<input '+(type==='file'?'accept="image/*"':'name="'+key+'" value="'+esc(o[key]??'')+'"')+' type="'+(type||'text')+'">')+'</label>'
+}
+function moduleActions(){
+let actions=[['Guías de envío'],['Guías de envío'],['Compra a proveedor'],['Agregar producto'],['Agregar referencia'],['Registrar envío DTF','Acomodador DTF'],['Nueva solicitud','Configuración']][page]
+actions.forEach((t,i)=>{let btn=document.createElement('button');btn.innerHTML=icon(!page||page===1?5:i?4:7)+t;btn.onclick=()=>preview(t);if(page>1&&!i)btn.className='primary';$('.actions').prepend(btn)})
+$('aside .user').insertAdjacentHTML('beforebegin','<button id="settings"><svg viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.7"><path d="M3 7h6m4 0h8M3 17h9m4 0h5"/><circle cx="11" cy="7" r="2.5"/><circle cx="14" cy="17" r="2.5"/></svg>Configuración</button>')
+$('#settings').onclick=()=>preview('Configuración')
+}
+const panel=document.createElement('dialog')
+panel.id='panel';document.body.append(panel)
+function preview(t){
+panel.innerHTML='<form method="dialog"><div class="row"><h2>'+t+'</h2><button class="plain" aria-label="Cerrar">'+icon(13)+'</button></div>'+options[t].map((s,i)=>field('sample'+i,s)).join('')+'<p class="wide">Vista previa · Los cambios de este panel no se guardan ni se envían.</p><button class="primary">Cerrar vista previa</button></form>'
+panel.showModal()
+}
+function extendOrder(form,o){
+const labels=[...form.querySelectorAll('label')]
+const heading=s=>'<h3 class="wide">'+s+'</h3>'
+labels[3].insertAdjacentHTML('beforeend','<span class="shortcuts">'+[0,1,2,4,7].map(n=>'<button type="button" onclick="this.form.elements.due.value=date('+n+')">'+(n?'+'+n+'d':'Hoy')+'</button>').join('')+'</span>')
+labels[4].insertAdjacentHTML('beforebegin',heading('Prenda y estampado'))
+labels[7].insertAdjacentHTML('afterend',field('weight','Gramaje|180 g|200 g|240 g|280 g',o)+field('group','Tallas|Adulto|Niño',o)+'<button type="button" class="wide" id="combo">'+icon(7)+'Otra combinación de tallas y colores</button>'+heading('Venta y producción'))
+$('#combo').onclick=()=>preview('Combinación adicional')
+labels[11].insertAdjacentHTML('afterend',field('cost','Costo unitario:number',o)+field('freight','Flete|Contraentrega|Pago|Sin domicilio',o)+'<div id="totals" class="wide"></div><details class="wide"><summary>Envío y guía</summary><div class="fields">'+['Teléfono','Cédula / NIT','Dirección','Barrio'].map((s,i)=>field('delivery'+i,s,o)).join('')+'</div></details><details class="wide"><summary>Imágenes y notas para el taller</summary><div class="fields">'+field('','Frente:file')+field('','Espalda:file')+'<small class="wide">Las imágenes solo se previsualizan durante la edición.</small>'+field('notes','Notas para taller',o)+'</div></details>')
+for(let input of form.querySelectorAll('[type=file]'))input.onchange=()=>{input.parentNode.querySelector('img')?.remove();if(input.files[0]){let img=new Image();img.src=URL.createObjectURL(input.files[0]);input.parentNode.append(img)}}
+let f=form.elements
+if(!o.cost)f.cost.value=o.fit==='Oversize'?22000:16500
+f.cost.min=0
+const totals=()=>{let sale=f.qty.value*f.price.value,cost=f.qty.value*f.cost.value;$('#totals').textContent='Venta '+money(sale)+'  ·  Costo '+money(cost)+'  ·  Margen '+money(sale-cost)+'  ·  '+(+f.paid.value>=sale?'Pagado':+f.paid.value?'Abono':'Pendiente')}
+form.onchange=totals;form.onkeyup=totals;totals()
+}
+render()
+</script>
+<style>
+nav button{flex-shrink:0}
+dialog{width:min(660px,96vw);max-height:92dvh}
+.wide{grid-column:1/-1}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:16px}
+form,label,.fields{min-width:0}
+form h3,summary{font-size:15px;margin:0;font-weight:600}
+summary{cursor:pointer}
+details,h3{border-top:1px solid var(--line);padding-top:15px}
+.shortcuts{display:flex;gap:4px}
+.shortcuts button{font-size:11px;height:25px;padding:0 7px;color:var(--blue)}
+#totals{background:#f1f5ff;padding:12px;border-radius:8px;color:#324b91;font-size:13px}
+form img{height:100px;object-fit:contain}
+#settings{margin-top:22px;margin-bottom:18px}
+.actions{flex-wrap:wrap;justify-content:flex-end}
+.actions button{font-size:13px}
+@media(max-width:800px){article>.row{align-items:start;flex-direction:column}.actions{justify-content:start}.actions button:first-child{display:flex}.actions button{font-size:12px;padding:0 8px}.actions{gap:6px}.shortcuts{flex-wrap:wrap}#combo{font-size:12px}.fields{grid-template-columns:1fr}form{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style></html>
