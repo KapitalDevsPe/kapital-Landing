@@ -233,9 +233,26 @@
     let dayStart = null;
     let lastIdx = -1;
     new IntersectionObserver(([e]) => { dayVisible = e.isIntersecting; }, { threshold: 0.3 }).observe(day);
+    // Celular y tablet (horas una debajo de otra): la hora encendida es la que está a la altura de la mitad de la pantalla,
+    // así baja y sube junto con el dedo.
+    const stacked = window.matchMedia('(max-width: 980px)');
+    let dTick = false;
+    const followScroll = () => {
+      dTick = false;
+      if (!stacked.matches || document.documentElement.classList.contains('hs-on')) return;
+      const mid = window.innerHeight * 0.5;
+      let idx = -1;
+      stopsEls.forEach((li, k) => { if (li.getBoundingClientRect().top < mid) idx = k; });
+      if (idx < 0 && stopsEls[0].getBoundingClientRect().top < window.innerHeight) idx = 0;
+      const first = stopsEls[0].getBoundingClientRect().top, last = stopsEls[stopsEls.length - 1].getBoundingClientRect().top;
+      bar.style.setProperty('--p', Math.min(Math.max((mid - first) / Math.max(last - first, 1), 0), 1).toFixed(4));
+      day.classList.toggle('running', idx >= 0);
+      if (idx !== lastIdx) { stopsEls.forEach((li, k) => li.classList.toggle('on', k === idx)); lastIdx = idx; }
+    };
+    window.addEventListener('scroll', () => { if (!dTick && stacked.matches) { dTick = true; requestAnimationFrame(followScroll); } }, { passive: true });
     const dayTick = (now) => {
       requestAnimationFrame(dayTick);
-      if (!dayVisible || document.documentElement.classList.contains('hs-on')) { dayStart = null; return; }
+      if (!dayVisible || stacked.matches || document.documentElement.classList.contains('hs-on')) { dayStart = null; return; }
       dayStart ??= now - (lastIdx >= 0 ? (lastIdx / stopsEls.length) * DAY_LOOP_MS : 0);
       const p = ((now - dayStart) % DAY_LOOP_MS) / DAY_LOOP_MS;
       const idx = Math.min(stopsEls.length - 1, Math.floor(p * stopsEls.length));
