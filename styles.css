@@ -396,17 +396,31 @@ h2,h3{color:var(--text)}
 #contacto-form .send:hover{background:#42cbb7}
 #contacto-form .form-msg:empty{display:none}
 #contacto-form select{cursor:pointer}
+#empresa-form select{cursor:pointer;min-height:46px}
+#empresa-form select:required:invalid{color:var(--text-2)}
+#empresa-form select option{color:var(--text);background:var(--bg-2)}
 @supports (appearance:base-select){
-  #contacto-form select,#contacto-form select::picker(select){appearance:base-select}
-  #contacto-form select::picker-icon{color:var(--accent-text);transition:rotate .2s var(--ease)}
-  #contacto-form select:open::picker-icon{rotate:180deg}
-  #contacto-form select::picker(select){margin-block:6px;padding:6px;background:var(--bg-2);color:var(--text);border:1px solid var(--border);border-radius:12px;box-shadow:0 12px 32px #02061729}
-  #contacto-form option{display:flex;align-items:center;gap:12px;padding:13px 12px;border-radius:7px;font:500 15px/1.4 Manrope,sans-serif;cursor:pointer}
-  #contacto-form option:disabled{display:none}
-  #contacto-form option svg{color:var(--accent-text)}
-  #contacto-form option::checkmark{order:1;margin-left:auto;color:var(--accent-text);font-weight:700}
-  #contacto-form option:checked{background:color-mix(in srgb,var(--brand-teal) 14%,transparent);font-weight:700}
-  #contacto-form option:is(:hover,:focus-visible){background:color-mix(in srgb,var(--brand-blue) 16%,transparent)}
+  #empresa-form select{align-items:center;gap:6px;padding-inline:12px}
+  #empresa-form select:open{border-color:var(--accent);outline:3px solid color-mix(in srgb,var(--brand-teal) 15%,transparent);outline-offset:0}
+  #empresa-form select::picker-icon{
+    content:"";width:8px;height:8px;flex:none;margin:0 4px 4px auto;
+    border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg);
+  }
+  #empresa-form select option{min-height:46px;padding:10px;gap:9px;font-size:14px}
+  #empresa-form option svg{width:20px;height:20px;flex:none}
+  #empresa-form option svg path{fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+  #empresa-form select option:checked{background:color-mix(in srgb,var(--brand-teal) 14%,var(--bg-2))}
+  #empresa-form select option:is(:hover,:focus-visible){background:color-mix(in srgb,var(--brand-teal) 9%,var(--bg-2))}
+  :is(#contacto-form,#empresa-form) select,:is(#contacto-form,#empresa-form) select::picker(select){appearance:base-select}
+  :is(#contacto-form,#empresa-form) select::picker-icon{color:var(--accent-text);transition:rotate .2s var(--ease)}
+  :is(#contacto-form,#empresa-form) select:open::picker-icon{rotate:180deg}
+  :is(#contacto-form,#empresa-form) select::picker(select){margin-block:6px;padding:6px;background:var(--bg-2);color:var(--text);border:1px solid var(--border);border-radius:12px;box-shadow:0 12px 32px #02061729}
+  :is(#contacto-form,#empresa-form) option{display:flex;align-items:center;gap:12px;padding:13px 12px;border-radius:7px;font:500 15px/1.4 Manrope,sans-serif;cursor:pointer}
+  :is(#contacto-form,#empresa-form) option:disabled{display:none}
+  :is(#contacto-form,#empresa-form) option svg{color:var(--accent-text)}
+  :is(#contacto-form,#empresa-form) option::checkmark{order:1;margin-left:auto;color:var(--accent-text);font-weight:700}
+  :is(#contacto-form,#empresa-form) option:checked{background:color-mix(in srgb,var(--brand-teal) 14%,transparent);font-weight:700}
+  :is(#contacto-form,#empresa-form) option:is(:hover,:focus-visible){background:color-mix(in srgb,var(--brand-blue) 16%,transparent)}
 }
 @media(max-width:980px){
   .contact-lima .contact-list{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -1421,4 +1435,141 @@ body{background:linear-gradient(180deg,var(--page-top) 0,var(--page-bg) 1400px) 
 }
 @media(prefers-reduced-motion:reduce){
   .entry .door,.entry .svc-card{transition:none;flex-grow:1!important}
+}
+/* Empresas comparte el fondo y los márgenes de la portada. */
+#empresas{--biz-gap:clamp(40px,5vw,84px);padding:90px var(--gutter) 0;max-width:1770px;margin:auto}
+#empresas>.section{padding:var(--biz-gap) 0;margin:0 auto;max-width:1360px}
+#empresas .biz-hero{min-height:clamp(560px,72svh,780px);padding:clamp(32px,4vw,72px);border-radius:22px;grid-template-columns:minmax(0,1fr)}
+#empresas .biz-hero-pic img,#empresas .biz-hero-body,#empresas .biz-facts{animation:none}
+.biz-hero-pic::after{background:linear-gradient(95deg,#041329e8,rgba(4,19,41,.53) 57%,transparent),linear-gradient(0deg,#041329f5,transparent 65%)}
+.biz-hero-body{gap:18px;max-width:760px}
+.biz-hero h1{font-size:clamp(44px,4.6vw,76px);line-height:1.04;letter-spacing:-.045em;text-wrap:balance}
+.biz-hero .body-7{color:#eef4fc;max-width:56ch}
+.biz-hero .biz-kicker{color:#93ffeb;display:flex;align-items:center;gap:17px}
+.biz-kicker:before{content:"";width:8px;height:8px;background:var(--brand-teal);box-shadow:10px -5px 0 -1px var(--brand-blue)}
+.biz-hero .biz-back,.biz-hero .btn-wa{background:#08172bbd;color:white}
+.biz-hero .biz-back{margin-bottom:10px}
+.biz-hero .biz-facts{margin-top:42px;grid-template-columns:repeat(4,minmax(0,1fr))}
+.biz-hero .biz-facts li{padding:18px 12px 0 0;color:#e1ebf7}
+.biz-clients{max-width:1360px;margin:auto;padding:32px 0;border-bottom:1px solid var(--border-soft)}
+.biz-logos{gap:clamp(32px,5vw,72px)}
+.biz-logos .logo-konecta{height:27px}
+.biz-logos .logo-tp{height:40px}
+#empresas .biz-head{gap:12px;margin-bottom:28px;max-width:780px}
+#empresas .biz-head .body-7,.biz-flow p,.biz-grid p{color:var(--text-2)}
+#empresas .live-app{border-radius:20px}
+#empresas .live-kpis span,#empresas .live-feed-h,#empresas .live-feed li:not(:first-child){color:#a3b4cb}
+#empresas .live figcaption{margin-top:6px;line-height:1.5}
+#empresas .biz-tagline{padding-block:clamp(24px,3vw,44px);border-block:1px solid var(--border-soft)}
+#empresas .biz-grid{gap:16px}
+#empresas .b-card{padding:clamp(20px,1.9vw,30px);border-radius:18px;min-width:0;background:var(--bg-2);box-shadow:none}
+#empresas .b-card p{line-height:1.55}
+#empresas .b-card:nth-child(2){background:linear-gradient(140deg,color-mix(in srgb,var(--brand-teal) 8%,var(--bg-2)),var(--bg-2))}
+#empresas .biz-legal{font-size:14px;margin-top:20px}
+#empresas .biz-steps{padding-top:12px}
+.biz-flow span{border-radius:10px}
+.biz-flow p{line-height:1.55}
+#empresas .biz-signup{align-items:stretch;gap:0;border:1px solid var(--border);border-radius:22px;background:var(--bg-2);padding:0;margin-block:12px var(--biz-gap);overflow:hidden;scroll-margin-top:95px}
+#empresas .biz-signup-copy,.biz-form{padding:clamp(26px,3.6vw,56px);display:grid;align-content:center;gap:18px}
+#empresas .biz-signup-copy{position:relative;top:auto;background:linear-gradient(110deg,#103351f5,#095766e8),url(assets/lima-mapa.svg) center/cover;color:#edf6ff;--text:white;--text-2:#edf6ff}
+.biz-signup-copy h2{font-size:clamp(32px,3vw,48px);line-height:1.1;letter-spacing:-.045em;color:white}
+#empresas [hidden]{display:none}
+
+
+
+
+
+@media(hover:hover){
+  #empresas .b-card:hover{border-color:var(--accent)}
+
+}
+@media(max-width:980px){
+  #empresas .biz-signup{grid-template-columns:minmax(0,1fr)}
+  #empresas .biz-facts{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+  #empresas .biz-facts::before,#empresas .biz-facts::after,#empresas .biz-facts li::before{display:none}
+  #empresas .biz-facts li{border-top:1px solid #ffffff40;padding:10px 0 0}
+  #empresas .biz-flow{grid-template-columns:1fr;gap:20px}
+  #empresas .biz-flow:before{display:none}
+  #empresas .biz-flow li{grid-template-columns:38px 1fr;gap:4px 12px;border:0;padding:0}
+  #empresas .biz-flow span{grid-row:1/3}
+  #empresas .biz-flow p{grid-column:2}
+}
+@media(max-width:740px){
+  #empresas{padding:76px 15px 0;--biz-gap:32px}
+  #empresas .biz-hero{padding:18px;min-height:0;border-radius:20px}
+  .biz-hero-pic::after{background:linear-gradient(160deg,#04132988,#041329ba 36%,#041329f5 89%)}
+  #empresas .biz-hero-body{gap:13px}
+  .biz-hero .biz-back{margin-bottom:24px;font-size:13px}
+  #empresas .biz-hero h1{font-size:clamp(30px,8vw,42px);line-height:1.07}
+  #empresas .body-7{font-size:15px;line-height:1.5}
+  #empresas .biz-cta{gap:9px;margin-top:4px}
+  #empresas .biz-cta .btn{width:100%;font-size:14px;padding-inline:10px!important;min-height:46px;justify-content:center;white-space:normal;text-align:center}
+  #empresas .biz-facts{margin-top:22px}
+  #empresas .biz-facts strong{font-size:22px;line-height:1.25}
+  #empresas .biz-facts li{font-size:13px;line-height:1.35}
+  .biz-clients{justify-content:center;gap:16px;padding:25px 0;text-align:center}
+  .biz-logos .logo-konecta{height:21px}
+  .biz-logos .logo-tp{height:34px}
+  #empresas .biz-head{gap:9px;margin-bottom:18px}
+  #empresas .heading-2,#empresas .heading-3{font-size:clamp(26px,7vw,33px);line-height:1.13;text-wrap:balance}
+  #empresas .live-app{border-radius:15px}
+  #empresas .live-bar{gap:7px;padding:10px}
+  #empresas .live-title{font-size:12px}
+  #empresas .live figcaption{font-size:12px;flex-wrap:wrap}
+  #empresas .biz-grid{grid-template-columns:minmax(0,1fr);gap:10px;grid-auto-rows:auto}
+  #empresas .biz-grid li.b-card{grid-area:auto;grid-template-columns:24px minmax(0,1fr);grid-template-rows:auto;gap:4px 12px;padding:16px}
+  #empresas .b-card>svg{width:22px;height:22px;grid-row:1/3;margin:0}
+  #empresas .b-card h3,#empresas .biz-flow h3{font-size:17px;line-height:1.3}
+  #empresas .b-card p{grid-column:2;font-size:14px;line-height:1.45}
+  #empresas .b-card .biz-live{grid-column:1/-1;grid-row:3;padding-top:12px;margin:0}
+  #empresas .biz-steps h2{margin-bottom:22px}
+  #empresas .biz-flow p{font-size:14px}
+  #empresas .biz-signup-copy,.biz-form{padding:22px 18px;gap:13px}
+  #empresas .ticks{font-size:14px}
+
+}
+.biz-routes-toggle{display:none}
+@media(max-width:740px){
+  #empresas .routes-collapsed .live-side{display:none}
+  #empresas .live figcaption{display:grid;grid-template-columns:1fr auto;gap:10px}
+  #empresas .live figcaption>span{grid-column:1/-1;grid-row:2}
+  .biz-routes-toggle{display:block;justify-self:start;background:transparent;color:var(--accent-text);font:650 14px Manrope;border:none;cursor:pointer;padding:0}
+  .biz-routes-toggle,.biz-view .live-pause{min-height:44px}
+  #empresas .biz-logos{flex-wrap:nowrap;gap:24px}
+  #empresas .logo-tp{height:clamp(24px,8vw,34px)}
+  #empresas .logo-konecta{height:clamp(16px,5vw,21px)}
+  #empresas .live-legend{gap:6px 10px;padding:10px}
+  #empresas .biz-live .ks-row:nth-child(n+3){display:none}
+}
+/* Registro de empresas */
+#empresa-form{min-width:0;border:0;border-radius:0;gap:20px;scroll-margin-top:86px}
+.biz-form .biz-progress{margin:0;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.biz-progress li[aria-current]{color:var(--accent-text);font-weight:800}
+.biz-progress li[aria-current] i::after{transform:none;background:var(--brand-blue)}
+.biz-form .signup-notice{font-size:13px;line-height:1.5;color:var(--text-2);border-left:3px solid var(--accent);padding-left:12px}
+.biz-form fieldset{min-width:0;padding:0;border:0;grid-template-columns:repeat(2,minmax(0,1fr))}
+.biz-form legend{font-size:clamp(21px,2vw,28px);letter-spacing:-.035em;line-height:1.2;color:var(--text);font-weight:700}
+.biz-form :is(label,input,select){min-width:0}
+.biz-form :is(input:not([type=checkbox]),select){width:100%;font-size:16px}
+.biz-form .form-msg:empty{display:none}
+.signup-actions,.signup-help{display:flex;align-items:center;gap:12px}
+.signup-actions button{min-height:48px;border-radius:9px;font:650 16px Manrope;cursor:pointer}
+.signup-actions .btn{flex:1;clip-path:none;justify-content:center;padding:10px;background:var(--brand-teal);color:#021b17}
+.signup-prev{background:transparent;color:var(--text);border:1px solid var(--border);padding:0 18px}
+.signup-help{justify-content:space-between;flex-wrap:wrap;border-top:1px solid var(--border);padding-top:10px}
+.signup-help a{color:var(--accent-text);font-size:14px;font-weight:650;text-underline-offset:4px;padding:8px 0}
+@media(max-width:980px){
+  #empresas .biz-signup-copy{gap:9px;padding:22px}
+  .biz-signup-copy .ticks{display:none}
+}
+@media(max-width:740px){
+  #empresa-form{padding:21px 16px;gap:16px}
+  .biz-form .biz-progress{gap:4px}
+  .biz-form .biz-progress li{font-size:clamp(10px,2.95vw,12px);letter-spacing:0}
+  .biz-form fieldset{grid-template-columns:minmax(0,1fr);gap:12px}
+  .signup-prev{padding:0 12px}
+  .signup-help{gap:0 12px}
+  .signup-help a{font-size:13px}
+  #empresas .biz-signup-copy{padding:19px 16px}
+  #empresas .biz-signup-copy h2{font-size:25px}
 }

@@ -674,6 +674,16 @@
   const landing = document.getElementById('contenido');
   const bizView = document.getElementById('empresas');
   if (landing && bizView) {
+    const toggleRoutes = bizView.querySelector('.biz-routes-toggle');
+    const monitor = toggleRoutes.closest('.live');
+    monitor.classList.add('routes-collapsed');
+    toggleRoutes.addEventListener('click', () => {
+      const closed = monitor.classList.toggle('routes-collapsed');
+      toggleRoutes.setAttribute('aria-expanded', String(!closed));
+      toggleRoutes.textContent = closed ? 'Ver rutas y actividad' : 'Ocultar detalle';
+      if (closed) toggleRoutes.scrollIntoView({block:'nearest'});
+    });
+
     const baseTitle = document.title;
     const bizTitle = bizView.querySelector('h1');
     bizTitle.tabIndex = -1;
@@ -708,6 +718,7 @@
     const APP_URL = 'https://kapital-routing-app-seven.vercel.app/';
     const EMPRESA_API = '';
     const bf = document.getElementById('empresa-form');
+    bf.querySelector('.signup-notice').hidden = Boolean(EMPRESA_API);
     const bmsg = bf.querySelector('.form-msg');
     const bbtn = bf.querySelector('button[type="submit"]');
     bf.elements.ver.addEventListener('change', (e) => {
@@ -729,15 +740,57 @@
       ['password', (v) => v.length >= 8, 'La contraseña debe tener al menos 8 caracteres.'],
       ['password2', (v) => v === bf.elements.password.value, 'Las contraseñas no coinciden.'],
     ];
+    const parts = [...bf.querySelectorAll('fieldset')];
+    const marks = [...bf.querySelectorAll('.biz-progress li')];
+    const previous = bf.querySelector('.signup-prev');
+    const consent = bf.elements.acepto.closest('label');
+    const val = k => String(bf.elements[k].value || '').trim();
+    let step = 0;
+    function displayStep(index, focus = true) {
+      step = index;
+      const last = step === parts.length - 1;
+      parts.forEach((part, i) => {
+        part.hidden = i !== step;
+        marks[i].classList.toggle('done', i < step);
+        if (i === step) marks[i].setAttribute('aria-current', 'step');
+        else marks[i].removeAttribute('aria-current');
+      });
+      previous.hidden = step === 0;
+      consent.hidden = !last;
+      bbtn.textContent = last ? (EMPRESA_API ? 'Crear cuenta' : 'Validar datos') : 'Continuar →';
+      bf.querySelectorAll('[aria-invalid]').forEach(el => el.removeAttribute('aria-invalid'));
+      say('');
+      if (focus) {
+        parts[step].tabIndex = -1;
+        parts[step].focus({preventScroll:true});
+        if (bf.getBoundingClientRect().top < 75) bf.scrollIntoView({block:'start',behavior:'instant'});
+      }
+    }
+    previous.onclick = () => displayStep(step - 1);
+    displayStep(0, false);
+    bf.hidden = false;
+    bf.addEventListener('input', e => {
+      if (e.target.hasAttribute('aria-invalid') || bmsg.classList.contains('ok')) say('');
+      e.target.removeAttribute('aria-invalid');
+    });
     bf.addEventListener('submit', async (e) => {
       e.preventDefault();
-      bf.querySelectorAll('[aria-invalid]').forEach((el) => el.removeAttribute('aria-invalid'));
-      const val = (k) => String(bf.elements[k].value || '').trim();
-      const bad = checks.find(([k, ok]) => !ok(k.startsWith('password') ? bf.elements[k].value : val(k)));
+      if (bbtn.disabled) return;
+      const bad = checks.find(([k, ok]) => {
+        const field = bf.elements[k];
+        return parts.indexOf(field.closest('fieldset')) <= step &&
+          !ok(k.startsWith('password') ? field.value : val(k));
+      });
       if (bad) {
-        bf.elements[bad[0]].setAttribute('aria-invalid', 'true');
+        const field = bf.elements[bad[0]];
+        displayStep(parts.indexOf(field.closest('fieldset')), false);
+        field.setAttribute('aria-invalid', 'true');
         say(bad[2]);
-        bf.elements[bad[0]].focus();
+        field.focus();
+        return;
+      }
+      if (step < parts.length - 1) {
+        displayStep(step + 1);
         return;
       }
       if (!bf.elements.acepto.checked) {
@@ -747,13 +800,13 @@
         return;
       }
       if (!EMPRESA_API) {
-        say('El alta en línea se activará muy pronto. Mientras tanto, escríbenos por WhatsApp y un asesor crea tu cuenta.');
+        say('Datos validados en este dispositivo. No se creó una cuenta. Para solicitar el alta, contacta con un asesor por WhatsApp.', true);
         return;
       }
       const payload = {};
       ['razon_social', 'ruc', 'contacto', 'cargo', 'correo', 'telefono', 'servicio', 'colaboradores', 'turnos', 'sede', 'usuario'].forEach((k) => { payload[k] = val(k); });
       payload.password = bf.elements.password.value;
-      bbtn.disabled = true;
+      previous.disabled = bbtn.disabled = true;
       say('Creando tu cuenta…', true);
       try {
         const res = await fetch(EMPRESA_API, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
@@ -763,24 +816,9 @@
         setTimeout(() => { location.href = APP_URL; }, 1400);
       } catch (err) {
         say(err instanceof TypeError ? 'No hay conexión con la plataforma. Inténtalo de nuevo en un momento.' : err.message);
-        bbtn.disabled = false;
+        previous.disabled = bbtn.disabled = false;
       }
     });
-
-    // Avance del formulario: cada bloque se marca cuando sus datos obligatorios están bien
-    const parts = [...bf.querySelectorAll('fieldset')];
-    const marks = [...bf.querySelectorAll('.biz-progress li')];
-    const okField = (k) => {
-      const c = checks.find(([name]) => name === k);
-      const v = k.startsWith('password') ? bf.elements[k].value : String(bf.elements[k].value || '').trim();
-      return c ? c[1](v) : v !== '';
-    };
-    const syncProgress = () => parts.forEach((fs, i) => {
-      const names = [...fs.querySelectorAll('[required]')].map((el) => el.name);
-      marks[i]?.classList.toggle('done', names.length > 0 && names.every(okField));
-    });
-    bf.addEventListener('input', syncProgress);
-    bf.addEventListener('change', syncProgress);
 
     // Título del hero: las palabras suben una a una
     if (!reduceMotion) {
