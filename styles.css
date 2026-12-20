@@ -1149,3 +1149,12 @@ html.hs-on .hs-pin::after{content:'';position:absolute;left:var(--gutter);right:
   .services .svc-copy{gap:var(--s-100)}
   .services .svc-copy .ticks{display:none}
 }
+
+/* Servicios con la sección fija: las pestañas se deslizan hacia la derecha al bajar */
+html.hs-on .svc-stage{overflow:clip}
+html.hs-on .svc-track{display:flex;gap:var(--s-900);will-change:transform;transition:transform .7s var(--ease)}
+html.hs-on .svc-panel{flex:0 0 100%;min-width:0;opacity:1;visibility:visible;transition:none}
+html.hs-on .svc-panel .svc-copy>*,html.hs-on .svc-panel .svc-chip,html.hs-on .svc-panel .svc-live,html.hs-on .svc-panel .frame img{opacity:1;transform:none;transition:none}
+/* Unidades con la sección fija (main.js agrega .fleet-pinned y la altura extra) */
+#unidades.fleet-pinned{box-sizing:border-box}
+#unidades.fleet-pinned .catalog-view{position:sticky}

@@ -300,6 +300,52 @@
     });
   });
 
+  // Unidades (escritorio): el catálogo se queda fijo y cada ~2 pasos de ruedita pasa completo al siguiente vehículo.
+  // No se intercepta la rueda: la página sigue bajando y ese avance elige la unidad.
+  const fleetView = fleet.querySelector('.catalog-view');
+  const fleetMq = window.matchMedia('(min-width: 981px) and (min-height: 620px) and (prefers-reduced-motion: no-preference)');
+  const F_ZONE = 200;
+  let fOn = false, fTick = false, fDist = 0, fStick = 0, fIdx = -1;
+  const fMeasure = () => {
+    fleet.style.height = '';
+    const nav = document.querySelector('.site-header');
+    const navH = nav ? nav.offsetHeight + 16 : 80;
+    fStick = Math.max(navH, (window.innerHeight - fleetView.offsetHeight) / 2);
+    fleetView.style.top = fStick + 'px';
+    fDist = units.length * F_ZONE;
+    fleet.style.height = (fleet.offsetHeight + fDist) + 'px';
+    fIdx = -1;
+  };
+  const fProgress = () => fStick - fleet.getBoundingClientRect().top - parseFloat(getComputedStyle(fleet).paddingTop);
+  const fRender = () => {
+    fTick = false;
+    if (!fOn) return;
+    const x = Math.min(Math.max(fProgress(), 0), fDist);
+    const idx = Math.min(units.length - 1, Math.floor((x + 4) / F_ZONE));
+    if (idx !== fIdx) { fIdx = idx; if (idx !== currentUnit) moveUnit(idx - currentUnit); }
+  };
+  // Flechas y miniaturas: con la sección fija, bajan hasta el tramo de la unidad elegida
+  const fGo = () => {
+    if (!fOn || currentUnit === fIdx) return;
+    fIdx = currentUnit;
+    window.scrollTo({ top: window.scrollY - fProgress() + currentUnit * F_ZONE + 1, behavior: 'instant' });
+  };
+  fleet.querySelectorAll('.catalog-controls button, .catalog-tabs button').forEach((b) => {
+    b.addEventListener('click', fGo);
+    b.addEventListener('keyup', fGo);
+  });
+  const fSet = () => {
+    fOn = fleetMq.matches;
+    fleet.classList.toggle('fleet-pinned', fOn);
+    if (fOn) { fMeasure(); fRender(); }
+    else { fleet.style.height = ''; fleetView.style.top = ''; }
+  };
+  window.addEventListener('scroll', () => { if (fOn && !fTick) { fTick = true; requestAnimationFrame(fRender); } }, { passive: true });
+  window.addEventListener('resize', () => { if (fOn) { fMeasure(); fRender(); } });
+  fleetMq.addEventListener('change', fSet);
+  fSet();
+  window.addEventListener('load', () => { if (fOn) { fMeasure(); fRender(); } });
+
   // Malla de color: solo se mueve mientras está en pantalla
   if (hasIO) {
     const meshIo = new IntersectionObserver((entries) => entries.forEach((en) => en.target.classList.toggle('on', en.isIntersecting)), { rootMargin: '100px' });
@@ -382,7 +428,7 @@
       pin.classList.remove('at-day');
       const ps = svcTrack.children;
       STEP = ps.length > 1 ? ps[1].offsetLeft - ps[0].offsetLeft : svcTrack.parentElement.clientWidth;
-      A = ZONE;                                                      // Servicios se queda un paso; sus pestañas cambian con clic
+      A = svcTabs.length * ZONE;                                     // cada pestaña de Servicios dura ~2 pasos de ruedita
       B = ZONE;                                                      // salto de Servicios a Un día
       C = window.innerHeight * 1.6;                                  // las horas del día
       total = A + B + C;
@@ -397,6 +443,9 @@
       last = s;
       const c = Math.min(Math.max(s - A - B, 0), C) / C;
       pin.style.setProperty('--hp', (s / total).toFixed(4));
+      // Saltos completos: cada tramo muestra una pestaña entera y el cambio es una sola transición
+      const si = Math.min(svcTabs.length - 1, Math.floor((s + 4) / ZONE));
+      if (si !== svcIdx) { svcIdx = si; services.kSelect(si); svcTrack.style.transform = `translate3d(${-si * STEP}px,0,0)`; }
       const toDay = s + 4 >= A;
       if (toDay !== pin.classList.contains('at-day')) { pin.classList.toggle('at-day', toDay); track.style.transform = toDay ? `translate3d(${-pin.clientWidth}px,0,0)` : ''; }
       dayBar.style.setProperty('--p', c.toFixed(4));
@@ -414,13 +463,18 @@
     window.addEventListener('scroll', () => { if (on && !ticking) { ticking = true; requestAnimationFrame(render); } }, { passive: true });
     window.addEventListener('resize', () => { if (on) { measure(); render(); } });
     hsMq.addEventListener('change', setOn);
+    // Elegir una pestaña de Servicios baja hasta su posición
+    svcTabs.forEach((t, i) => {
+      const go = () => { if (on && svcIdx !== i) { svcIdx = i; window.scrollTo({ top: topFor(i * ZONE + 1), behavior: 'instant' }); } };
+      t.addEventListener('click', go);
+      t.addEventListener('focus', go);
+    });
     // Enlaces internos (#servicios, #un-dia, #svc-…): se baja hasta donde esa parte queda a la vista
     const offsetOf = (el) => {
       if (!el || !hsEl.contains(el)) return null;
       if (day.contains(el)) return A + B;
       const k = svcTabs.findIndex((t) => t.getAttribute('aria-controls') === el.id);
-      if (k >= 0) services.kSelect(k);
-      return 0;
+      return k > 0 ? k * ZONE + 1 : 0;
     };
     document.addEventListener('click', (e) => {
       if (!on) return;
