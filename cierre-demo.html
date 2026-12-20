@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="es" data-surface="soft" data-theme="dark">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Kapital · De preguntas a contacto</title>
+<link rel="stylesheet" href="styles.css?v=20261220d">
+<style>
+nav{position:sticky;top:0;z-index:20;background:var(--bg-2);border-bottom:1px solid var(--border);display:flex;align-items:center;gap:6px;padding:10px var(--gutter)}
+nav strong{margin-right:auto}
+nav button,dialog button{background:none;border:1px solid transparent;border-radius:8px;color:inherit;font:600 14px/20px Manrope,sans-serif;cursor:pointer;padding:10px 14px}
+nav button:hover,dialog button,#mode{border-color:var(--border)}
+nav [aria-pressed=true]{background:var(--text);color:var(--bg-2)}
+.faq{max-width:calc(1280px + var(--gutter)*2);margin:auto}
+.faq h2{top:86px}
+body:not(.actual) .band,body:not(.B) .help,body:not(.C) .closing{display:none}
+body:not(.actual) .faq{padding-bottom:clamp(32px,4vw,56px)}
+body:not(.actual) #contacto{padding-top:0}
+.A .contact-lima h2{font-size:clamp(32px,3.2vw,48px);max-width:18ch}
+.A .contact-lima h2 span{display:block;color:#93ffeb}
+.B .help{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:22px 0 0;border-top:1px solid var(--border);margin-top:14px}
+.help strong{font-size:17px}
+.help .btn{font-size:14px;background:var(--brand-teal);color:#021b17;white-space:nowrap;padding:11px 16px}
+.help svg{width:20px;height:20px;fill:currentColor}
+.closing{margin:0 auto;padding:clamp(32px,4vw,56px) var(--gutter);max-width:calc(1280px + var(--gutter)*2);text-align:center}
+.closing h2{font-size:clamp(32px,3.7vw,58px);letter-spacing:-.045em;line-height:1.1;text-wrap:balance}
+.closing em{color:var(--accent-text);font-style:normal}
+.closing svg{width:min(380px,90%);display:block;margin:20px auto 0}
+.C .faq{padding-bottom:12px}
+dialog{background:var(--bg-2);color:var(--text);border:1px solid var(--border);border-radius:16px;padding:24px;width:min(90%,400px)}
+dialog::backdrop{background:#02061799}
+dialog p{margin:12px 0}
+@media(max-width:980px){nav strong{display:none}nav{justify-content:center}.faq h2{position:static}}
+@media(max-width:740px){
+ nav{gap:2px;padding:8px 4px}
+ nav button{padding:10px 6px;min-width:44px;min-height:44px;font-size:12px}
+ nav span{display:none}
+ .help{flex-direction:column}
+ .help .btn{width:100%}
+ .closing em{display:block}
+ .A .contact-lima h2{font-size:clamp(23px,6.7vw,32px)}
+}
+/* Banda final: el trazo de la K */
+.band{padding:var(--pad-y) var(--gutter);background:var(--bg)}
+.band-k{position:relative;display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:var(--s-600);align-items:end;padding:var(--s-900) calc(var(--s-900) + var(--s-600));background:var(--action);color:#fff;clip-path:polygon(var(--s-900) 0,100% 0,calc(100% - var(--s-900)) 100%,0 100%)}
+.band-k h2{color:#fff}
+.band-k p{color:#fff}
+.band-side{display:grid;gap:var(--s-300);justify-items:start}
+.px-band{position:absolute;left:calc(var(--s-900) + var(--s-600));top:var(--s-400)}
+.px-band rect{fill:#fff}
+[data-surface="soft"] .band-k{background:linear-gradient(120deg,#174779,#15526b)}
+.mesh-band{display:none}
+@media(max-width:980px){.band-k{grid-template-columns:1fr;padding:64px 40px;clip-path:polygon(24px 0,100% 0,calc(100% - 24px) 100%,0 100%)}.px-band{left:40px;top:12px;transform:scale(.6);transform-origin:left top}.band-k h2{font-size:2.25rem;line-height:2.5rem}}
+</style>
+<body>
+<nav aria-label="Comparar cierres">
+  <strong>Kapital · Cierre</strong>
+  <button data-key="A">A <span>· Integrado</span></button>
+  <button data-key="B">B <span>· WhatsApp</span></button>
+  <button data-key="C">C <span>· Editorial</span></button>
+  <button data-key="actual">Anterior</button>
+  <button id="mode">Modo claro</button>
+</nav>
+<main></main>
+<template id="previous">
+    <section class="band" aria-labelledby="band-t">
+      <div class="band-k">
+        <div class="mesh mesh-band" aria-hidden="true"><i class="m1"></i><i class="m2"></i><i class="m3"></i></div>
+        <svg class="px px-band" aria-hidden="true"><use href="#px"/></svg>
+        <h2 class="heading-1" id="band-t">Tu equipo, a tiempo.<br>Todos los días.</h2>
+        <div class="band-side">
+          <p class="body-7">Cuéntanos qué necesita tu equipo y te contactamos a la brevedad.</p>
+          <a class="btn btn-light" href="#contacto">Contáctanos</a>
+        </div>
+      </div>
+    </section>
+</template>
+<template id="closing">
+  <section class="closing">
+    <h2>Tu equipo, a tiempo. <em>Todos los días.</em></h2>
+    <svg viewBox="0 0 380 28" fill="var(--bg)" aria-hidden="true">
+      <path d="M6 21H165C188 21 192 7 215 7H374" fill="none" stroke="var(--brand-teal)" stroke-width="1.5"/>
+      <circle cx="6" cy="21" r="4" stroke="var(--accent)" stroke-width="2"/>
+      <circle cx="374" cy="7" r="4" stroke="var(--brand-blue)" stroke-width="2"/>
+    </svg>
+  </section>
+</template>
+<dialog><strong>Vista previa</strong><p></p><form method="dialog"><button>Volver</button></form></dialog>
+<script>
+const $=s=>document.querySelector(s);
+const buttons=document.querySelectorAll('[data-key]');
+function show(){
+  const key=/^#(A|B|C|actual)$/.test(location.hash)?location.hash.slice(1):'A';
+  document.body.className=key;
+  buttons.forEach(b=>b.setAttribute('aria-pressed',b.dataset.key===key));
+  if(!$('#contacto'))return;
+  $('.contact-lima h2').innerHTML=key==='A'?'Tu equipo, a tiempo. <span>Todos los días.</span>':'Contáctanos';
+  $('#contacto-form h3').textContent=key==='A'?'Hablemos de tu ruta':'Cuéntanos qué necesitas';
+  const top=$('.faq-list details:last-of-type').getBoundingClientRect().bottom+scrollY;
+  window.scrollTo({top:top-$('nav').offsetHeight-Math.min(150,innerHeight*.16),behavior:'instant'});
+}
+buttons.forEach(b=>b.onclick=()=>{history.replaceState(null,'','#'+b.dataset.key);show()});
+window.addEventListener('hashchange',show);
+$('#mode').onclick=()=>{
+  const light=document.documentElement.dataset.theme==='dark';
+  document.documentElement.dataset.theme=light?'light':'dark';
+  $('#mode').textContent=light?'Modo oscuro':'Modo claro';
+};
+function preview(e){
+  e.preventDefault();
+  $('dialog p').textContent=e.type==='submit'?'En la landing se abriría WhatsApp con los datos del formulario. No se envió ningún mensaje.':'En la landing se abriría el canal de contacto elegido. Esta demo no envía mensajes.';
+  $('dialog').showModal();
+}
+async function load(){
+  const html=await (await fetch('./index.html')).text();
+  const source=new DOMParser().parseFromString(html,'text/html');
+  const pixel=source.querySelector('#px');
+  if(pixel)document.body.prepend(pixel.closest('svg'));
+  document.body.prepend(source.querySelector('.mesh-page'));
+  for(const selector of ['#preguntas','#contacto','.site-footer'])$('main').append(source.querySelector(selector));
+  $('#contacto').before($('#previous').content.cloneNode(true),$('#closing').content.cloneNode(true));
+  const help=document.createElement('div');
+  help.className='help';
+  help.innerHTML='<strong>¿Te queda alguna duda?</strong><a class="btn" href="https://wa.me/51999819871">Hablar por WhatsApp</a>';
+  help.querySelector('a').prepend($('.send svg').cloneNode(true));
+  $('.faq-list').append(help);
+  $('#contacto-form').onsubmit=preview;
+  document.querySelectorAll('main a').forEach(a=>{
+    if(a.getAttribute('href')==='#contacto')a.onclick=e=>{e.preventDefault();$('#contacto').scrollIntoView()};
+    else if(a.getAttribute('href').startsWith('#'))a.href='./'+a.getAttribute('href');
+    else a.onclick=preview;
+  });
+  await document.fonts.ready;
+  show();
+}
+load().catch(()=>{$('main').textContent='No se pudo cargar la vista de Contacto.'});
+</script>
+</body>
+</html>

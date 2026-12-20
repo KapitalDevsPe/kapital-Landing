@@ -282,14 +282,21 @@ h2,h3{color:var(--text)}
 .faq details p{padding:0 var(--s-300) var(--s-300)}
 .faq details a{color:var(--accent-text)}
 
-/* Banda final: el trazo de la K */
-.band{padding:var(--pad-y) var(--gutter);background:var(--bg)}
-.band-k{position:relative;display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:var(--s-600);align-items:end;padding:var(--s-900) calc(var(--s-900) + var(--s-600));background:var(--action);color:#fff;clip-path:polygon(var(--s-900) 0,100% 0,calc(100% - var(--s-900)) 100%,0 100%)}
-.band-k h2{color:#fff}
-.band-k p{color:#fff}
-.band-side{display:grid;gap:var(--s-300);justify-items:start}
-.px-band{position:absolute;left:calc(var(--s-900) + var(--s-600));top:var(--s-400)}
-.px-band rect{fill:#fff}
+/* El eslogan enlaza las preguntas con el formulario sin añadir otra llamada a la acción. */
+#preguntas{padding-bottom:0}
+.contact-intro{
+  max-width:none;text-align:center;color:var(--text);
+  padding:clamp(44px,5vw,76px) var(--gutter) clamp(28px,3vw,44px);
+  font-size:clamp(28px,3vw,46px);font-weight:600;letter-spacing:-.04em;line-height:1.15;
+  text-wrap:balance
+}
+.contact-intro span{color:var(--accent-text);font-weight:700;white-space:nowrap}
+.contact-intro svg{display:block;width:clamp(170px,22vw,300px);margin:16px auto 0}
+@media(max-width:700px){
+  .contact-intro{font-size:clamp(24px,6.8vw,32px);padding-inline:16px}
+  .contact-intro span{display:block}
+  .contact-intro svg{margin-top:12px}
+}
 
 /* Contacto */
 .contact{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,6fr);gap:var(--s-700);align-items:start}
@@ -308,7 +315,7 @@ h2,h3{color:var(--text)}
 .form .btn{justify-self:start}
 
 /* Contacto con mapa de Lima */
-#contacto{padding-block:clamp(28px,5vw,80px)}
+#contacto{padding-top:0;padding-bottom:clamp(28px,5vw,80px)}
 .contact-lima{max-width:1280px;margin:auto;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:0;align-items:stretch;background:var(--bg-2);border:1px solid var(--border);border-radius:22px;overflow:hidden}
 .contact-lima>div{padding:clamp(24px,3.4vw,52px);position:relative;isolation:isolate;background:linear-gradient(112deg,#183555,#125665);color:white;--text:white;--text-2:#f1fbff;--accent-text:#93ffeb}
 [data-theme="light"] .contact-lima>div{background:linear-gradient(112deg,#12467c,#00746d)}
@@ -541,8 +548,6 @@ h2,h3{color:var(--text)}
   .quotes{grid-template-columns:1fr 1fr}
   .quotes h2{grid-column:1/-1}
   .faq h2{position:static}
-  .band-k{grid-template-columns:1fr;padding:var(--s-800);clip-path:polygon(var(--s-600) 0,100% 0,calc(100% - var(--s-600)) 100%,0 100%)}
-  .px-band{left:var(--s-800)}
 }
 @media (max-width:1000px){
   .menu-btn{display:grid}
@@ -574,10 +579,6 @@ h2,h3{color:var(--text)}
   .day-line li.on{transform:none}
   .tagline-text{font-size:1.875rem;line-height:2.25rem}
   .trio,.quotes,.contact-list{grid-template-columns:1fr}
-  .band{padding-inline:var(--s-200)}
-  .band-k{padding:var(--s-800) var(--s-500) var(--s-600);clip-path:polygon(var(--s-300) 0,100% 0,calc(100% - var(--s-300)) 100%,0 100%)}
-  .band-k h2{font-size:2.25rem;line-height:2.5rem}
-  .px-band{left:var(--s-500);top:var(--s-200);transform:scale(.6);transform-origin:left top}
   .form{padding:var(--s-300)}
   .site-footer{padding-top:28px}
   .foot{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:var(--s-200)}
@@ -1017,13 +1018,6 @@ html.hs-on .hs-pin::after{content:'';position:absolute;left:var(--gutter);right:
   .b-stat strong{font-size:2.125rem;line-height:2.5rem}
 }
 
-/* Franja de contacto con malla */
-.band-k{isolation:isolate;overflow:clip}
-.band-k>:not(.mesh){position:relative;z-index:1}
-.band-k>.px-band{position:absolute}
-.mesh-band .m1{background:radial-gradient(closest-side,rgb(40 182 163/.75),rgb(40 182 163/0))}
-.mesh-band .m2{background:radial-gradient(closest-side,rgb(14 116 144/.7),rgb(14 116 144/0))}
-.mesh-band .m3{background:radial-gradient(closest-side,rgb(59 130 246/.6),rgb(59 130 246/0))}
 
 /* Parallax por capas (Chrome, Edge y Safari recientes; en el resto se ve fijo) */
 @supports (animation-timeline:view()){
@@ -1031,14 +1025,11 @@ html.hs-on .hs-pin::after{content:'';position:absolute;left:var(--gutter);right:
     .b-photo img{height:calc(100% + 120px);margin-top:-60px;animation:px-slow linear both;animation-timeline:view()}
     .b-photo .about-badge{animation:px-fast linear both;animation-timeline:view()}
     .about .mesh{animation:px-mesh linear both;animation-timeline:view()}
-    .band-k .mesh{animation:px-mesh linear both;animation-timeline:view()}
-    .band-k h2{animation:px-text linear both;animation-timeline:view()}
   }
 }
 @keyframes px-slow{from{translate:0 -60px}to{translate:0 60px}}
 @keyframes px-fast{from{translate:0 0}to{translate:0 -56px}}
 @keyframes px-mesh{from{translate:0 -12%}to{translate:0 12%}}
-@keyframes px-text{from{translate:0 40px}to{translate:0 -40px}}
 
 /* Neumorfismo, solo en controles pequeños */
 .theme-btn{background:var(--bg);box-shadow:4px 4px 10px rgb(0 0 0/.55),-3px -3px 8px rgb(255 255 255/.05),inset 0 1px 0 rgb(255 255 255/.05);transition:box-shadow .25s var(--ease),color .3s var(--ease)}
@@ -1129,7 +1120,7 @@ html.hs-on .hs-pin::after{content:'';position:absolute;left:var(--gutter);right:
 .mesh-page .m1{left:calc(50% - 50vw - 18vmax);top:calc(50% - 50vh - 16vmax)}
 .mesh-page .m2{right:calc(50% - 50vw - 16vmax);top:calc(50% - 50vh + 30vh - 10vmax)}
 .mesh-page .m3{left:calc(50% - 50vw + 30vw - 10vmax);bottom:calc(50% - 50vh - 30vmax)}
-.entry,.facts-band,.section,.section.alt,.band,.site-footer,.platform,.biz-clients{background:transparent}
+.entry,.facts-band,.section,.section.alt,.site-footer,.platform,.biz-clients{background:transparent}
 .section.alt{--wipe-bg:var(--bg)}
 @supports (animation-timeline:scroll()){
   @media (prefers-reduced-motion:no-preference){
@@ -1212,4 +1203,30 @@ html.js .about-facts:not(.seen),html.js .about-facts:not(.seen) li,html.js .abou
   .nav-cta{margin-left:0;font-size:.8125rem;padding:var(--s-50) var(--s-200) var(--s-50) var(--s-100)}
   .nav-cta svg{display:none}
   .menu-btn{width:40px;height:40px}
+}
+
+/* Fondo continuo con color estático. La versión anterior queda en el comparador. */
+html[data-surface="soft"] .mesh,
+html[data-surface="soft"] .mesh i{animation:none;will-change:auto}
+[data-surface="soft"] .mesh::after,
+[data-surface="soft"] .b-card::before,
+[data-surface="soft"] .b-card::after{content:none}
+[data-surface="soft"] .mesh-page{opacity:.28}
+[data-surface="soft"] .b-card{
+  background:color-mix(in srgb,var(--bg-2) 82%,transparent);
+  border-color:var(--border-soft);
+  box-shadow:0 6px 22px rgb(2 18 43/.035)
+}
+[data-surface="soft"] .svc-copy{background:var(--bg-2);border-color:var(--border)}
+@media(max-width:740px){
+  [data-surface="soft"] .mesh-page{opacity:.22}
+}
+/* Mantener las miniaturas visibles mientras el catálogo está fijo. */
+@media(min-width:981px) and (max-height:820px){
+  .fleet-pinned .catalog-img{height:clamp(210px,calc(100vh - 450px),350px)}
+  .fleet-pinned .catalog-view{gap:18px}
+  .fleet-pinned .catalog-tabs img{height:44px}
+  .fleet-pinned .catalog-tabs button{padding-block:10px}
+  .fleet-pinned .catalog-info h3{font-size:clamp(36px,3.2vw,48px)}
+  html.hs-on .svc-copy{padding:22px;gap:10px}
 }

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="es-PE" data-theme="dark">
+<html lang="es-PE" data-theme="dark" data-surface="soft">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -31,7 +31,7 @@
   <link rel="preload" href="assets/lima-miraflores.jpg" as="image">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Michroma&text=APITL&display=swap">
-  <link rel="stylesheet" href="styles.css?v=20261220c">
+  <link rel="stylesheet" href="styles.css?v=20261220e">
   <link rel="stylesheet" href="unidades.css?v=1">
   <script type="application/ld+json">
   {
@@ -420,17 +420,20 @@
       </div>
     </section>
 
-    <section class="band" aria-labelledby="band-t">
-      <div class="band-k">
-        <div class="mesh mesh-band" aria-hidden="true"><i class="m1"></i><i class="m2"></i><i class="m3"></i></div>
-        <svg class="px px-band" aria-hidden="true"><use href="#px"/></svg>
-        <h2 class="heading-1" id="band-t">Tu equipo, a tiempo.<br>Todos los días.</h2>
-        <div class="band-side">
-          <p class="body-7">Cuéntanos qué necesita tu equipo y te contactamos a la brevedad.</p>
-          <a class="btn btn-light" href="#contacto">Contáctanos</a>
-        </div>
-      </div>
-    </section>
+    <p class="contact-intro">
+      Tu equipo, a tiempo. <span>Todos los días.</span>
+      <svg viewBox="0 0 320 22" aria-hidden="true" fill="none">
+        <defs>
+          <linearGradient id="intro-route">
+            <stop stop-color="var(--brand-blue)"/>
+            <stop offset="1" stop-color="var(--brand-teal)"/>
+          </linearGradient>
+        </defs>
+        <path d="M9 17h128c19 0 23-12 42-12h132" stroke="url(#intro-route)" stroke-width="1.5"/>
+        <circle cx="6" cy="17" r="3" stroke="var(--brand-blue)" stroke-width="1.5"/>
+        <circle cx="314" cy="5" r="3.5" fill="var(--brand-teal)"/>
+      </svg>
+    </p>
 
     <section class="section reveal" id="contacto">
       <div class="contact contact-lima">
